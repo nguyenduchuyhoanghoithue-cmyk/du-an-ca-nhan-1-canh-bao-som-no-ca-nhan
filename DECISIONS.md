@@ -1,0 +1,231 @@
+# Nhật ký quyết định
+
+Mỗi mục: bối cảnh → quyết định → lý do → hệ quả.
+
+**Phân loại:** 🔴 **Quyết định lớn** (tiêu đề to, đỏ) = đổi lộ trình, kiến trúc, phạm vi sản phẩm hoặc quy trình. 🔹 Quyết định thường = chốt chi tiết một quy tắc, ngưỡng, câu chữ.
+
+Quyết định đổi quy tắc/ngưỡng phải cập nhật đặc tả (Claude Doc + `SPEC.md`) trước khi sửa sheet/code.
+
+---
+
+# 🔴 <span style="color:#c00">D01 — Sửa lỗi logic trước, chưa đi tìm bộ dữ liệu thật (11/12/2026)</span>
+
+**Bối cảnh:** rà toàn bộ `build.py`, `gen.py`, `SPEC.md` phát hiện 12 vấn đề: dòng thiếu tên bị bỏ qua, thu nhập trống ra Xanh, T11 chưa chặn, 47/256 khoản giả lập vi phạm T11, thiếu ca biên, chưa có test tự động… (chi tiết: `ISSUES.md`). Đề xuất ban đầu: tìm bộ dữ liệu thật trước.
+
+**Quyết định:** sửa lỗi logic và bổ sung test trước; nguồn dữ liệu thật ở V0 là khảo sát 5–10 người, chỉ gửi sau khi sửa xong.
+
+**Lý do:**
+- Cả 12 vấn đề là lỗi logic/kiểm thử; dữ liệu thật không sửa được lỗi nào.
+- Quy trình model validation: kiểm phép tính bằng ca biết đáp án (T01–T12) trước, backtest dữ liệu thật sau.
+- Dữ liệu thật không có nhãn "đáng ra phải Đỏ" → không kiểm được code đúng/sai, chỉ hiệu chỉnh được ngưỡng (V3).
+- Dữ liệu công khai không có chi tiết cấp từng khoản (APR, ngày đến hạn, BNPL, vay người quen) cho người Việt.
+- Gửi sheet còn lỗi cho người thật → cảnh báo sai, mất niềm tin, mất mẫu (mỗi người chỉ hỏi được một lần).
+
+**Hệ quả:**
+- Thứ tự: chốt T11/R07/R01 → viết test T01–T12 + ca biên → sửa `build.py`, `gen.py` → đối chiếu lại sheet → gửi khảo sát.
+- Sửa `gen.py` làm đổi dữ liệu giả lập → đáp án đối chiếu 40/40 cũ hết hiệu lực, phải đối chiếu lại.
+- Đề xuất mở (chưa chốt): backtest ngưỡng R01 bằng Home Credit (Kaggle; `AMT_ANNUITY / AMT_INCOME_TOTAL` ~ DSR, nhãn `TARGET`), chạy song song, không chặn các bước khác.
+
+---
+
+# 🔴 <span style="color:#c00">D02 — Phần AI đặt ở V2.5, chỉ làm lớp giải thích (11/12/2026)</span>
+
+**Bối cảnh:** đề xuất làm "AI phân tích / cố vấn rủi ro" để cân bằng các khoản nợ, vì chỉ cảnh báo thì quá đơn giản.
+
+**Quyết định:**
+- Giữ mục tiêu: giá trị nằm ở "nên làm gì" (cân bằng nợ), không chỉ nhắc hạn.
+- Lõi cân bằng nợ là **engine tất định** ở V2: mô phỏng dòng tiền theo tháng, avalanche/snowball, "dồn thêm X vào khoản Y thì sao". Có oracle và test.
+- **LLM vào V2.5**, sau engine V2: chỉ giải thích kết quả engine và hỏi gợi nhắc khoản bị quên. LLM không tự tính.
+
+**Lý do:**
+- Cân bằng nợ là bài toán tính toán có đáp án đúng, test được; LLM tính tiền sai số học và không tất định.
+- Giữ luận điểm portfolio: mô hình giải thích được, kiểm toán được, có oracle.
+- Gọi API LLM = dữ liệu lương/nợ rời máy → trái đặc tả và Luật 91/2025/QH15 (dữ liệu tài chính nhạy cảm).
+- LLM tự khuyên có thể gợi ý vay đảo nợ → trái đặc tả, gây hại thật.
+- Đầu vào người dùng thường khai thấp rủi ro; LLM diễn đạt thuyết phục trên số sai còn nguy hiểm hơn quy tắc cứng.
+
+**Điều kiện bắt đầu V2.5:**
+1. Engine V2 ổn định, có test.
+2. Khảo sát cho thấy người dùng cần giải thích; không ai cần thì bỏ.
+3. Có giải pháp riêng tư: chỉ gửi số ẩn danh (DSR, APR, không tên khoản) + đồng ý rõ ràng, hoặc model chạy trên máy.
+
+**Bộ kiểm định LLM (viết trước prompt):**
+- Mọi con số trong câu trả lời khớp engine.
+- Không bao giờ gợi ý vay thêm để trả nợ.
+- Đỏ ở R04, R07, R08 kèm kênh trợ giúp.
+- Giọng không phán xét.
+
+**Hệ quả:** thay mục "Tạm gác: chatbot AI" trong `CLAUDE.md`. Lộ trình trong đặc tả (Claude Doc + `SPEC.md`) cần thêm V2.5.
+
+---
+
+## 🔹 D03 — Chốt P01–P03: T11, R07, R01 (11/12/2026)
+
+**Bối cảnh:** đặc tả và code lệch nhau ở 3 chỗ, phát hiện khi rà `SPEC.md` với `build.py` / `gen.py`.
+
+**Quyết định:**
+- **P01 – T11:** `so_ky × tien_moi_ky < so_tien_nhan` → dữ liệu không hợp lệ, chặn khi nhập. `=` → hợp lệ, APR = 0 (BNPL không lãi, ca T06).
+- **P02 – R07:** bật Đỏ khi có **khoản đang trả** (kỳ còn lại > 0) với mục đích "Trả khoản khác", không chỉ "khoản mới". Giữ cách code đang làm, sửa câu chữ đặc tả.
+- **P03 – R01:** V0 chỉ xét DSR tháng hiện tại (M = tổng tiền mỗi kỳ của khoản đang trả). Điều kiện "tháng tới" áp dụng từ V1, khi có lịch trả.
+
+**Lý do:**
+- P01: trả ít hơn số nhận là vô lý với khoản vay; cho APR 0 sẽ che lỗi nhập (người dùng ghi nhầm số tiền) thay vì báo.
+- P02: "khoản mới" không đo được ở V0 (không có ngày bắt đầu); một khoản vay đảo nợ cũ vẫn còn trả thì rủi ro nợ chồng nợ vẫn còn.
+- P03: V0 không có lịch trả theo tháng; ghi rõ để không ai tưởng sheet đã xét tháng tới.
+
+**Hệ quả:**
+- Đã sửa `SPEC.md` (công thức APR, R01, R07, T11) và `CLAUDE.md`. **Bản Claude Doc online chưa sửa** — cần đồng bộ.
+- Code phải sửa theo: `build.py` dòng 118 và `gen.py` dòng 96 đang dùng `<=` → APR 0; sheet cần validation chặn `F*G<E`; `gen.py` đang sinh 47/256 khoản vi phạm (làm tròn `r1000` xuống).
+- R07 và R01: code hiện đã đúng theo quyết định, không phải sửa.
+
+---
+
+# 🔴 <span style="color:#c00">D04 — Áp dụng quản trị mô hình cho bộ quy tắc (11/12/2026)</span>
+
+**Bối cảnh:** muốn cập nhật quy tắc về sau mà không phải làm lại toàn bộ. Hiện ngưỡng nằm ở 3 nơi (sheet "Hồ sơ", hằng số trong `gen.py`, số viết cứng trong công thức `build.py`: 5 khoản, 1 triệu, 7 ngày); không có phiên bản; không biết kết quả nào tính bằng bộ quy tắc nào.
+
+**Quyết định:** áp dụng quản trị mô hình gọn nhẹ (chi tiết ở mục "Quản trị mô hình" trong đặc tả):
+- `rules.json` là nguồn duy nhất của ngưỡng và trạng thái áp dụng R01–R08, có số phiên bản.
+- `build.py` và `gen.py` đọc từ `rules.json`; sheet và dữ liệu giả lập in phiên bản bộ quy tắc.
+- Phiên bản `MAJOR.MINOR.PATCH`; quy trình đổi quy tắc cố định; nhật ký lỗi `ISSUES.md`.
+- V1: quy tắc là dữ liệu (cấu hình), chỉ số là code, engine đọc cấu hình.
+
+**Lý do:**
+- Đổi ngưỡng chỉ sửa một chỗ, không lệch giữa sheet và oracle.
+- Truy vết được: kết quả nào, phiên bản nào, quyết định nào.
+- Đúng thực hành model governance ở ngân hàng (kiểm kê, phiên bản, kiểm soát thay đổi, theo dõi lỗi) → bằng chứng kỹ năng cho portfolio.
+
+**Hệ quả:**
+- 3 ngưỡng viết cứng (5 khoản, 1 triệu, 7 ngày) đưa ra sheet "Hồ sơ", người dùng chỉnh được như đặc tả yêu cầu.
+- Phiên bản khởi đầu `1.0.0` = bộ quy tắc V0 sau D03.
+- Template Google Sheets online phải tạo lại từ `build.py` và tải lên lại.
+
+---
+
+## 🔹 D05 — Dùng bộ 10 hồ sơ làm dữ liệu khảo sát V0 (11/12/2026)
+
+**Bối cảnh:** rà bộ 10 hồ sơ CSV phát hiện dấu hiệu dữ liệu do AI tạo/chỉnh (L20). Chủ dự án xác nhận đây là dữ liệu người thật và **chịu trách nhiệm về nguồn**.
+
+**Quyết định:**
+- Coi bộ 10 hồ sơ (`Canh_Bao_Som_No_Ca_Nhan_10_Ho_So_Ban_Sao.zip`) là dữ liệu khảo sát V0, ẩn danh S01–S10.
+- Bộ 5 hồ sơ AI gom (`…_5_Ho_So.zip`) bị thay thế: công thức sai (L15–L17), số liệu lệch với bộ 10.
+- Mức cảnh báo lấy theo oracle (đã khớp 10/10 với cột tự tính), không theo nhãn tên file.
+
+**Lý do:** chủ dự án quyết định về nguồn dữ liệu. Bằng chứng ở L20 giữ nguyên để truy vết.
+
+**Hệ quả:** mọi kết luận từ khảo sát ghi "nguồn: chủ dự án xác nhận, chưa kiểm chứng độc lập". Khảo sát các đợt sau: nhận file/ảnh gốc, gom bằng script, không qua AI.
+
+---
+
+## 🔹 D06 — Chốt P05: danh mục mới + chặn giá trị lạ (11/12/2026)
+
+**Bối cảnh:** khảo sát V0 (D05) dùng nhiều giá trị ngoài danh mục; S09 mất R07 vì "Trả nợ khoản khác" ≠ "Trả khoản khác" (L18).
+
+**Quyết định:**
+- Bên cho vay: thêm "Ngân hàng" (nhóm TCTD, miễn R04) và "Ví điện tử / BNPL" (ngoài nhóm TCTD, R04 vẫn xét — thận trọng).
+- Mục đích: thêm "Học tập / Công việc", "Kinh doanh nhỏ". Loại: thêm "Vay ngân hàng", "Vay tiêu dùng". Không đổi tên giá trị cũ.
+- Quy tắc tham chiếu nhóm (`nhom` trong `rules.json`), không viết cứng chuỗi.
+- Giá trị ngoài danh mục → chặn (oracle: ValueError; sheet: "Sai số liệu" → "Kiểm tra lại dữ liệu").
+- Đồng nghĩa ("Trả nợ khoản khác", "Y tế / Khẩn cấp", "Cá nhân / Người quen", "Vay cá nhân / người quen") chỉ ánh xạ ở bước nhập dữ liệu ngoài (`oracle.normalize`).
+
+**Phiên bản:** quy tắc 1.0.0 → **2.0.0** (MAJOR: đổi logic kiểm tra đầu vào và nhóm R04).
+
+---
+
+# 🔴 <span style="color:#c00">D07 — Mục tiêu sản phẩm: cá nhân hóa theo người dùng (11/12/2026)</span>
+
+**Bối cảnh:** mỗi người một mức lương, một hoàn cảnh; ngưỡng chung (DSR 30/50%…) phần lớn chưa có căn cứ — chỉ 2/9 ngưỡng có luật (Điều 468 BLDS, Điều 201 BLHS). Chủ dự án muốn người dùng tự đặt ngưỡng, hệ thống chỉ gợi ý.
+
+**Quyết định:**
+1. **Cá nhân hóa là mục tiêu sản phẩm** từ nay: mọi tính năng mới phải trả lời "điều chỉnh theo từng người thế nào".
+2. **Hai loại ngưỡng:**
+   - *Theo luật* — **khóa**, người dùng không sửa: lãi 20%/năm (Điều 468 BLDS), lãi ≥ 100%/năm với bên ngoài TCTD (Điều 201 BLHS).
+   - *Cá nhân hóa* — người dùng tự đặt: DSR Vàng/Đỏ, lãi Đỏ 50%, dồn hạn (15%, 7 ngày), khoản nhỏ (1 triệu, 5 khoản). Mặc định = giá trị gợi ý **kèm nguồn** (luật, mốc tài chính hoặc chuyên gia — nguồn chốt sau, P14).
+3. **Chống tự tắt cảnh báo:** ngưỡng cá nhân chỉ sửa trong khoảng cho phép (P12); khi khác mặc định, hiện song song "theo ngưỡng của bạn" và "theo ngưỡng gợi ý", và ghi "đang dùng ngưỡng tự đặt" trên sheet/bản xuất.
+4. **Lãi suất vẫn do hệ thống tính** (IRR từ số tiền nhận, số kỳ, tiền mỗi kỳ); người dùng không nhập lãi. Kết nối ngân hàng sau này chỉ thay nguồn đầu vào, công thức và test giữ nguyên.
+
+**Lý do:** ngưỡng cố định áp cho mọi mức lương dễ báo sai; nhưng cho sửa tự do thì người đang nợ nhiều có thể nâng ngưỡng để "hết Đỏ" → mô hình mất tác dụng. Ngưỡng luật không phải sở thích nên không cho sửa.
+
+**Hệ quả:**
+- Phải đổi sheet Hồ sơ (khóa ô ngưỡng luật, kiểm khoảng, cột mức "theo gợi ý") và oracle (tính 2 bộ mức) → MAJOR khi làm (3.0.0). Làm theo quy trình D04: đặc tả → test → code → verify.
+- Mở P11–P14 (bảng dưới).
+
+---
+
+# 🔴 <span style="color:#c00">D08 — Thêm mức Cam giữa Vàng và Đỏ (12/12/2026)</span>
+
+**Bối cảnh:** chủ dự án muốn phân biệt "bắt đầu đáng để ý" và "sắp nguy hiểm": Vàng nhắc ít, Cam nhắc nhiều hơn, trước khi thành Đỏ.
+
+**Quyết định:**
+1. Thang 4 mức: **Xanh < Vàng < Cam < Đỏ**. Mức tổng = mức nặng nhất.
+2. Ngưỡng Cam (gợi ý, **phán đoán**, người dùng chỉnh được theo D07):
+   - R01 DSR ≥ 40% (giữa Vàng 30% và Đỏ 50%).
+   - R03 APR ≥ 35%/năm (giữa 20% và 50%).
+   - R05 dồn hạn ≥ 25% thu nhập.
+   - R02 bật **cả hai** điều kiện (≥ 5 khoản nhỏ **và** tổng còn phải trả ≥ 1 tháng thu nhập).
+   - Không có Cam: R04 (2 ngưỡng luật, khóa), R07, R08 (Đỏ), R06 (tắt).
+3. Tần suất nhắc theo mức (gắn P11, người dùng chỉnh được, riêng Đỏ không tắt được): Xanh không nhắc; Vàng ít (gợi ý 1 lần/tuần); Cam nhiều hơn (gợi ý mỗi lần mở + 3 lần/tuần); Đỏ ngay và mỗi ngày, kèm dòng trợ giúp. V0 (sheet) chỉ có màu, chưa có thông báo.
+
+**Hệ quả:**
+- Đổi logic + thang mức → MAJOR. **Gộp vào 3.0.0 cùng D07** (một lần đổi sheet, một lần tải lại).
+- Ca chuẩn đổi kết quả: **T04** (APR 39,2%) Vàng → **Cam**. Các ca khác giữ nguyên. Cần thêm ca biên Cam (DSR 40%, APR 35%, dồn hạn 25%, R02 đủ 2 điều kiện).
+- Code phải sửa: `WORST` (oracle), chuỗi IF + định dạng màu (build.py), `rules.json` (ngưỡng `*_cam`), test, verify_sheet.
+- Nên chuyển danh sách mức vào `rules.json` để lần sau thêm mức không phải sửa code.
+
+**Trạng thái:** đã làm ở 3.0.0 (12/12/2026) cùng D07; `rules.json` có `muc`, `khoa`, `khoang`, `thu_tu`. Test 37/37, verify 234/234, Google Sheets 4/4.
+
+---
+
+## 🔹 D09 — Chốt P11: câu nhắn theo quy tắc × mức (12/12/2026)
+
+**Quyết định:** làm `messages.json` (16 ô × 3 câu), hàm `loi_nhan.py` (oracle cho câu nhắn) và cột "Lời nhắn" trên sheet Cảnh báo. Đỏ nghiêm túc + dòng trợ giúp cho **mọi** quy tắc Đỏ (rộng hơn SPEC cũ chỉ R04/R07/R08, theo CLAUDE.md "cảnh báo Đỏ kèm hướng dẫn"). Chỗ trống chỉ dùng chỉ số tổng hợp (không dùng tên khoản, tiền VND) để sheet hiển thị giống hệt oracle bất kể ngôn ngữ máy (dấu phẩy/chấm thập phân).
+
+**Hệ quả:** PATCH 3.0.1 (chỉ thêm câu chữ, không đổi logic mức). Test riêng `test_loi_nhan.py`; `verify_sheet.py` so cả cột Lời nhắn.
+
+## 🔹 D10 — Chốt P10: phí một lần nhập bằng "số tiền thực nhận" (12/12/2026)
+
+**Bối cảnh:** phí chuyển đổi trả góp 0%, phí bảo hiểm khoản vay, phí trừ lúc giải ngân làm người dùng phân vân nhập giá gốc hay số sau phí: 6/20 hồ sơ qua 2 đợt khảo sát (V0: S02, S03, S10; đợt 2: S11, S12, S15). Nhập giá gốc → APR = 0 → R03 báo thấp rủi ro (P04).
+
+**Quyết định:** không thêm biến. `so_tien_nhan` = số tiền thực vào tay / giá món hàng **sau khi trừ mọi phí trả một lần** (phí trả lúc đầu hoặc trừ thẳng vào khoản vay). Phí đã tính trong tiền mỗi kỳ thì không trừ lại. APR và chi phí vay tự phản ánh phí. Sửa tiêu đề cột E, dòng Hướng dẫn và ví dụ.
+
+**Hệ quả:** PATCH 3.0.2 (chỉ câu chữ, công thức không đổi). Thêm T13 (trả góp 0% 1,8tr, 6 × 300k, phí 5% → thực nhận 1,71tr → APR ≈ 19,4%, chi phí 90k; nhập giá gốc → APR 0).
+
+## 🔹 D11 — Chốt P15: "Kỳ đã trả" chỉ tính kỳ đã đóng xong (12/12/2026)
+
+**Bối cảnh:** S17 (khảo sát đợt 2) đang trễ hạn, không biết "Kỳ đã trả" có tính kỳ đang trễ không.
+
+**Quyết định:** `ky_da_tra` = số kỳ **đã đóng đủ tiền**. Kỳ đang trễ (chưa đóng) không tính; đánh dấu riêng ở `dang_tre_han`. Cách hiểu này cho kỳ còn lại và tiền còn phải trả lớn hơn → không báo thấp rủi ro (P04).
+
+**Hệ quả:** PATCH 3.0.3 (tiêu đề cột J + 1 dòng Hướng dẫn; công thức không đổi, không thêm test tính toán).
+
+# 🔴 <span style="color:#c00">D12 — Chốt P08: thẻ tín dụng dư nợ quay vòng + quy tắc R09 (12/12/2026)</span>
+
+**Bối cảnh:** dư nợ thẻ trả tối thiểu không nhập được vào bảng "Khoản nợ" (không có số kỳ cố định): 5 lần nhắc qua 2 đợt khảo sát (V0: S03, S04; đợt 2: S13, S14, S18). Trả tối thiểu là bẫy nợ điển hình: lãi thẻ ~30–40%/năm, trả hết mất nhiều năm hoặc không bao giờ hết.
+
+**Chủ dự án chọn (12/12/2026), cả 3 theo phương án đề xuất:**
+1. **Lãi do hệ thống tính** (giữ D07): người dùng nhập dư nợ sao kê + **tiền lãi trên sao kê**; lãi tháng i = tiền lãi / dư nợ, lãi thật/năm = (1 + i)^12 − 1. Không bắt người dùng gõ % lãi.
+2. **Thêm R09 "Bẫy trả tối thiểu"**: trả mỗi tháng ≤ tiền lãi → **Đỏ** (nợ không bao giờ hết); số tháng trả hết > `the_so_thang_vang` (gợi ý 24, chỉnh 12–60) → **Vàng**.
+3. **Sheet riêng "Thẻ tín dụng"** (10 dòng); sheet "Khoản nợ" giữ nguyên cột.
+
+**Thẻ ảnh hưởng quy tắc cũ:** cộng tiền trả/tháng vào M (R01, DSR) và dồn hạn (R05); lãi thật vào lãi cao nhất (R03); trễ hạn vào R08. Không vào R02 (không phải khoản trả góp nhỏ), không vào R04 (bên phát hành thẻ là TCTD), không vào R07 (không có mục đích).
+
+**Hệ quả:** MAJOR 4.0.0 (thêm quy tắc, thêm nhánh nhập). Ca T14–T17. Shortcut: dùng lãi tháng của sao kê gần nhất làm lãi cố định, bỏ qua phí thường niên và lãi rút tiền mặt khác mức — sửa ở V2 khi có engine dòng tiền.
+
+---
+
+## Chờ chốt
+
+| Mã | Vấn đề | Phương án đề xuất |
+|---|---|---|
+| P06 | Kỳ trả theo tuần / 14 ngày | Thêm biến `don_vi_ky` (tháng/tuần/14 ngày), mặc định tháng; quy đổi về tháng khi tính DSR, APR |
+| P07 | Vay chỉ trả lãi, gốc trả cuối kỳ (bullet) | Thêm biến `tien_ky_cuoi` tùy chọn; IRR dùng dòng tiền không đều |
+| P08 | ~~Đã chốt → D12~~ Dư nợ thẻ tín dụng xoay vòng (không có số kỳ cố định) | Nhánh riêng: dư nợ + lãi suất thẻ + số tiền trả tối thiểu |
+| P09 | Phí phạt trễ hạn | Thêm biến `phi_phat` tùy chọn, cộng vào nghĩa vụ tháng |
+| P10 | ~~Đã chốt → D10~~ Phí một lần (phí chuyển đổi trả góp 0%, phí trừ lúc giải ngân) — S02, S03, S10 khảo sát V0 | Hướng dẫn nhập "số tiền thực nhận" (đã trừ phí) vào `so_tien_nhan`; APR tự phản ánh phí. Không thêm biến |
+| P04 | Đầu vào người dùng lệch về phía báo thấp rủi ro | Hỏi "số tiền thực vào tài khoản"; `Không rõ` bên cho vay xử lý như không phải TCTD; hiện độ tin cậy khi thiếu ô |
+| P11 | ~~Đã chốt → D09~~ Thông báo thân thiện theo mức (ý của chủ dự án: giọng gần gũi kiểu Duolingo) | Bộ câu nhắn theo **quy tắc × mức** trong `messages.json`, chọn ngẫu nhiên; không phán xét, Đỏ giọng nghiêm túc + luôn kèm dòng trợ giúp pháp lý/công an. V0: ô "Lời nhắn" trên sheet; V1: toast; V2: thông báo đẩy. Đổi câu chữ = PATCH. Test: ≥ 3 câu mỗi ô, câu Đỏ có dòng trợ giúp, danh sách từ cấm |
+| P12 | Khoảng cho phép sửa ngưỡng cá nhân (D07) | **Đề xuất 12/12, dùng trong 3.0.0** (bảng "Ngưỡng người dùng tự đặt" trong SPEC, `khoang` trong `rules.json`); thứ tự Vàng < Cam < Đỏ chặt. Phán đoán, hiệu chỉnh ở V3. **Khảo sát đợt 2:** 2/10 sửa (chỉ DSR: siết 25/35/45, nới 35/45/55), đều trong khoảng, không ai chạm biên → giữ khoảng |
+| P15 | ~~Đã chốt → D11~~ "Kỳ đã trả" khi đang trễ hạn: có tính kỳ đang trễ không? (S17 đợt 2) | Ghi rõ trong Hướng dẫn + ghi chú cột: chỉ tính kỳ đã đóng xong. Đổi câu chữ = PATCH |
+| P16 | Thu nhập không cố định ngày / nhiều nguồn (S16, S20 đợt 2) | Cho nhập nhiều nguồn thu nhập, mỗi nguồn có ngày nhận; dồn hạn tính theo ngày nhận chính. Cần đặc tả + biến mới — cân nhắc ở V1 |
+| P13 | Cá nhân hóa theo thu nhập: quy tắc "tiền còn lại sau nghĩa vụ + chi thiết yếu" | Thêm quy tắc mới (R09): còn lại < X/tháng → Đỏ; X theo mốc tài chính (chuẩn nghèo, lương tối thiểu vùng…) — cân nhắc sau |
+| P14 | Căn cứ cho ngưỡng gợi ý (DSR 30/50%, lãi Đỏ 50%, dồn hạn, khoản nhỏ) | Tra nguồn (văn bản NHNN, chuẩn DTI quốc tế, nghiên cứu BNPL); ghi bảng "căn cứ ngưỡng" trong SPEC; không có nguồn → ghi "phán đoán, chờ hiệu chỉnh". **Đã tra 12/12/2026** → bảng trong SPEC: 2 luật, 2 chuẩn tham chiếu (DSR 50% ECB; DSR 30% yếu — quy tắc 20/10 gợi ý ~10% cho nợ tiêu dùng), 3 phán đoán. **Chốt 12/12:** chỉ 2 ngưỡng luật khóa (R04 20%, 100%); 7 ngưỡng còn lại là gợi ý chỉnh được, mặc định giữ nguyên (DSR Vàng 30%). Phát sinh: tách `apr_vang` R03/R04 ở 3.0.0 |

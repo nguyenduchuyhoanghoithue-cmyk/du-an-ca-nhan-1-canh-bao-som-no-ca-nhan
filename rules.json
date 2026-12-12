@@ -1,0 +1,200 @@
+{
+  "phien_ban": "4.0.0",
+  "ngay_hieu_luc": "2026-12-12",
+  "quyet_dinh": [
+    "D03",
+    "D04",
+    "D06",
+    "D07",
+    "D08",
+    "D09",
+    "D10",
+    "D11",
+    "D12"
+  ],
+  "muc": [
+    "Xanh",
+    "Vàng",
+    "Cam",
+    "Đỏ"
+  ],
+  "danh_muc": {
+    "loai": [
+      "Mua trước trả sau",
+      "Thẻ tín dụng",
+      "App vay",
+      "Trả góp",
+      "Vay người quen",
+      "Vay ngân hàng",
+      "Vay tiêu dùng",
+      "Khác"
+    ],
+    "ben_cho_vay": [
+      "Ngân hàng",
+      "Tổ chức tín dụng/Công ty tài chính",
+      "Ví điện tử / BNPL",
+      "Cá nhân",
+      "Không rõ"
+    ],
+    "muc_dich": [
+      "Mua sắm",
+      "Sinh hoạt",
+      "Khẩn cấp",
+      "Học tập / Công việc",
+      "Kinh doanh nhỏ",
+      "Trả khoản khác"
+    ],
+    "dang_tre_han": [
+      "Không",
+      "Có"
+    ]
+  },
+  "nhom": {
+    "tctd": [
+      "Ngân hàng",
+      "Tổ chức tín dụng/Công ty tài chính"
+    ],
+    "vay_tra_no": [
+      "Trả khoản khác"
+    ],
+    "tre_han": [
+      "Có"
+    ]
+  },
+  "dong_nghia": {
+    "Trả nợ khoản khác": "Trả khoản khác",
+    "Y tế / Khẩn cấp": "Khẩn cấp",
+    "Cá nhân / Người quen": "Cá nhân",
+    "Vay cá nhân / người quen": "Vay người quen"
+  },
+  "nguong": {
+    "dsr_vang": 0.3,
+    "dsr_cam": 0.4,
+    "dsr_do": 0.5,
+    "apr_vang": 0.2,
+    "apr_cam": 0.35,
+    "apr_do": 0.5,
+    "apr_tran_dan_su": 0.2,
+    "apr_do_ngoai_tctd": 1.0,
+    "don_han_vang": 0.15,
+    "don_han_cam": 0.25,
+    "don_han_so_ngay": 7,
+    "khoan_nho_tien_ky": 1000000,
+    "khoan_nho_so_khoan": 5,
+    "the_so_thang_vang": 24
+  },
+  "khoa": [
+    "apr_tran_dan_su",
+    "apr_do_ngoai_tctd"
+  ],
+  "khoang": {
+    "dsr_vang": [
+      0.1,
+      0.4
+    ],
+    "dsr_cam": [
+      0.2,
+      0.5
+    ],
+    "dsr_do": [
+      0.3,
+      0.6
+    ],
+    "apr_vang": [
+      0.1,
+      0.3
+    ],
+    "apr_cam": [
+      0.2,
+      0.5
+    ],
+    "apr_do": [
+      0.3,
+      1.0
+    ],
+    "don_han_vang": [
+      0.05,
+      0.3
+    ],
+    "don_han_cam": [
+      0.1,
+      0.4
+    ],
+    "don_han_so_ngay": [
+      3,
+      10
+    ],
+    "khoan_nho_tien_ky": [
+      300000,
+      2000000
+    ],
+    "khoan_nho_so_khoan": [
+      3,
+      10
+    ],
+    "the_so_thang_vang": [
+      12,
+      60
+    ]
+  },
+  "thu_tu": [
+    [
+      "dsr_vang",
+      "dsr_cam",
+      "dsr_do"
+    ],
+    [
+      "apr_vang",
+      "apr_cam",
+      "apr_do"
+    ],
+    [
+      "don_han_vang",
+      "don_han_cam"
+    ]
+  ],
+  "so_nguyen": [
+    "don_han_so_ngay",
+    "khoan_nho_so_khoan",
+    "the_so_thang_vang"
+  ],
+  "quy_tac": {
+    "R01": {
+      "ten": "Gánh nặng nghĩa vụ",
+      "ap_dung": true
+    },
+    "R02": {
+      "ten": "Tích tiểu thành đại",
+      "ap_dung": true
+    },
+    "R03": {
+      "ten": "Lãi suất thật cao",
+      "ap_dung": true
+    },
+    "R04": {
+      "ten": "Dấu hiệu lãi vượt luật",
+      "ap_dung": true
+    },
+    "R05": {
+      "ten": "Dồn hạn trước lương",
+      "ap_dung": true
+    },
+    "R06": {
+      "ten": "Xu hướng tăng",
+      "ap_dung": false,
+      "ly_do": "Cần lịch sử nhiều tháng, áp dụng từ V3"
+    },
+    "R07": {
+      "ten": "Vay để trả nợ",
+      "ap_dung": true
+    },
+    "R08": {
+      "ten": "Trễ hạn",
+      "ap_dung": true
+    },
+    "R09": {
+      "ten": "Bẫy trả tối thiểu",
+      "ap_dung": true
+    }
+  }
+}

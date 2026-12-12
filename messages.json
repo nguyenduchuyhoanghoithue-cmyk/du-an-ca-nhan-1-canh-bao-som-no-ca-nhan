@@ -1,0 +1,145 @@
+{
+  "phien_ban": "4.0.0",
+  "quyet_dinh": [
+    "D09",
+    "D12"
+  ],
+  "tro_giup": "Cần hỗ trợ: Trung tâm trợ giúp pháp lý nhà nước (miễn phí); nếu bị đe dọa, khủng bố đòi nợ thì báo công an hoặc gọi 113.",
+  "tan_suat": {
+    "Vàng": "ít — gợi ý 1 lần/tuần",
+    "Cam": "nhiều hơn — gợi ý mỗi lần mở + 3 lần/tuần",
+    "Đỏ": "mỗi ngày, không tắt được"
+  },
+  "cho_trong": {
+    "R01": [
+      "dsr"
+    ],
+    "R02": [
+      "so_khoan_nho"
+    ],
+    "R03": [
+      "apr"
+    ],
+    "R04": [],
+    "R05": [
+      "don_han"
+    ],
+    "R07": [],
+    "R08": [],
+    "R09": [
+      "so_thang"
+    ]
+  },
+  "tu_cam": [
+    "ngu",
+    "dốt",
+    "tiêu hoang",
+    "hoang phí",
+    "phá của",
+    "con nợ",
+    "vô trách nhiệm",
+    "nghiện",
+    "xấu hổ",
+    "thất bại",
+    "đáng đời",
+    "ngốc"
+  ],
+  "cau": {
+    "R01": {
+      "Vàng": [
+        "Tháng này bạn dành {dsr} thu nhập để trả nợ rồi đó. Chậm lại xíu nha 🐢",
+        "Ê, {dsr} thu nhập đã có chỗ đi rồi. Khoan mở thêm khoản trả góp mới nhé 😉",
+        "Tiền trả nợ đang chiếm {dsr} thu nhập. Vẫn ổn, nhưng nên dừng ở đây thôi nha."
+      ],
+      "Cam": [
+        "Ối dồi ôi, {dsr} thu nhập đi trả nợ rồi! Tạm đừng vay hay trả góp thêm gì nhé 🙏",
+        "{dsr} thu nhập dành cho trả nợ — mức này đã khá nặng. Thử xem khoản nào trả sớm được không nha.",
+        "Bạn ơi, tiền trả nợ đang lên tới {dsr} thu nhập. Tháng này ưu tiên trả bớt trước khi mua sắm thêm nha 💪"
+      ],
+      "Đỏ": [
+        "Bạn đang dùng {dsr} thu nhập để trả nợ. Nên dừng vay thêm và liệt kê lại toàn bộ khoản nợ.",
+        "Tiền trả nợ đã chiếm {dsr} thu nhập, phần còn lại khó đủ cho sinh hoạt. Hãy lập lộ trình trả trước khi nhận thêm khoản mới.",
+        "Mức trả nợ {dsr} thu nhập là mức rủi ro cao. Bạn nên nói chuyện với người thân tin cậy hoặc bên cho vay để giãn khoản trả."
+      ]
+    },
+    "R02": {
+      "Vàng": [
+        "Bạn đang có {so_khoan_nho} khoản trả góp nhỏ. Từng khoản thì nhẹ, cộng lại thì không nhẹ đâu nha 🧩",
+        "{so_khoan_nho} khoản nhỏ đang chạy cùng lúc. Thử cộng lại xem mỗi tháng tổng là bao nhiêu nhé.",
+        "Tích tiểu thành đại: {so_khoan_nho} khoản nhỏ rồi đó. Món nhỏ thì cân nhắc trả thẳng thay vì trả góp nha 😉"
+      ],
+      "Cam": [
+        "Ối, {so_khoan_nho} khoản nhỏ mà tổng còn phải trả đã hơn một tháng thu nhập rồi! Tạm ngừng mua trả góp món nhỏ nhé 🙏",
+        "{so_khoan_nho} khoản nhỏ đang cộng lại thành một khoản lớn. Tháng này đừng thêm khoản nào nữa nha.",
+        "Bạn ơi, khoản nhỏ nhiều quá rồi ({so_khoan_nho} khoản). Trả dứt điểm vài khoản trước cho nhẹ đầu nha 💪"
+      ]
+    },
+    "R03": {
+      "Vàng": [
+        "Có khoản đang tính lãi thật khoảng {apr}/năm. Không ít đâu nha 👀",
+        "Lãi thật cao nhất của bạn là {apr}/năm. Nếu dư tiền, trả khoản này trước nhé.",
+        "Phí nhỏ mỗi kỳ có thể thành lãi {apr}/năm đó. Đọc kỹ điều khoản trước khi vay tiếp nha."
+      ],
+      "Cam": [
+        "Ối dồi ôi, có khoản lãi thật tới {apr}/năm! Ưu tiên trả nó trước nha 🔥",
+        "Lãi {apr}/năm là đắt rồi đó bạn. Thử hỏi bên cho vay về trả trước hạn nhé.",
+        "Khoản lãi cao nhất đang ở mức {apr}/năm. Đừng vay thêm từ nguồn này nha 🙅"
+      ],
+      "Đỏ": [
+        "Có khoản đang tính lãi thật {apr}/năm, rất cao. Nên ưu tiên trả khoản này và không vay thêm từ nguồn đó.",
+        "Lãi {apr}/năm khiến nợ tăng rất nhanh. Hãy kiểm tra lại hợp đồng và tính phương án trả sớm.",
+        "Mức lãi {apr}/năm là mức rủi ro cao. Đừng vay khoản mới để trả khoản này."
+      ]
+    },
+    "R04": {
+      "Vàng": [
+        "Có khoản vay ngoài ngân hàng/công ty tài chính với lãi vượt 20%/năm. Theo Bộ luật Dân sự, phần lãi vượt mức trần này không có hiệu lực 📄",
+        "Khoản vay cá nhân/không rõ nguồn có lãi vượt mức trần 20%/năm. Giữ lại giấy tờ, tin nhắn thỏa thuận vay nhé.",
+        "Lãi khoản này vượt mức trần dân sự 20%/năm. Trước khi vay tiếp từ nguồn này, hỏi lại người có chuyên môn nha."
+      ],
+      "Đỏ": [
+        "Có khoản vay ngoài tổ chức tín dụng với lãi từ 100%/năm trở lên, gấp 5 lần mức trần. Đây có thể là dấu hiệu cho vay lãi nặng.",
+        "Lãi khoản này rất cao so với mức luật cho phép. Giữ lại mọi bằng chứng (hợp đồng, tin nhắn, chuyển khoản) và không vay thêm.",
+        "Khoản này có dấu hiệu cho vay lãi nặng. Bạn không phải đối mặt một mình, hãy tìm trợ giúp pháp lý."
+      ]
+    },
+    "R05": {
+      "Vàng": [
+        "Sắp tới ngày lương mà nhiều khoản đến hạn cùng lúc ({don_han} thu nhập). Đặt nhắc sớm nha ⏰",
+        "{don_han} thu nhập đến hạn ngay trước ngày lương. Thử xin đổi ngày đến hạn sang sau ngày lương nhé.",
+        "Mấy ngày trước lương hơi căng đó ({don_han} thu nhập phải trả). Để dành sẵn một khoản nha 😉"
+      ],
+      "Cam": [
+        "Ối, {don_han} thu nhập dồn vào mấy ngày trước lương! Dễ trễ hạn lắm, xin đổi ngày đến hạn ngay nhé ⏰",
+        "Trước ngày lương bạn phải trả tới {don_han} thu nhập. Đặt nhắc và chuẩn bị tiền từ tháng trước nha.",
+        "Lịch trả đang dồn cục ({don_han} thu nhập). Gọi bên cho vay hỏi dời ngày đến hạn nha 📞"
+      ]
+    },
+    "R07": {
+      "Đỏ": [
+        "Có khoản vay để trả khoản khác. Đây là dấu hiệu nợ chồng nợ, hãy liệt kê toàn bộ nợ và lập lộ trình trả.",
+        "Vay mới để trả nợ cũ thường làm tổng nợ tăng lên. Dừng vay thêm và tìm người tư vấn tin cậy.",
+        "Bạn đang dùng khoản vay này để trả khoản khác. Hãy nói chuyện với bên cho vay về giãn nợ thay vì vay tiếp."
+      ]
+    },
+    "R08": {
+      "Đỏ": [
+        "Có khoản đang trễ hạn. Liên hệ bên cho vay ngay hôm nay để hỏi cách xử lý và phí phạt.",
+        "Khoản trễ hạn có thể phát sinh phí phạt và lãi quá hạn. Ưu tiên trả khoản này trước.",
+        "Trễ hạn không phải ngõ cụt. Gọi bên cho vay sớm thường có nhiều lựa chọn hơn để xử lý."
+      ]
+    },
+    "R09": {
+      "Vàng": [
+        "Với mức trả hiện tại, thẻ tín dụng cần khoảng {so_thang} tháng mới hết nợ. Trả thêm chút mỗi tháng là rút ngắn nhiều lắm đó 💳",
+        "Trả kiểu này thì {so_thang} tháng nữa thẻ mới sạch nợ. Thử nâng số tiền trả lên xem sao nha 😉",
+        "Thẻ đang kéo dài tới {so_thang} tháng. Tạm cất thẻ, ưu tiên trả nhiều hơn mức tối thiểu nhé."
+      ],
+      "Đỏ": [
+        "Số tiền trả mỗi tháng chưa đủ tiền lãi thẻ, nên dư nợ sẽ không giảm. Hãy tăng số tiền trả và ngừng tiêu bằng thẻ.",
+        "Chỉ trả bằng hoặc thấp hơn tiền lãi thì nợ thẻ không giảm. Hỏi ngân hàng về chuyển dư nợ sang trả góp lãi thấp hơn.",
+        "Dư nợ thẻ đang đứng yên hoặc tăng. Ưu tiên trả thẻ trước các khoản chi khác và tạm khóa thẻ."
+      ]
+    }
+  }
+}

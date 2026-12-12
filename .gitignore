@@ -1,0 +1,9 @@
+# Dữ liệu khảo sát gốc của người thật — không bao giờ đưa lên
+Canh_Bao_Som_No_Ca_Nhan_10_Ho_So_Ban_Sao/
+KhaoSat_Dot2_CanhBaoSomNoCaNhan_10_HoSo/
+*.zip
+
+__pycache__/
+*.pyc
+~$*.xlsx
+.claude/
