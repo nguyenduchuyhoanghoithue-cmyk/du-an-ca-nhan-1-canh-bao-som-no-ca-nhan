@@ -287,6 +287,62 @@ Bản MVP được nghiệm thu khi toàn bộ ca dưới đây chạy đúng, t
 
 Giá trị APR được tính độc lập bằng oracle Python (`oracle.py`, 44 test) và đối chiếu với hàm RATE của sheet (`verify_sheet.py`: 249/249 ca khớp, 12/12/2026).
 
+## Đặc tả V1 (web chạy trên máy, D13)
+
+V1.0 là trang web tĩnh chạy cùng bộ quy tắc 4.0.0, tính năng ngang sheet V0 cộng lời nhắn ngẫu nhiên, kiểm tra trước khi mua, xuất/nhập và xóa dữ liệu. Engine viết lại độc lập và phải khớp đáp án oracle 100%.
+
+**Kiến trúc**
+
+| Phần | File | Ghi chú |
+| --- | --- | --- |
+| Giao diện | `web/index.html`, `web/app.js`, `web/style.css` | HTML + JS thuần (ES module), không thư viện, không build |
+| Engine | `web/engine.js` | Hàm thuần, không đụng DOM, không đọc localStorage; chạy được trên Node |
+| Cấu hình | `rules.json`, `messages.json` ở gốc repo | App tải bằng đường dẫn tương đối; không chép thành bản thứ hai |
+| Đáp án | `golden.json` do `gen_golden.py` sinh từ `oracle.py` + `loi_nhan.py` | Ca chuẩn T01–T17, ca biên của `verify_sheet.py`, 200 người trong `data.xlsx` |
+| Test engine | `web/test_engine.mjs` | `node web/test_engine.mjs`, thoát mã 1 nếu lệch |
+
+Chạy tại máy: `python -m http.server` ở gốc repo, mở `http://localhost:8000/web/`. Mở trực tiếp file (`file://`) không tải được cấu hình; khi đó app báo lỗi rõ ràng, không chạy với ngưỡng mặc định ngầm.
+
+**Engine** (tên hàm theo danh mục biến; đầu vào/đầu ra bằng đối tượng JSON)
+
+- `validate(hoSo, khoan, the, nguong)` → danh sách lỗi; có lỗi thì không tính (T11, T17, ngưỡng ngoài khoảng / sai thứ tự / sửa ngưỡng khóa).
+- `aprKhoan(so_tien_nhan, so_ky, tien_moi_ky)` → APR năm; tổng trả = số nhận → 0; giải r bằng chia đôi hoặc Newton có chặn, sai số r ≤ 1e-10.
+- `theChiSo(du_no, tien_lai, tra)` → {apr, so_thang}; so\_thang = ∞ khi trả ≤ tiền lãi (công thức 7).
+- `danhGia(hoSo, khoan, the, nguong)` → {chi so: M, DSR, APR cao nhất, dồn hạn, số khoản nhỏ, số tháng thẻ; muc từng quy tắc; muc tổng} cho **cả hai bộ ngưỡng** (người dùng và gợi ý), kèm `phien_ban` quy tắc.
+- `loiNhan(ketQua, chon)` → câu nhắn theo quy tắc × mức; `chon` là hàm chọn chỉ số câu (app: ngẫu nhiên; test: cố định 0, 1, 2). Đỏ luôn nối `tro_giup`.
+- So sánh ngưỡng, làm tròn phần trăm (nửa lên) và so chuỗi danh mục (phân biệt hoa thường, như sau L18) **giống oracle**.
+
+**Màn hình** (điện thoại trước, một trang, thanh tab dưới)
+
+1. **Tổng quan:** mức tổng (màu + chữ, không chỉ màu), M, DSR, lãi thật cao nhất, dồn hạn; bảng R01–R09: mức theo ngưỡng của bạn, mức theo gợi ý, lời nhắn. Nhãn "Đang dùng ngưỡng tự đặt" khi khác gợi ý. Mức Đỏ hiện khối trợ giúp (công an/113, trợ giúp pháp lý miễn phí).
+2. **Khoản nợ:** danh sách + thêm/sửa/xóa; nút "Đã trả thêm 1 kỳ" (`ky_da_tra` + 1, không vượt `so_ky`); bật/tắt "Đang trễ hạn". Ô nhập số tiền kèm gợi ý D10 (số thực nhận đã trừ phí).
+3. **Thẻ tín dụng:** như sheet "Thẻ tín dụng"; hiện lãi thật/năm và số tháng trả hết ("Không trả hết" khi ∞).
+4. **Hồ sơ và ngưỡng:** thu nhập, ngày lương, chi thiết yếu; mỗi ngưỡng có ô nhập giới hạn theo `khoang`, hiện giá trị gợi ý và nguồn căn cứ; ngưỡng khóa hiện nhưng không sửa được; nút "Về gợi ý".
+5. **Kiểm tra trước khi mua (T10):** nhập một khoản dự định → hiện mức và DSR trước/sau; đóng lại không lưu gì.
+6. **Dữ liệu:** xuất JSON, nhập JSON, "Xóa hết dữ liệu" (hỏi xác nhận, ghi rõ không hoàn tác được); phiên bản app, phiên bản quy tắc; tuyên bố quyền riêng tư và miễn trừ.
+
+**Lưu trữ và file xuất**
+
+- localStorage, một khóa `ews_v1`. Nội dung = file xuất: `{"phien_ban_du_lieu": 1, "phien_ban_quy_tac": "4.0.0", "ho_so": {...}, "nguong": {...}, "khoan": [...], "the": [...]}`; tên trường theo danh mục biến.
+- Nhập file: kiểm bằng `validate`; sai thì từ chối cả file, giữ dữ liệu cũ. `phien_ban_du_lieu` lạ → từ chối; cũ hơn → chuyển đổi một chiều có test (quy tắc mở rộng 3).
+- Không cookie, không analytics, không font/CDN bên ngoài; thêm thẻ Content-Security-Policy chặn kết nối ra ngoài.
+
+**Phi chức năng riêng V1:** số hiển thị kiểu Việt Nam ("1,2 triệu", "33,3%"); nhập một khoản dưới 30 giây; mỗi ô có nhãn (đọc được bằng trình đọc màn hình); tải xong trong 1 giây trên máy thường (không thư viện).
+
+**Nghiệm thu V1.0**
+
+| Mã | Kiểm tra | Đạt khi |
+| --- | --- | --- |
+| W01 | `node web/test_engine.mjs` với `golden.json` | Mức (2 bộ ngưỡng), lời nhắn khớp 100%; APR, DSR, dồn hạn lệch ≤ 1e-6 |
+| W02 | `golden.json` sinh lại từ oracle hiện hành | `gen_golden.py` chạy lại không đổi file (đáp án không trôi) |
+| W03 | T10 trên app | DSR 33,3% → 46,7%; số khoản không đổi sau khi đóng |
+| W04 | T11, T17, ngưỡng ngoài khoảng, sửa ngưỡng khóa | Bị chặn, báo lỗi rõ, không hiện mức |
+| W05 | Xuất → xóa hết → nhập lại | Dữ liệu và kết quả giống hệt trước khi xóa |
+| W06 | Nhập file sai / phiên bản lạ | Từ chối, dữ liệu cũ còn nguyên |
+| W07 | Thử tay trên trình duyệt, khổ 375 px và máy tính | T01, T10, T11, T14 đúng; không có yêu cầu mạng ra ngoài (tab Network) |
+
+**Ngoài V1.0 → V1.1:** `ngay_bat_dau`, lịch đến hạn 30 ngày, `ky_da_tra` tự tính, R01 tháng tới, tháng hết nợ. Nhắc hạn và `tan_suat` dùng ở V2. Đưa lên GitHub Pages: P17 (chờ chốt).
+
 ## Lộ trình, KPI và kiểm soát code
 
 Mỗi phiên bản chỉ bắt đầu khi phiên bản trước qua được điều kiện chuyển tiếp.

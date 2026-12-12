@@ -22,7 +22,11 @@ Lỗi phát hiện ghi ở `ISSUES.md`, quyết định ghi ở `DECISIONS.md`; 
 
 **Đưa dự án lên GitHub** (công khai, làm bằng chứng portfolio): https://github.com/nguyenduchuyhoanghoithue-cmyk/du-an-ca-nhan-1-canh-bao-som-no-ca-nhan. Thêm `README.md` (bảng bằng chứng kiểm soát) và `.gitignore`. Dữ liệu khảo sát gốc (2 thư mục + 3 file zip) không đưa lên; `SURVEY_V0.md`, `SURVEY_V2.md` (ẩn danh S01–S20) đưa lên theo quyết định của chủ dự án. Test chạy lại trước commit: 44/44 + 13/13. Cài GitHub CLI (`gh`) để tạo repo và push.
 
-**Tiếp theo:** V1 web local (đề xuất: HTML + JS thuần, ngang sheet 4.0.0, engine kiểm bằng đáp án oracle xuất JSON) — chờ chốt, có thể sau 25/12; bật chia sẻ "Người xem" cho template 4.0.0.
+**Tách tiểu luận Big Data khỏi dự án:** bộ nhớ tự động chuyển sang thư mục repo nhóm; phiên tiểu luận đổi thư mục làm việc; thanh bên có 2 mục riêng.
+
+**D13 + đặc tả V1:** chủ dự án đồng ý đề xuất → ghi D13 🔴 (HTML + JS thuần, một nguồn cấu hình, engine độc lập kiểm bằng `golden.json`, phạm vi ngang sheet 4.0.0) và P17 (GitHub Pages, chờ chốt). `SPEC.md` thêm mục "Đặc tả V1": kiến trúc, hàm engine, 6 màn hình, lưu trữ + file xuất (`phien_ban_du_lieu`), nghiệm thu W01–W07. Đồng bộ lên Claude Doc. Chưa đổi quy tắc → vẫn 4.0.0; chưa viết code.
+
+**Tiếp theo:** `gen_golden.py` → `web/test_engine.mjs` (trượt trước) → `web/engine.js` → giao diện; bật chia sẻ "Người xem" cho template 4.0.0.
 
 # 📅 12/12/2026
 

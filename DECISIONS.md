@@ -213,6 +213,27 @@ Quyết định đổi quy tắc/ngưỡng phải cập nhật đặc tả (Clau
 
 ---
 
+# 🔴 <span style="color:#c00">D13 — Kiến trúc và phạm vi V1.0: web tĩnh HTML + JS thuần, ngang sheet 4.0.0 (13/12/2026)</span>
+
+**Bối cảnh:** bộ quy tắc 4.0.0 ổn định (44 + 13 test, sheet khớp oracle 249/249). Sheet không làm được trọn D07/D09: lời nhắn ngẫu nhiên, ngưỡng có giới hạn rõ ràng, dùng trên điện thoại. Chủ dự án đồng ý làm V1 theo đề xuất (13/12/2026).
+
+**Quyết định:**
+1. **Công nghệ:** trang tĩnh HTML + JavaScript thuần (ES module), không thư viện, không bước build. Engine là module JS hàm thuần, chạy được cả trong trình duyệt và Node (để test).
+2. **Một nguồn cấu hình:** app đọc thẳng `rules.json` và `messages.json` ở gốc repo, không chép ra bản thứ hai.
+3. **Engine độc lập với oracle (D04):** viết từ `SPEC.md`, không dịch từ `oracle.py`. Kiểm bằng file đáp án `golden.json` do oracle sinh; engine phải khớp 100%.
+4. **Phạm vi V1.0 = ngang sheet 4.0.0** + lời nhắn ngẫu nhiên + kiểm tra trước khi mua (T10) + xuất/nhập JSON + nút xóa hết. Lịch trả, `ngay_bat_dau`, `ky_da_tra` tự tính, R01 tháng tới để V1.1.
+5. **Dữ liệu chỉ ở trình duyệt** (localStorage); trang không gửi yêu cầu mạng nào ngoài tải file của chính nó.
+
+**Phương án đã loại:**
+- React + Vite: nhiều phụ thuộc, phải build; không thêm giá trị cho mục tiêu "kiểm soát được mô hình".
+- Python/Streamlit: người dùng phải cài Python, không chạy trên điện thoại; dễ dùng chung code với oracle → mất tính độc lập (trái D04).
+
+**Cá nhân hóa (D07):** ngưỡng tự đặt trong khoảng, luôn hiện song song mức theo gợi ý; lời nhắn chọn ngẫu nhiên trong ≥ 3 câu; dữ liệu là của riêng người dùng, xuất/xóa được.
+
+**Hệ quả:** phiên bản app tách khỏi phiên bản quy tắc (app V1.0.0 chạy quy tắc 4.0.0). Thêm `phien_ban_du_lieu` vào file xuất. Chi tiết trong `SPEC.md`, mục "Đặc tả V1". Chưa có thay đổi quy tắc → `rules.json` giữ 4.0.0.
+
+---
+
 ## Chờ chốt
 
 | Mã | Vấn đề | Phương án đề xuất |
@@ -227,5 +248,6 @@ Quyết định đổi quy tắc/ngưỡng phải cập nhật đặc tả (Clau
 | P12 | Khoảng cho phép sửa ngưỡng cá nhân (D07) | **Đề xuất 12/12, dùng trong 3.0.0** (bảng "Ngưỡng người dùng tự đặt" trong SPEC, `khoang` trong `rules.json`); thứ tự Vàng < Cam < Đỏ chặt. Phán đoán, hiệu chỉnh ở V3. **Khảo sát đợt 2:** 2/10 sửa (chỉ DSR: siết 25/35/45, nới 35/45/55), đều trong khoảng, không ai chạm biên → giữ khoảng |
 | P15 | ~~Đã chốt → D11~~ "Kỳ đã trả" khi đang trễ hạn: có tính kỳ đang trễ không? (S17 đợt 2) | Ghi rõ trong Hướng dẫn + ghi chú cột: chỉ tính kỳ đã đóng xong. Đổi câu chữ = PATCH |
 | P16 | Thu nhập không cố định ngày / nhiều nguồn (S16, S20 đợt 2) | Cho nhập nhiều nguồn thu nhập, mỗi nguồn có ngày nhận; dồn hạn tính theo ngày nhận chính. Cần đặc tả + biến mới — cân nhắc ở V1 |
+| P17 | Đưa app V1 lên mạng để mở trên điện thoại (D13) | GitHub Pages từ repo công khai: chỉ là trang tĩnh, dữ liệu vẫn ở trình duyệt người dùng, không analytics, không tài nguyên bên thứ ba. Chạy tại máy: `python -m http.server` ở gốc repo. Chờ chủ dự án chốt khi V1.0 qua nghiệm thu |
 | P13 | Cá nhân hóa theo thu nhập: quy tắc "tiền còn lại sau nghĩa vụ + chi thiết yếu" | Thêm quy tắc mới (R09): còn lại < X/tháng → Đỏ; X theo mốc tài chính (chuẩn nghèo, lương tối thiểu vùng…) — cân nhắc sau |
 | P14 | Căn cứ cho ngưỡng gợi ý (DSR 30/50%, lãi Đỏ 50%, dồn hạn, khoản nhỏ) | Tra nguồn (văn bản NHNN, chuẩn DTI quốc tế, nghiên cứu BNPL); ghi bảng "căn cứ ngưỡng" trong SPEC; không có nguồn → ghi "phán đoán, chờ hiệu chỉnh". **Đã tra 12/12/2026** → bảng trong SPEC: 2 luật, 2 chuẩn tham chiếu (DSR 50% ECB; DSR 30% yếu — quy tắc 20/10 gợi ý ~10% cho nợ tiêu dùng), 3 phán đoán. **Chốt 12/12:** chỉ 2 ngưỡng luật khóa (R04 20%, 100%); 7 ngưỡng còn lại là gợi ý chỉnh được, mặc định giữ nguyên (DSR Vàng 30%). Phát sinh: tách `apr_vang` R03/R04 ở 3.0.0 |
