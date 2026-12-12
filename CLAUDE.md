@@ -10,6 +10,7 @@ Ngôn ngữ làm việc: tiếng Việt. Ưu tiên câu trả lời ngắn, th�
 - Thông điệp với nhà tuyển dụng: **không phải "tôi thích code"**, mà "tôi tự viết đặc tả, tự làm chuẩn đối chiếu, và kiểm soát được code do AI viết" — giống quy trình model validation ở ngân hàng.
 
 ## Nguồn sự thật (đọc trước khi sửa logic)
+- Repo GitHub (công khai, 13/12/2026): https://github.com/nguyenduchuyhoanghoithue-cmyk/du-an-ca-nhan-1-canh-bao-som-no-ca-nhan — dữ liệu khảo sát gốc nằm trong `.gitignore`, không bao giờ đưa lên.
 - Đặc tả đầy đủ (Claude Doc): https://claude.ai/artifact/7sJEduNyKpU1dDnce5VUnk
 - Template V0 trên Google Sheets (quy tắc **4.0.0**, D07–D12: mức Cam, ngưỡng tự đặt, lời nhắn, số tiền thực nhận đã trừ phí, kỳ đã trả không tính kỳ trễ, **sheet Thẻ tín dụng + R09**; tải lên 12/12/2026): https://docs.google.com/spreadsheets/d/1BbFv-HDwi2NC7QWGyOGEPydu9XaP5bZxIL011tBYg8c/edit
   - Link gửi người khảo sát (ép tạo bản sao): https://docs.google.com/spreadsheets/d/1BbFv-HDwi2NC7QWGyOGEPydu9XaP5bZxIL011tBYg8c/copy — chỉ dùng được sau khi bật chia sẻ "Bất kỳ ai có đường liên kết: Người xem".

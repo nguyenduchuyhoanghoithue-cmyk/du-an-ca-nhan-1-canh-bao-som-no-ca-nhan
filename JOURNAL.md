@@ -18,6 +18,12 @@ Lỗi phát hiện ghi ở `ISSUES.md`, quyết định ghi ở `DECISIONS.md`; 
 
 ---
 
+# 📅 13/12/2026
+
+**Đưa dự án lên GitHub** (công khai, làm bằng chứng portfolio): https://github.com/nguyenduchuyhoanghoithue-cmyk/du-an-ca-nhan-1-canh-bao-som-no-ca-nhan. Thêm `README.md` (bảng bằng chứng kiểm soát) và `.gitignore`. Dữ liệu khảo sát gốc (2 thư mục + 3 file zip) không đưa lên; `SURVEY_V0.md`, `SURVEY_V2.md` (ẩn danh S01–S20) đưa lên theo quyết định của chủ dự án. Test chạy lại trước commit: 44/44 + 13/13. Cài GitHub CLI (`gh`) để tạo repo và push.
+
+**Tiếp theo:** V1 web local (đề xuất: HTML + JS thuần, ngang sheet 4.0.0, engine kiểm bằng đáp án oracle xuất JSON) — chờ chốt, có thể sau 25/12; bật chia sẻ "Người xem" cho template 4.0.0.
+
 # 📅 12/12/2026
 
 **Đã làm:** Tra nguồn ngưỡng (P14), ghi bảng "Căn cứ ngưỡng" vào SPEC. Kết quả: 2 ngưỡng có luật (20%, 100%); DSR Đỏ 50% có chuẩn tham chiếu (trần DSTI ECB, nhưng cho vay nhà); DSR Vàng 30% căn cứ yếu; APR Đỏ 50%, dồn hạn, khoản nhỏ là phán đoán. Không tìm thấy văn bản NHNN về trần DSR cho người vay.
