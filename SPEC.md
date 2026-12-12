@@ -298,17 +298,17 @@ V1.0 là trang web tĩnh chạy cùng bộ quy tắc 4.0.0, tính năng ngang sh
 | Giao diện | `web/index.html`, `web/app.js`, `web/style.css` | HTML + JS thuần (ES module), không thư viện, không build |
 | Engine | `web/engine.js` | Hàm thuần, không đụng DOM, không đọc localStorage; chạy được trên Node |
 | Cấu hình | `rules.json`, `messages.json` ở gốc repo | App tải bằng đường dẫn tương đối; không chép thành bản thứ hai |
-| Đáp án | `golden.json` do `gen_golden.py` sinh từ `oracle.py` + `loi_nhan.py` | Ca chuẩn T01–T17, ca biên của `verify_sheet.py`, 200 người trong `data.xlsx` |
+| Đáp án | `golden.json` do `gen_golden.py` sinh từ `oracle.py` + `loi_nhan.py` | 250 ca: bộ `cases.doi_chieu()` dùng chung với `verify_sheet.py` (ca chuẩn, ca biên, 200 người trong `data.xlsx`) + T10 sau khi thêm khoản; `--check` kiểm W02 |
 | Test engine | `web/test_engine.mjs` | `node web/test_engine.mjs`, thoát mã 1 nếu lệch |
 
 Chạy tại máy: `python -m http.server` ở gốc repo, mở `http://localhost:8000/web/`. Mở trực tiếp file (`file://`) không tải được cấu hình; khi đó app báo lỗi rõ ràng, không chạy với ngưỡng mặc định ngầm.
 
-**Engine** (tên hàm theo danh mục biến; đầu vào/đầu ra bằng đối tượng JSON)
+**Engine** (tên hàm theo danh mục biến; đầu vào/đầu ra bằng đối tượng JSON). `engine.js` xuất `taoEngine(rules, messages)` trả về 5 hàm dưới; khoản và thẻ là đối tượng có tên trường theo danh mục biến.
 
-- `validate(hoSo, khoan, the, nguong)` → danh sách lỗi; có lỗi thì không tính (T11, T17, ngưỡng ngoài khoảng / sai thứ tự / sửa ngưỡng khóa).
+- `validate(hoSo, khoan, the, nguong)` → danh sách lỗi `{loai: "nguong" | "du_lieu", thong_bao}`, ngưỡng kiểm trước; có lỗi thì không tính (T11, T17, ngưỡng ngoài khoảng / sai thứ tự / sửa ngưỡng khóa).
 - `aprKhoan(so_tien_nhan, so_ky, tien_moi_ky)` → APR năm; tổng trả = số nhận → 0; giải r bằng chia đôi hoặc Newton có chặn, sai số r ≤ 1e-10.
 - `theChiSo(du_no, tien_lai, tra)` → {apr, so_thang}; so\_thang = ∞ khi trả ≤ tiền lãi (công thức 7).
-- `danhGia(hoSo, khoan, the, nguong)` → {chi so: M, DSR, APR cao nhất, dồn hạn, số khoản nhỏ, số tháng thẻ; muc từng quy tắc; muc tổng} cho **cả hai bộ ngưỡng** (người dùng và gợi ý), kèm `phien_ban` quy tắc.
+- `danhGia(hoSo, khoan, the, nguong)` → `{so_khoan_mo, M, dsr, apr_max, don_han, so_khoan_nho, so_thang, muc, muc_tong, muc_goi_y, muc_tong_goi_y, tu_dat}` (cùng khóa với `ket_qua` trong `golden.json`); mức tính cho **cả hai bộ ngưỡng**, chỉ số theo ngưỡng người dùng.
 - `loiNhan(ketQua, chon)` → câu nhắn theo quy tắc × mức; `chon` là hàm chọn chỉ số câu (app: ngẫu nhiên; test: cố định 0, 1, 2). Đỏ luôn nối `tro_giup`.
 - So sánh ngưỡng, làm tròn phần trăm (nửa lên) và so chuỗi danh mục (phân biệt hoa thường, như sau L18) **giống oracle**.
 

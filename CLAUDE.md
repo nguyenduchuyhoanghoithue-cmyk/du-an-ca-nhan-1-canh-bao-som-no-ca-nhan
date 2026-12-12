@@ -78,6 +78,7 @@ Mức tổng = mức nặng nhất. Cơ sở pháp lý: trần 20%/năm (Điều
 - Quyết định lớn (lộ trình, kiến trúc, phạm vi, quy trình) trong `DECISIONS.md` dùng `# 🔴 <span style="color:#c00">Dxx — …</span>`; quyết định thường dùng `## 🔹 Dxx — …`.
 - Biến mới → đăng ký trong mục "Danh mục biến" của `SPEC.md` trước khi dùng; theo 5 quy tắc mở rộng ở đó.
 - Windows: lệnh là `python` (không phải `python3`); đặt `PYTHONIOENCODING=utf-8` trước khi chạy `gen.py`, nếu không sẽ crash ở `print` (file vẫn được lưu).
+- `gen_golden.py` → `golden.json` (250 ca, đáp án oracle cho engine V1; `--check` thoát mã 1 nếu đáp án trôi). `web/test_engine.mjs` — test engine V1 (`node web/test_engine.mjs`). Bộ ca dùng chung: `cases.doi_chieu()`.
 - `verify_sheet.py` — đối chiếu tự động sheet (LibreOffice tính lại) với oracle: ca chuẩn + ca biên + toàn bộ người trong `data.xlsx`. Chạy: `python verify_sheet.py` (~45 giây, thoát mã 1 nếu lệch). Cần LibreOffice (đã cài, `C:\Program Files\LibreOffice`). Lưu ý: hàm MAXIFS phải ghi `_xlfn.MAXIFS` trong openpyxl. LibreOffice ≠ Google Sheets (L21: Sheets không tự mở rộng mảng) → sau mỗi lần tải template phải thử tay T01/T11 trên Sheets.
 
 ## Trạng thái hiện tại
@@ -88,7 +89,7 @@ Mức tổng = mức nặng nhất. Cơ sở pháp lý: trần 20%/năm (Điều
 - [x] 3.0.0–3.0.1 (D07 cá nhân hóa, D08 mức Cam, D09 lời nhắn): xong 12/12/2026.
 - [x] Khảo sát V0: 10 hồ sơ (D05, nguồn do chủ dự án xác nhận) → `SURVEY_V0.md`. Xanh 2 / Vàng 3 / Đỏ 5; công thức khớp 10/10; vấn đề nằm ở đầu vào (L18, P05, P06–P10).
 - [x] Khảo sát đợt 2: 10 hồ sơ (S11–S20, nguồn do chủ dự án xác nhận, xem L22) → `SURVEY_V2.md`. Xanh 2 / Vàng 3 / Cam 2 / Đỏ 3; sheet khớp oracle 10/10; 2/10 sửa ngưỡng DSR trong khoảng. Ưu tiên tiếp: ~~P10~~ (D10, 3.0.2) → ~~P08~~ (D12, 4.0.0) → P06/P07/P09, ~~P15~~ (D11, 3.0.3), P16. File đổi tên S11–S20 (bỏ họ tên).
-- [ ] V1: web local (dữ liệu lưu trên máy, không đăng nhập, không server), dùng `gen.py` làm bộ kiểm thử hồi quy. **D13 + đặc tả V1 xong (13/12/2026)**: HTML + JS thuần, `web/engine.js` độc lập, kiểm bằng `golden.json` do oracle sinh (nghiệm thu W01–W07 trong `SPEC.md`). Tiếp: `gen_golden.py` → `web/test_engine.mjs` (phải trượt trước) → engine → giao diện. P17 (GitHub Pages) chờ chốt.
+- [ ] V1: web local (dữ liệu lưu trên máy, không đăng nhập, không server), dùng `gen.py` làm bộ kiểm thử hồi quy. **D13 + đặc tả V1 xong (13/12/2026)**: HTML + JS thuần, `web/engine.js` độc lập, kiểm bằng `golden.json` do oracle sinh (nghiệm thu W01–W07 trong `SPEC.md`). Test trước xong (13/12): `golden.json` 250 ca, `web/test_engine.mjs` trượt đúng (0/250 với engine giả). Tiếp: `web/engine.js` viết từ SPEC → giao diện. P17 (GitHub Pages) chờ chốt.
 - [ ] V2: nhắc hạn + engine cân bằng nợ tất định (mô phỏng dòng tiền, avalanche/snowball, "dồn thêm X thì sao"), có oracle và test.
 - [ ] V2.5 (D02): LLM chỉ giải thích kết quả engine V2 và hỏi gợi nhắc khoản bị quên; không tự tính. Điều kiện bắt đầu và bộ kiểm định LLM: xem `DECISIONS.md`.
 - [ ] V3: phân tích hành vi, R06, hiệu chỉnh ngưỡng bằng dữ liệu thật.

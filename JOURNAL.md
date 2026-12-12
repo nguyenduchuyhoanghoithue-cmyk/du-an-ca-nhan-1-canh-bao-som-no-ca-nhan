@@ -26,7 +26,16 @@ Lỗi phát hiện ghi ở `ISSUES.md`, quyết định ghi ở `DECISIONS.md`; 
 
 **D13 + đặc tả V1:** chủ dự án đồng ý đề xuất → ghi D13 🔴 (HTML + JS thuần, một nguồn cấu hình, engine độc lập kiểm bằng `golden.json`, phạm vi ngang sheet 4.0.0) và P17 (GitHub Pages, chờ chốt). `SPEC.md` thêm mục "Đặc tả V1": kiến trúc, hàm engine, 6 màn hình, lưu trữ + file xuất (`phien_ban_du_lieu`), nghiệm thu W01–W07. Đồng bộ lên Claude Doc. Chưa đổi quy tắc → vẫn 4.0.0; chưa viết code.
 
-**Tiếp theo:** `gen_golden.py` → `web/test_engine.mjs` (trượt trước) → `web/engine.js` → giao diện; bật chia sẻ "Người xem" cho template 4.0.0.
+**Test trước cho V1 (W01, W02):**
+- Bộ ca đối chiếu chuyển từ `verify_sheet.py` vào `cases.doi_chieu()` để sheet và engine dùng chung một bộ; chạy lại verify: vẫn 249/249.
+- `gen_golden.py` → `golden.json`: 250 ca (249 + T10 sau khi thêm khoản), 16 ca phải bị chặn (11 dữ liệu, 5 ngưỡng). Mỗi ca có đầu vào theo tên biến, APR từng khoản, chỉ số thẻ (∞ ghi `null`), kết quả 2 bộ ngưỡng, lời nhắn câu 0–2. `--check` sinh lại so với file: khớp (W02).
+- `web/test_engine.mjs`: hợp đồng `taoEngine(rules, messages)` → `validate`, `aprKhoan`, `theChiSo`, `danhGia`, `loiNhan` (ghi vào SPEC + Claude Doc). Sai số số thực 1e-6; mức và lời nhắn so khớp tuyệt đối; kiểm cả loại lỗi chặn.
+
+| Mã | Giả thuyết | Cách làm | Kết quả | Kết luận |
+| --- | --- | --- | --- | --- |
+| E14 | Test engine bắt được cả "chưa có engine" lẫn "engine sai" | Chạy khi chưa có `engine.js`; rồi với engine giả trả toàn giá trị sai (xóa ngay sau) | Chưa có engine: TRƯỢT, mã 1. Engine giả: 0/250 ca khớp, mã 1 | Test có răng; sẵn sàng viết engine |
+
+**Tiếp theo:** viết `web/engine.js` từ SPEC (không nhìn `oracle.py`) đến khi 250/250 → giao diện; bật chia sẻ "Người xem" cho template 4.0.0.
 
 # 📅 12/12/2026
 
