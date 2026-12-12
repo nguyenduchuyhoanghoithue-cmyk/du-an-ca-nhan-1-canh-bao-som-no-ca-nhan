@@ -88,6 +88,13 @@ def test_R09_dien_so_thang():  # D12
     assert loi_nhan(e)["R09"].endswith(MSG["tro_giup"])
 
 
+
+def test_L26_lam_tron_nua_len_ca_that():  # DSR 37,5% → "38%" (nửa lên), không phải "37%"
+    from cases import BIEN
+    inc, rows, cards, ng = BIEN["L26 làm tròn DSR 37,5%"]
+    assert "38%" in loi_nhan(evaluate(inc, PAYDAY, rows, ng, cards))["R01"]
+
+
 if __name__ == "__main__":
     import sys
     sys.stdout.reconfigure(encoding="utf-8")

@@ -135,7 +135,7 @@ def _levels(t, income, payday, mine, aprs, the):
     rule = {k: (v if ON[k] else "Tắt") for k, v in rule.items()}
     return rule, max(rule.values(), key=WORST.get), {"M": M, "dsr": dsr, "maxapr": maxapr, "bunch": bunch,
                                                     "so_khoan_nho": len(small),
-                                                    "so_thang": max([n for n in months if n != math.inf], default=0)}
+                                                    "so_thang": max(months, default=0)}  # L25: ∞ nếu có thẻ không trả hết
 
 
 def evaluate(income, payday, rows, nguong=None, cards=None):

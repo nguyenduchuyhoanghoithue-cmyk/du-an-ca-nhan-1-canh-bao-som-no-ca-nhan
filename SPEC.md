@@ -162,7 +162,7 @@ i = \frac{L}{B}, \qquad APR_{the} = (1+i)^{12} - 1, \qquad
 so\_thang = \begin{cases} \lceil B/P \rceil & L = 0 \\ \left\lceil \dfrac{-\ln(1 - L/P)}{\ln(1+i)} \right\rceil & 0 < L < P \\ \infty & P \le L \end{cases}
 ```
 
-Thẻ đang mở = dòng hợp lệ có dư nợ > 0. Tiền trả/tháng cộng vào M và dồn hạn; APR\_the vào lãi cao nhất; số khoản đang trả và tổng còn phải trả (+ dư nợ) tính cả thẻ. Kiểm tra nhập: dư nợ > 0, 0 ≤ tiền lãi < dư nợ, trả > 0, ngày 1–31, trễ hạn trong danh mục; sai → chặn (như T11). Giản lược: coi lãi sao kê gần nhất là cố định; V2 mô phỏng dòng tiền thật.
+Thẻ đang mở = dòng hợp lệ có dư nợ > 0. Tiền trả/tháng cộng vào M và dồn hạn; APR\_the vào lãi cao nhất; số khoản đang mở (so\_khoan\_mo) tính cả thẻ. Thẻ **không** tính vào R02 khoản nhỏ, R04, R07 (D12). Số tháng trả hết chung (so\_thang, dùng cho R09 và lời nhắn) = số tháng lớn nhất trong các thẻ; **∞ nếu có thẻ trả ≤ tiền lãi** (ghi `null` trong JSON); 0 khi không có thẻ. Kiểm tra nhập: dư nợ > 0, 0 ≤ tiền lãi < dư nợ, trả > 0, ngày 1–31, trễ hạn trong danh mục; sai → chặn (như T11). Giản lược: coi lãi sao kê gần nhất là cố định; V2 mô phỏng dòng tiền thật.
 
 Chỉ số phụ khi có chi\_thiet\_yeu: **dư sau nghĩa vụ** = thu\_nhap\_thang − chi\_thiet\_yeu − M\_t; âm nghĩa là thiếu tiền trong tháng t.
 
@@ -308,7 +308,7 @@ Chạy tại máy: `python -m http.server` ở gốc repo, mở `http://localhos
 - `validate(hoSo, khoan, the, nguong)` → danh sách lỗi `{loai: "nguong" | "du_lieu", thong_bao}`, ngưỡng kiểm trước; có lỗi thì không tính (T11, T17, ngưỡng ngoài khoảng / sai thứ tự / sửa ngưỡng khóa).
 - `aprKhoan(so_tien_nhan, so_ky, tien_moi_ky)` → APR năm; tổng trả = số nhận → 0; giải r bằng chia đôi hoặc Newton có chặn, sai số r ≤ 1e-10.
 - `theChiSo(du_no, tien_lai, tra)` → {apr, so_thang}; so\_thang = ∞ khi trả ≤ tiền lãi (công thức 7).
-- `danhGia(hoSo, khoan, the, nguong)` → `{so_khoan_mo, M, dsr, apr_max, don_han, so_khoan_nho, so_thang, muc, muc_tong, muc_goi_y, muc_tong_goi_y, tu_dat}` (cùng khóa với `ket_qua` trong `golden.json`); mức tính cho **cả hai bộ ngưỡng**, chỉ số theo ngưỡng người dùng.
+- `danhGia(hoSo, khoan, the, nguong)` → `{so_khoan_mo, M, dsr, apr_max, don_han, so_khoan_nho, so_thang, muc, muc_tong, muc_goi_y, muc_tong_goi_y, tu_dat}` (cùng khóa với `ket_qua` trong `golden.json`); mức tính cho **cả hai bộ ngưỡng**, chỉ số theo ngưỡng người dùng. `so_thang` = ∞ (`Infinity`; `null` trong JSON) khi có thẻ không trả hết (công thức 7).
 - `loiNhan(ketQua, chon)` → câu nhắn theo quy tắc × mức; `chon` là hàm chọn chỉ số câu (app: ngẫu nhiên; test: cố định 0, 1, 2). Đỏ luôn nối `tro_giup`.
 - So sánh ngưỡng, làm tròn phần trăm (nửa lên) và so chuỗi danh mục (phân biệt hoa thường, như sau L18) **giống oracle**.
 

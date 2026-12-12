@@ -35,7 +35,19 @@ Lỗi phát hiện ghi ở `ISSUES.md`, quyết định ghi ở `DECISIONS.md`; 
 | --- | --- | --- | --- | --- |
 | E14 | Test engine bắt được cả "chưa có engine" lẫn "engine sai" | Chạy khi chưa có `engine.js`; rồi với engine giả trả toàn giá trị sai (xóa ngay sau) | Chưa có engine: TRƯỢT, mã 1. Engine giả: 0/250 ca khớp, mã 1 | Test có răng; sẵn sàng viết engine |
 
-**Tiếp theo:** viết `web/engine.js` từ SPEC (không nhìn `oracle.py`) đến khi 250/250 → giao diện; bật chia sẻ "Người xem" cho template 4.0.0.
+**Engine V1 (`web/engine.js`)** viết trong phiên riêng, chỉ đọc `SPEC.md`, `rules.json`, `messages.json`, `web/test_engine.mjs`, `DECISIONS.md`, `ISSUES.md` (không mở `oracle.py`, `loi_nhan.py`, `gen*.py`, `build.py`, `cases.py`, test Python). JS thuần, đọc mọi ngưỡng/danh mục/nhóm từ `rules.json`. APR giải bằng chia đôi. Kết quả `node web/test_engine.mjs` 250/250, `gen_golden.py --check` khớp. Chưa commit.
+
+| Mã | Giả thuyết | Cách làm | Kết quả | Kết luận |
+| --- | --- | --- | --- | --- |
+| E15 | SPEC đủ để viết engine khớp oracle mà không nhìn code oracle | Viết engine chỉ từ SPEC, chạy với golden; ca lệch phân loại (a) engine sai / (b) SPEC mơ hồ / (c) oracle sai; rồi cấy 15 lỗi vào engine để đo sức bắt của golden | Lần đầu **249/250**; lệch duy nhất T15: `so_thang` tổng khi thẻ trả không hết (SPEC không định nghĩa; golden ghi 0, `the_chi_so` ghi `null`) → loại (b), L25; engine theo golden → 250/250. Không ca nào loại (a) hay (c). Cấy lỗi: 11/15 bị bắt, 4 sống sót ở biên so sánh (R04 = 20%, R02 tổng = thu nhập, R09 = 24 tháng, làm tròn ,5) → L26. Đọc chéo SPEC–D12: thẻ có vào R02 không → L27 | Gần đủ: SPEC cho ra cùng logic với oracle ở 249/250 ca không cần nhìn code — bằng chứng đặc tả là nguồn sự thật thật. Hai lỗ hổng phải vá: một đầu ra chưa có định nghĩa (L25) và golden chưa có ca biên (L26) — 250/250 chưa chứng minh engine đúng ở biên |
+
+**Sửa L25–L28 (đúng quy trình D04):** SPEC + Claude Doc trước (L25 `so_thang` = ∞, L27 thẻ không vào R02/R04/R07) → test trước (`test_oracle` thêm 3 test, sửa kỳ vọng T15; `test_loi_nhan` thêm ca làm tròn 37,5% → "38%"; trượt 2 đúng chỗ) → sửa oracle một dòng → 47/47, 14/14 → golden 256 ca (thêm 6 ca biên `cases.BIEN`) → phiên engine sửa engine theo SPEC mới. Phiên engine phát hiện lỗi nằm trong chính file test do phiên chính viết (L28).
+
+| Mã | Giả thuyết | Cách làm | Kết quả | Kết luận |
+| --- | --- | --- | --- | --- |
+| E16 | Ca biên mới khóa được 4 lỗi cấy còn sống ở E15 | Chạy lại 4 bản engine cài lỗi trên golden 256 ca | 3/4 trượt (R02 = thu nhập, R09 = 24 tháng, làm tròn ,5); R04 `>` 20% vẫn sống | R04 không kiểm được bằng dữ liệu: APR là nghiệm IRR nên không có khoản tiền nguyên nào cho đúng 20%, ngưỡng khóa theo luật. Chấp nhận, ghi L26. Bài học validation: có giới hạn của bộ đối chiếu thì phải ghi ra, không im lặng |
+
+**Tiếp theo:** giao diện V1 (`web/index.html`, `app.js`) → W03–W07; bật chia sẻ "Người xem" cho template 4.0.0.
 
 # 📅 12/12/2026
 

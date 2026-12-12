@@ -1,6 +1,6 @@
 """Bộ kiểm thử chuẩn T01–T12 + ca biên cho oracle (SPEC.md, mục Tiêu chí nghiệm thu).
 Chạy: python test_oracle.py   (hoặc: pytest test_oracle.py)"""
-from cases import CASES, CARDS, INCOME, PAYDAY, T10_NEW, row, card
+from cases import CASES, CARDS, INCOME, PAYDAY, T10_NEW, BIEN, row, card
 from oracle import evaluate, irr_apr, chi_phi_vay, validate, the_chi_so
 
 
@@ -274,7 +274,7 @@ def test_T14_the_tra_29_thang_vang():
 def test_T15_the_khong_bao_gio_het_do():
     assert the_chi_so(20e6, 500000, 500000)[1] == float("inf")
     r = evc("T15")
-    assert r["rules"]["R09"] == "Đỏ" and r["overall"] == "Đỏ" and r["so_thang"] == 0   # không có thẻ trả hết được
+    assert r["rules"]["R09"] == "Đỏ" and r["overall"] == "Đỏ" and r["so_thang"] == float("inf")   # L25: ∞, không phải 0
 
 
 def test_T16_the_khong_lai():
@@ -301,6 +301,31 @@ def test_D12_khong_the_khong_doi_ket_qua_cu():
     for k in ("T01", "T02", "T03", "T09"):
         assert evaluate(INCOME, PAYDAY, CASES[k]) == evaluate(INCOME, PAYDAY, CASES[k], None, [])
         assert evaluate(INCOME, PAYDAY, CASES[k])["rules"]["R09"] == "Xanh"
+
+
+# ---------- L25–L27: ca biên engine V1 tìm ra (13/12/2026) ----------
+def evb(k):
+    inc, rows, cards, ng = BIEN[k]
+    return evaluate(inc, PAYDAY, rows, ng, cards)
+
+
+def test_L26_bien_R02_R09():
+    assert evb("L26 R02 tổng còn trả đúng 1 tháng thu nhập")["rules"]["R02"] == "Vàng"   # ≥ thu nhập
+    r = evb("L26 R09 thẻ đúng 24 tháng")
+    assert r["so_thang"] == 24 and r["rules"]["R09"] == "Xanh"                          # > 24 mới Vàng
+    assert evb("L26 R09 thẻ 24 tháng, ngưỡng 23")["rules"]["R09"] == "Vàng"
+    r = evb("L26 làm tròn DSR 37,5%")
+    assert r["dsr"] == 0.375 and r["rules"]["R01"] == "Vàng"
+
+
+def test_L25_hai_the_so_thang_vo_cuc():
+    r = evb("L25 2 thẻ: 1 không trả hết + 1 trả 30 tháng")
+    assert r["so_thang"] == float("inf") and r["rules"]["R09"] == "Đỏ"
+
+
+def test_L27_the_khong_vao_R02():
+    r = evb("L27 4 khoản nhỏ + thẻ trả 500k")
+    assert r["rules"]["R02"] == "Xanh" and r["so_khoan_nho"] == 4 and r["n_open"] == 5
 
 
 if __name__ == "__main__":

@@ -39,7 +39,7 @@ def ca(name, inc, pay, rows, ng, cards):
     for t in g["the_chi_so"]:
         t["so_thang"] = None if t["so_thang"] == math.inf else t["so_thang"]  # null = không bao giờ trả hết
     g["ket_qua"] = {"so_khoan_mo": e["n_open"], "M": e["M"], "dsr": e["dsr"], "apr_max": e["maxapr"], "don_han": e["bunch"],
-                    "so_khoan_nho": e["so_khoan_nho"], "so_thang": e["so_thang"],
+                    "so_khoan_nho": e["so_khoan_nho"], "so_thang": None if e["so_thang"] == math.inf else e["so_thang"],
                     "muc": e["rules"], "muc_tong": e["overall"], "muc_goi_y": e["rules_goi_y"],
                     "muc_tong_goi_y": e["overall_goi_y"], "tu_dat": e["tu_dat"]}
     g["loi_nhan"] = [loi_nhan(e, i) for i in range(SO_CAU)]

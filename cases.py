@@ -44,6 +44,16 @@ CARDS = {  # T14–T16 (D12, 4.0.0): không có khoản trả góp, chỉ thẻ
     "T16": [card(20e6, 0, 5e6)],           # không lãi → 4 tháng
 }
 
+# Ca biên do engine V1 phát hiện golden chưa khóa (L25–L27, 13/12/2026): (thu nhập, khoản, thẻ, ngưỡng người dùng)
+BIEN = {
+    "L26 R02 tổng còn trả đúng 1 tháng thu nhập": (INCOME, [row("Mua trước trả sau", 5e6, 10, 500000, ten=f"n{i}") for i in range(3)], [], None),
+    "L26 R09 thẻ đúng 24 tháng": (INCOME, [], [card(24e6, 0, 1e6)], None),
+    "L26 R09 thẻ 24 tháng, ngưỡng 23": (INCOME, [], [card(24e6, 0, 1e6)], {"the_so_thang_vang": 23}),
+    "L26 làm tròn DSR 37,5%": (16e6, [row("Trả góp", 36e6, 6, 6e6)], [], None),  # 0,375 biểu diễn đúng trong nhị phân
+    "L25 2 thẻ: 1 không trả hết + 1 trả 30 tháng": (INCOME, [], [card(20e6, 500000, 500000), card(30e6, 0, 1e6, ten="t2")], None),
+    "L27 4 khoản nhỏ + thẻ trả 500k": (INCOME, [row("Mua trước trả sau", 2.4e6, 6, 400000, ten=f"x{i}") for i in range(4)], [card(10e6, 0, 500000)], None),
+}
+
 # T10: khoản dự định mua trên nền dữ liệu T01 (kiểm tra trước khi mua, không lưu)
 T10_NEW = row("Trả góp", 12e6, 6, 2e6, ten="du dinh")
 
@@ -107,6 +117,7 @@ def doi_chieu(data="data.xlsx"):
         ("T17 lãi âm", INCOME, PAYDAY, [], "Kiểm tra lại dữ liệu", None, [card(20e6, -1, 1e6)]),
     ]
     import openpyxl
+    cases += [(k, inc, PAYDAY, rows, None, ng, cards) for k, (inc, rows, cards, ng) in BIEN.items()]
     wb = openpyxl.load_workbook(data, read_only=True)
     items = list(wb["Khoản nợ"].iter_rows(values_only=True))[1:]
     for p in list(wb["Hồ sơ"].iter_rows(values_only=True))[1:]:

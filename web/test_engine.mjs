@@ -52,7 +52,7 @@ for (const c of G.ca) {
     for (const [k, v] of Object.entries(c.ket_qua)) {
       if (v !== null && typeof v === "object") {
         for (const [r, m] of Object.entries(v)) if (kq[k]?.[r] !== m) ghi(c.ten, `${k}.${r}`, kq[k]?.[r], m);
-      } else if (!so(kq[k], v)) ghi(c.ten, k, kq[k], v);
+      } else if (!so(kq[k] === Infinity ? null : kq[k], v)) ghi(c.ten, k, kq[k], v);  // null trong golden = ∞ (L25)
     }
     c.loi_nhan.forEach((cau, i) => {
       const co = E.loiNhan(kq, () => i);

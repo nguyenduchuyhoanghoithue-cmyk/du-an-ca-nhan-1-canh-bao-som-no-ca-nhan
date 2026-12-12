@@ -1,6 +1,6 @@
 {
  "phien_ban_quy_tac": "4.0.0",
- "so_ca": 250,
+ "so_ca": 256,
  "ca": [
   {
    "ten": "T01",
@@ -3247,7 +3247,7 @@
     "apr_max": 0.3448888242462971,
     "don_han": 0.0,
     "so_khoan_nho": 0,
-    "so_thang": 0,
+    "so_thang": null,
     "muc": {
      "R01": "Xanh",
      "R02": "Xanh",
@@ -4161,6 +4161,660 @@
     ]
    },
    "bi_chan": "du_lieu"
+  },
+  {
+   "ten": "L26 R02 tổng còn trả đúng 1 tháng thu nhập",
+   "dau_vao": {
+    "ho_so": {
+     "thu_nhap_thang": 15000000.0,
+     "ngay_nhan_luong": 10
+    },
+    "nguong": {},
+    "khoan": [
+     {
+      "loai": "Mua trước trả sau",
+      "ben_cho_vay": "Tổ chức tín dụng/Công ty tài chính",
+      "ten": "n0",
+      "so_tien_nhan": 5000000.0,
+      "so_ky": 10,
+      "tien_moi_ky": 500000,
+      "ngay_den_han": 20,
+      "muc_dich": "Mua sắm",
+      "ky_da_tra": 0,
+      "dang_tre_han": "Không"
+     },
+     {
+      "loai": "Mua trước trả sau",
+      "ben_cho_vay": "Tổ chức tín dụng/Công ty tài chính",
+      "ten": "n1",
+      "so_tien_nhan": 5000000.0,
+      "so_ky": 10,
+      "tien_moi_ky": 500000,
+      "ngay_den_han": 20,
+      "muc_dich": "Mua sắm",
+      "ky_da_tra": 0,
+      "dang_tre_han": "Không"
+     },
+     {
+      "loai": "Mua trước trả sau",
+      "ben_cho_vay": "Tổ chức tín dụng/Công ty tài chính",
+      "ten": "n2",
+      "so_tien_nhan": 5000000.0,
+      "so_ky": 10,
+      "tien_moi_ky": 500000,
+      "ngay_den_han": 20,
+      "muc_dich": "Mua sắm",
+      "ky_da_tra": 0,
+      "dang_tre_han": "Không"
+     }
+    ],
+    "the": []
+   },
+   "bi_chan": null,
+   "apr_khoan": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "the_chi_so": [],
+   "ket_qua": {
+    "so_khoan_mo": 3,
+    "M": 1500000,
+    "dsr": 0.1,
+    "apr_max": 0.0,
+    "don_han": 0.0,
+    "so_khoan_nho": 3,
+    "so_thang": 0,
+    "muc": {
+     "R01": "Xanh",
+     "R02": "Vàng",
+     "R03": "Xanh",
+     "R04": "Xanh",
+     "R05": "Xanh",
+     "R07": "Xanh",
+     "R08": "Xanh",
+     "R09": "Xanh"
+    },
+    "muc_tong": "Vàng",
+    "muc_goi_y": {
+     "R01": "Xanh",
+     "R02": "Vàng",
+     "R03": "Xanh",
+     "R04": "Xanh",
+     "R05": "Xanh",
+     "R07": "Xanh",
+     "R08": "Xanh",
+     "R09": "Xanh"
+    },
+    "muc_tong_goi_y": "Vàng",
+    "tu_dat": false
+   },
+   "loi_nhan": [
+    {
+     "R01": "",
+     "R02": "Bạn đang có 3 khoản trả góp nhỏ. Từng khoản thì nhẹ, cộng lại thì không nhẹ đâu nha 🧩",
+     "R03": "",
+     "R04": "",
+     "R05": "",
+     "R07": "",
+     "R08": "",
+     "R09": ""
+    },
+    {
+     "R01": "",
+     "R02": "3 khoản nhỏ đang chạy cùng lúc. Thử cộng lại xem mỗi tháng tổng là bao nhiêu nhé.",
+     "R03": "",
+     "R04": "",
+     "R05": "",
+     "R07": "",
+     "R08": "",
+     "R09": ""
+    },
+    {
+     "R01": "",
+     "R02": "Tích tiểu thành đại: 3 khoản nhỏ rồi đó. Món nhỏ thì cân nhắc trả thẳng thay vì trả góp nha 😉",
+     "R03": "",
+     "R04": "",
+     "R05": "",
+     "R07": "",
+     "R08": "",
+     "R09": ""
+    }
+   ]
+  },
+  {
+   "ten": "L26 R09 thẻ đúng 24 tháng",
+   "dau_vao": {
+    "ho_so": {
+     "thu_nhap_thang": 15000000.0,
+     "ngay_nhan_luong": 10
+    },
+    "nguong": {},
+    "khoan": [],
+    "the": [
+     {
+      "the_ten": "the",
+      "du_no_sao_ke": 24000000.0,
+      "tien_lai_sao_ke": 0,
+      "tra_moi_thang": 1000000.0,
+      "the_ngay_den_han": 20,
+      "the_tre_han": "Không"
+     }
+    ]
+   },
+   "bi_chan": null,
+   "apr_khoan": [],
+   "the_chi_so": [
+    {
+     "apr": 0.0,
+     "so_thang": 24
+    }
+   ],
+   "ket_qua": {
+    "so_khoan_mo": 1,
+    "M": 1000000.0,
+    "dsr": 0.06666666666666667,
+    "apr_max": 0.0,
+    "don_han": 0.0,
+    "so_khoan_nho": 0,
+    "so_thang": 24,
+    "muc": {
+     "R01": "Xanh",
+     "R02": "Xanh",
+     "R03": "Xanh",
+     "R04": "Xanh",
+     "R05": "Xanh",
+     "R07": "Xanh",
+     "R08": "Xanh",
+     "R09": "Xanh"
+    },
+    "muc_tong": "Xanh",
+    "muc_goi_y": {
+     "R01": "Xanh",
+     "R02": "Xanh",
+     "R03": "Xanh",
+     "R04": "Xanh",
+     "R05": "Xanh",
+     "R07": "Xanh",
+     "R08": "Xanh",
+     "R09": "Xanh"
+    },
+    "muc_tong_goi_y": "Xanh",
+    "tu_dat": false
+   },
+   "loi_nhan": [
+    {
+     "R01": "",
+     "R02": "",
+     "R03": "",
+     "R04": "",
+     "R05": "",
+     "R07": "",
+     "R08": "",
+     "R09": ""
+    },
+    {
+     "R01": "",
+     "R02": "",
+     "R03": "",
+     "R04": "",
+     "R05": "",
+     "R07": "",
+     "R08": "",
+     "R09": ""
+    },
+    {
+     "R01": "",
+     "R02": "",
+     "R03": "",
+     "R04": "",
+     "R05": "",
+     "R07": "",
+     "R08": "",
+     "R09": ""
+    }
+   ]
+  },
+  {
+   "ten": "L26 R09 thẻ 24 tháng, ngưỡng 23",
+   "dau_vao": {
+    "ho_so": {
+     "thu_nhap_thang": 15000000.0,
+     "ngay_nhan_luong": 10
+    },
+    "nguong": {
+     "the_so_thang_vang": 23
+    },
+    "khoan": [],
+    "the": [
+     {
+      "the_ten": "the",
+      "du_no_sao_ke": 24000000.0,
+      "tien_lai_sao_ke": 0,
+      "tra_moi_thang": 1000000.0,
+      "the_ngay_den_han": 20,
+      "the_tre_han": "Không"
+     }
+    ]
+   },
+   "bi_chan": null,
+   "apr_khoan": [],
+   "the_chi_so": [
+    {
+     "apr": 0.0,
+     "so_thang": 24
+    }
+   ],
+   "ket_qua": {
+    "so_khoan_mo": 1,
+    "M": 1000000.0,
+    "dsr": 0.06666666666666667,
+    "apr_max": 0.0,
+    "don_han": 0.0,
+    "so_khoan_nho": 0,
+    "so_thang": 24,
+    "muc": {
+     "R01": "Xanh",
+     "R02": "Xanh",
+     "R03": "Xanh",
+     "R04": "Xanh",
+     "R05": "Xanh",
+     "R07": "Xanh",
+     "R08": "Xanh",
+     "R09": "Vàng"
+    },
+    "muc_tong": "Vàng",
+    "muc_goi_y": {
+     "R01": "Xanh",
+     "R02": "Xanh",
+     "R03": "Xanh",
+     "R04": "Xanh",
+     "R05": "Xanh",
+     "R07": "Xanh",
+     "R08": "Xanh",
+     "R09": "Xanh"
+    },
+    "muc_tong_goi_y": "Xanh",
+    "tu_dat": true
+   },
+   "loi_nhan": [
+    {
+     "R01": "",
+     "R02": "",
+     "R03": "",
+     "R04": "",
+     "R05": "",
+     "R07": "",
+     "R08": "",
+     "R09": "Với mức trả hiện tại, thẻ tín dụng cần khoảng 24 tháng mới hết nợ. Trả thêm chút mỗi tháng là rút ngắn nhiều lắm đó 💳"
+    },
+    {
+     "R01": "",
+     "R02": "",
+     "R03": "",
+     "R04": "",
+     "R05": "",
+     "R07": "",
+     "R08": "",
+     "R09": "Trả kiểu này thì 24 tháng nữa thẻ mới sạch nợ. Thử nâng số tiền trả lên xem sao nha 😉"
+    },
+    {
+     "R01": "",
+     "R02": "",
+     "R03": "",
+     "R04": "",
+     "R05": "",
+     "R07": "",
+     "R08": "",
+     "R09": "Thẻ đang kéo dài tới 24 tháng. Tạm cất thẻ, ưu tiên trả nhiều hơn mức tối thiểu nhé."
+    }
+   ]
+  },
+  {
+   "ten": "L26 làm tròn DSR 37,5%",
+   "dau_vao": {
+    "ho_so": {
+     "thu_nhap_thang": 16000000.0,
+     "ngay_nhan_luong": 10
+    },
+    "nguong": {},
+    "khoan": [
+     {
+      "loai": "Trả góp",
+      "ben_cho_vay": "Tổ chức tín dụng/Công ty tài chính",
+      "ten": "x",
+      "so_tien_nhan": 36000000.0,
+      "so_ky": 6,
+      "tien_moi_ky": 6000000.0,
+      "ngay_den_han": 20,
+      "muc_dich": "Mua sắm",
+      "ky_da_tra": 0,
+      "dang_tre_han": "Không"
+     }
+    ],
+    "the": []
+   },
+   "bi_chan": null,
+   "apr_khoan": [
+    0.0
+   ],
+   "the_chi_so": [],
+   "ket_qua": {
+    "so_khoan_mo": 1,
+    "M": 6000000.0,
+    "dsr": 0.375,
+    "apr_max": 0.0,
+    "don_han": 0.0,
+    "so_khoan_nho": 0,
+    "so_thang": 0,
+    "muc": {
+     "R01": "Vàng",
+     "R02": "Xanh",
+     "R03": "Xanh",
+     "R04": "Xanh",
+     "R05": "Xanh",
+     "R07": "Xanh",
+     "R08": "Xanh",
+     "R09": "Xanh"
+    },
+    "muc_tong": "Vàng",
+    "muc_goi_y": {
+     "R01": "Vàng",
+     "R02": "Xanh",
+     "R03": "Xanh",
+     "R04": "Xanh",
+     "R05": "Xanh",
+     "R07": "Xanh",
+     "R08": "Xanh",
+     "R09": "Xanh"
+    },
+    "muc_tong_goi_y": "Vàng",
+    "tu_dat": false
+   },
+   "loi_nhan": [
+    {
+     "R01": "Tháng này bạn dành 38% thu nhập để trả nợ rồi đó. Chậm lại xíu nha 🐢",
+     "R02": "",
+     "R03": "",
+     "R04": "",
+     "R05": "",
+     "R07": "",
+     "R08": "",
+     "R09": ""
+    },
+    {
+     "R01": "Ê, 38% thu nhập đã có chỗ đi rồi. Khoan mở thêm khoản trả góp mới nhé 😉",
+     "R02": "",
+     "R03": "",
+     "R04": "",
+     "R05": "",
+     "R07": "",
+     "R08": "",
+     "R09": ""
+    },
+    {
+     "R01": "Tiền trả nợ đang chiếm 38% thu nhập. Vẫn ổn, nhưng nên dừng ở đây thôi nha.",
+     "R02": "",
+     "R03": "",
+     "R04": "",
+     "R05": "",
+     "R07": "",
+     "R08": "",
+     "R09": ""
+    }
+   ]
+  },
+  {
+   "ten": "L25 2 thẻ: 1 không trả hết + 1 trả 30 tháng",
+   "dau_vao": {
+    "ho_so": {
+     "thu_nhap_thang": 15000000.0,
+     "ngay_nhan_luong": 10
+    },
+    "nguong": {},
+    "khoan": [],
+    "the": [
+     {
+      "the_ten": "the",
+      "du_no_sao_ke": 20000000.0,
+      "tien_lai_sao_ke": 500000,
+      "tra_moi_thang": 500000,
+      "the_ngay_den_han": 20,
+      "the_tre_han": "Không"
+     },
+     {
+      "the_ten": "t2",
+      "du_no_sao_ke": 30000000.0,
+      "tien_lai_sao_ke": 0,
+      "tra_moi_thang": 1000000.0,
+      "the_ngay_den_han": 20,
+      "the_tre_han": "Không"
+     }
+    ]
+   },
+   "bi_chan": null,
+   "apr_khoan": [],
+   "the_chi_so": [
+    {
+     "apr": 0.3448888242462971,
+     "so_thang": null
+    },
+    {
+     "apr": 0.0,
+     "so_thang": 30
+    }
+   ],
+   "ket_qua": {
+    "so_khoan_mo": 2,
+    "M": 1500000.0,
+    "dsr": 0.1,
+    "apr_max": 0.3448888242462971,
+    "don_han": 0.0,
+    "so_khoan_nho": 0,
+    "so_thang": null,
+    "muc": {
+     "R01": "Xanh",
+     "R02": "Xanh",
+     "R03": "Vàng",
+     "R04": "Xanh",
+     "R05": "Xanh",
+     "R07": "Xanh",
+     "R08": "Xanh",
+     "R09": "Đỏ"
+    },
+    "muc_tong": "Đỏ",
+    "muc_goi_y": {
+     "R01": "Xanh",
+     "R02": "Xanh",
+     "R03": "Vàng",
+     "R04": "Xanh",
+     "R05": "Xanh",
+     "R07": "Xanh",
+     "R08": "Xanh",
+     "R09": "Đỏ"
+    },
+    "muc_tong_goi_y": "Đỏ",
+    "tu_dat": false
+   },
+   "loi_nhan": [
+    {
+     "R01": "",
+     "R02": "",
+     "R03": "Có khoản đang tính lãi thật khoảng 34%/năm. Không ít đâu nha 👀",
+     "R04": "",
+     "R05": "",
+     "R07": "",
+     "R08": "",
+     "R09": "Số tiền trả mỗi tháng chưa đủ tiền lãi thẻ, nên dư nợ sẽ không giảm. Hãy tăng số tiền trả và ngừng tiêu bằng thẻ. Cần hỗ trợ: Trung tâm trợ giúp pháp lý nhà nước (miễn phí); nếu bị đe dọa, khủng bố đòi nợ thì báo công an hoặc gọi 113."
+    },
+    {
+     "R01": "",
+     "R02": "",
+     "R03": "Lãi thật cao nhất của bạn là 34%/năm. Nếu dư tiền, trả khoản này trước nhé.",
+     "R04": "",
+     "R05": "",
+     "R07": "",
+     "R08": "",
+     "R09": "Chỉ trả bằng hoặc thấp hơn tiền lãi thì nợ thẻ không giảm. Hỏi ngân hàng về chuyển dư nợ sang trả góp lãi thấp hơn. Cần hỗ trợ: Trung tâm trợ giúp pháp lý nhà nước (miễn phí); nếu bị đe dọa, khủng bố đòi nợ thì báo công an hoặc gọi 113."
+    },
+    {
+     "R01": "",
+     "R02": "",
+     "R03": "Phí nhỏ mỗi kỳ có thể thành lãi 34%/năm đó. Đọc kỹ điều khoản trước khi vay tiếp nha.",
+     "R04": "",
+     "R05": "",
+     "R07": "",
+     "R08": "",
+     "R09": "Dư nợ thẻ đang đứng yên hoặc tăng. Ưu tiên trả thẻ trước các khoản chi khác và tạm khóa thẻ. Cần hỗ trợ: Trung tâm trợ giúp pháp lý nhà nước (miễn phí); nếu bị đe dọa, khủng bố đòi nợ thì báo công an hoặc gọi 113."
+    }
+   ]
+  },
+  {
+   "ten": "L27 4 khoản nhỏ + thẻ trả 500k",
+   "dau_vao": {
+    "ho_so": {
+     "thu_nhap_thang": 15000000.0,
+     "ngay_nhan_luong": 10
+    },
+    "nguong": {},
+    "khoan": [
+     {
+      "loai": "Mua trước trả sau",
+      "ben_cho_vay": "Tổ chức tín dụng/Công ty tài chính",
+      "ten": "x0",
+      "so_tien_nhan": 2400000.0,
+      "so_ky": 6,
+      "tien_moi_ky": 400000,
+      "ngay_den_han": 20,
+      "muc_dich": "Mua sắm",
+      "ky_da_tra": 0,
+      "dang_tre_han": "Không"
+     },
+     {
+      "loai": "Mua trước trả sau",
+      "ben_cho_vay": "Tổ chức tín dụng/Công ty tài chính",
+      "ten": "x1",
+      "so_tien_nhan": 2400000.0,
+      "so_ky": 6,
+      "tien_moi_ky": 400000,
+      "ngay_den_han": 20,
+      "muc_dich": "Mua sắm",
+      "ky_da_tra": 0,
+      "dang_tre_han": "Không"
+     },
+     {
+      "loai": "Mua trước trả sau",
+      "ben_cho_vay": "Tổ chức tín dụng/Công ty tài chính",
+      "ten": "x2",
+      "so_tien_nhan": 2400000.0,
+      "so_ky": 6,
+      "tien_moi_ky": 400000,
+      "ngay_den_han": 20,
+      "muc_dich": "Mua sắm",
+      "ky_da_tra": 0,
+      "dang_tre_han": "Không"
+     },
+     {
+      "loai": "Mua trước trả sau",
+      "ben_cho_vay": "Tổ chức tín dụng/Công ty tài chính",
+      "ten": "x3",
+      "so_tien_nhan": 2400000.0,
+      "so_ky": 6,
+      "tien_moi_ky": 400000,
+      "ngay_den_han": 20,
+      "muc_dich": "Mua sắm",
+      "ky_da_tra": 0,
+      "dang_tre_han": "Không"
+     }
+    ],
+    "the": [
+     {
+      "the_ten": "the",
+      "du_no_sao_ke": 10000000.0,
+      "tien_lai_sao_ke": 0,
+      "tra_moi_thang": 500000,
+      "the_ngay_den_han": 20,
+      "the_tre_han": "Không"
+     }
+    ]
+   },
+   "bi_chan": null,
+   "apr_khoan": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "the_chi_so": [
+    {
+     "apr": 0.0,
+     "so_thang": 20
+    }
+   ],
+   "ket_qua": {
+    "so_khoan_mo": 5,
+    "M": 2100000,
+    "dsr": 0.14,
+    "apr_max": 0.0,
+    "don_han": 0.0,
+    "so_khoan_nho": 4,
+    "so_thang": 20,
+    "muc": {
+     "R01": "Xanh",
+     "R02": "Xanh",
+     "R03": "Xanh",
+     "R04": "Xanh",
+     "R05": "Xanh",
+     "R07": "Xanh",
+     "R08": "Xanh",
+     "R09": "Xanh"
+    },
+    "muc_tong": "Xanh",
+    "muc_goi_y": {
+     "R01": "Xanh",
+     "R02": "Xanh",
+     "R03": "Xanh",
+     "R04": "Xanh",
+     "R05": "Xanh",
+     "R07": "Xanh",
+     "R08": "Xanh",
+     "R09": "Xanh"
+    },
+    "muc_tong_goi_y": "Xanh",
+    "tu_dat": false
+   },
+   "loi_nhan": [
+    {
+     "R01": "",
+     "R02": "",
+     "R03": "",
+     "R04": "",
+     "R05": "",
+     "R07": "",
+     "R08": "",
+     "R09": ""
+    },
+    {
+     "R01": "",
+     "R02": "",
+     "R03": "",
+     "R04": "",
+     "R05": "",
+     "R07": "",
+     "R08": "",
+     "R09": ""
+    },
+    {
+     "R01": "",
+     "R02": "",
+     "R03": "",
+     "R04": "",
+     "R05": "",
+     "R07": "",
+     "R08": "",
+     "R09": ""
+    }
+   ]
   },
   {
    "ten": "P001",

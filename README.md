@@ -10,9 +10,10 @@ Dự án làm theo quy trình **model validation** ở ngân hàng: tự viết 
 
 | Kiểm tra | Kết quả |
 | --- | --- |
-| Oracle Python với ca chuẩn T01–T17 + ca biên | 44/44 test (`test_oracle.py`) |
-| Câu nhắn theo mức (đủ ô, chỗ trống, từ cấm) | 13/13 test (`test_loi_nhan.py`) |
-| Sheet (LibreOffice tính lại) so với oracle: ca chuẩn, ca biên, 200 người giả lập | 249/249 ca khớp (`verify_sheet.py`) |
+| Oracle Python với ca chuẩn T01–T17 + ca biên | 47/47 test (`test_oracle.py`) |
+| Câu nhắn theo mức (đủ ô, chỗ trống, từ cấm) | 14/14 test (`test_loi_nhan.py`) |
+| Sheet (LibreOffice tính lại) so với oracle: ca chuẩn, ca biên, 200 người giả lập | 255/255 ca khớp (`verify_sheet.py`) |
+| Engine web V1 viết độc lập chỉ từ đặc tả (phiên AI riêng, không xem code oracle) so với đáp án oracle | 256/256 ca khớp (`node web/test_engine.mjs`); quá trình này lộ ra 4 lỗi L25–L28 ở đặc tả, bộ ca và test |
 | Thử trên Google Sheets thật sau mỗi lần tải template | Ghi trong `JOURNAL.md` |
 | Lỗi do AI gây ra và cách phát hiện | 24 lỗi, `ISSUES.md` |
 | Quyết định thiết kế và lý do | D01–D12, `DECISIONS.md` |

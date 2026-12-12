@@ -68,8 +68,8 @@ Mức tổng = mức nặng nhất. Cơ sở pháp lý: trần 20%/năm (Điều
 - `ews.xlsx`, `data.xlsx` — output tương ứng.
 - `oracle.py` — oracle độc lập với sheet: `validate` (chặn T11), `irr_apr`, `chi_phi_vay`, `evaluate`. `gen.py` dùng nó để sinh "Đáp án".
 - `cases.py` — đầu vào ca chuẩn (T01–T12), dùng chung cho `build.py --test` và test.
-- `test_oracle.py` — 44 test (T01–T17 + ca biên + L18/D06 + hồi quy khảo sát S09). Chạy: `python test_oracle.py` (thoát mã 1 nếu trượt). Phải đạt hết trước khi sửa sheet/sinh dữ liệu.
-- `messages.json` — câu nhắn theo quy tắc × mức (D09): ≥ 3 câu/ô, chỗ trống `{dsr}` `{apr}` `{don_han}` `{so_khoan_nho}`, dòng `tro_giup` cho mọi Đỏ, `tu_cam`, `tan_suat`. `loi_nhan.py` = oracle điền câu; `test_loi_nhan.py` 13 test. Sheet dùng câu số 1 (cột "Lời nhắn").
+- `test_oracle.py` — 47 test (T01–T17 + ca biên + L18/D06 + hồi quy khảo sát S09). Chạy: `python test_oracle.py` (thoát mã 1 nếu trượt). Phải đạt hết trước khi sửa sheet/sinh dữ liệu.
+- `messages.json` — câu nhắn theo quy tắc × mức (D09): ≥ 3 câu/ô, chỗ trống `{dsr}` `{apr}` `{don_han}` `{so_khoan_nho}`, dòng `tro_giup` cho mọi Đỏ, `tu_cam`, `tan_suat`. `loi_nhan.py` = oracle điền câu; `test_loi_nhan.py` 14 test. Sheet dùng câu số 1 (cột "Lời nhắn").
 - `rules.json` — **nguồn duy nhất** của ngưỡng, danh mục, nhóm (`tctd`, `vay_tra_no`, `tre_han`), đồng nghĩa + trạng thái áp dụng R01–R08, có `phien_ban` (D04). `build.py` và `gen.py` đọc từ đây; sheet và dữ liệu in phiên bản. Không viết cứng ngưỡng trong code.
 - `SURVEY_V0.md` — kết quả khảo sát V0 (ẩn danh S01–S10). `SURVEY_V2.md` — đợt 2 (S11–S20, quy tắc 3.0.1).
 - `DECISIONS.md` — nhật ký quyết định (D01, D02…) và bảng vấn đề chờ chốt (P…).
@@ -78,18 +78,18 @@ Mức tổng = mức nặng nhất. Cơ sở pháp lý: trần 20%/năm (Điều
 - Quyết định lớn (lộ trình, kiến trúc, phạm vi, quy trình) trong `DECISIONS.md` dùng `# 🔴 <span style="color:#c00">Dxx — …</span>`; quyết định thường dùng `## 🔹 Dxx — …`.
 - Biến mới → đăng ký trong mục "Danh mục biến" của `SPEC.md` trước khi dùng; theo 5 quy tắc mở rộng ở đó.
 - Windows: lệnh là `python` (không phải `python3`); đặt `PYTHONIOENCODING=utf-8` trước khi chạy `gen.py`, nếu không sẽ crash ở `print` (file vẫn được lưu).
-- `gen_golden.py` → `golden.json` (250 ca, đáp án oracle cho engine V1; `--check` thoát mã 1 nếu đáp án trôi). `web/test_engine.mjs` — test engine V1 (`node web/test_engine.mjs`). Bộ ca dùng chung: `cases.doi_chieu()`.
+- `gen_golden.py` → `golden.json` (256 ca, đáp án oracle cho engine V1; `--check` thoát mã 1 nếu đáp án trôi). `web/test_engine.mjs` — test engine V1 (`node web/test_engine.mjs`). Bộ ca dùng chung: `cases.doi_chieu()`.
 - `verify_sheet.py` — đối chiếu tự động sheet (LibreOffice tính lại) với oracle: ca chuẩn + ca biên + toàn bộ người trong `data.xlsx`. Chạy: `python verify_sheet.py` (~45 giây, thoát mã 1 nếu lệch). Cần LibreOffice (đã cài, `C:\Program Files\LibreOffice`). Lưu ý: hàm MAXIFS phải ghi `_xlfn.MAXIFS` trong openpyxl. LibreOffice ≠ Google Sheets (L21: Sheets không tự mở rộng mảng) → sau mỗi lần tải template phải thử tay T01/T11 trên Sheets.
 
 ## Trạng thái hiện tại
 - [x] Đặc tả V0 xong.
 - [x] Template Google Sheets V0 xong, T01–T09 đúng.
-- [x] Dữ liệu giả lập 200 người (120 có nợ, 256 khoản; quy tắc 3.0.1: Xanh 102 / Vàng 17 / Cam 16 / Đỏ 65). Sheet khớp oracle 249/249 ca (4.0.0, gồm 15 ca thẻ) (`verify_sheet.py`, 12/12/2026; so cả mức theo ngưỡng gợi ý và lời nhắn).
+- [x] Dữ liệu giả lập 200 người (120 có nợ, 256 khoản; quy tắc 3.0.1: Xanh 102 / Vàng 17 / Cam 16 / Đỏ 65). Sheet khớp oracle 255/255 ca (4.0.0, gồm 15 ca thẻ + 6 ca biên L25–L27) (`verify_sheet.py`, 13/12/2026; so cả mức theo ngưỡng gợi ý và lời nhắn).
 - [x] **D01:** sửa lỗi logic trước khi khảo sát. ~~Chốt P01–P03~~ (xong, D03) → ~~test T01–T12 + ca biên~~ → ~~sửa L01–L04~~ (xong 11/12) → ~~kiểm sheet bằng tính toán thật~~ (`verify_sheet.py` 216/216, 11/12) → ~~tải `ews.xlsx` 2.0.0 lên Google Sheets~~ (11/12) → ~~thử vài ca trên Sheets~~ (2.0.0: 3/3; 3.0.0: 4/4; 3.0.1: 2/2, 12/12).
 - [x] 3.0.0–3.0.1 (D07 cá nhân hóa, D08 mức Cam, D09 lời nhắn): xong 12/12/2026.
 - [x] Khảo sát V0: 10 hồ sơ (D05, nguồn do chủ dự án xác nhận) → `SURVEY_V0.md`. Xanh 2 / Vàng 3 / Đỏ 5; công thức khớp 10/10; vấn đề nằm ở đầu vào (L18, P05, P06–P10).
 - [x] Khảo sát đợt 2: 10 hồ sơ (S11–S20, nguồn do chủ dự án xác nhận, xem L22) → `SURVEY_V2.md`. Xanh 2 / Vàng 3 / Cam 2 / Đỏ 3; sheet khớp oracle 10/10; 2/10 sửa ngưỡng DSR trong khoảng. Ưu tiên tiếp: ~~P10~~ (D10, 3.0.2) → ~~P08~~ (D12, 4.0.0) → P06/P07/P09, ~~P15~~ (D11, 3.0.3), P16. File đổi tên S11–S20 (bỏ họ tên).
-- [ ] V1: web local (dữ liệu lưu trên máy, không đăng nhập, không server), dùng `gen.py` làm bộ kiểm thử hồi quy. **D13 + đặc tả V1 xong (13/12/2026)**: HTML + JS thuần, `web/engine.js` độc lập, kiểm bằng `golden.json` do oracle sinh (nghiệm thu W01–W07 trong `SPEC.md`). Test trước xong (13/12): `golden.json` 250 ca, `web/test_engine.mjs` trượt đúng (0/250 với engine giả). Tiếp: `web/engine.js` viết từ SPEC → giao diện. P17 (GitHub Pages) chờ chốt.
+- [ ] V1: web local (dữ liệu lưu trên máy, không đăng nhập, không server), dùng `gen.py` làm bộ kiểm thử hồi quy. **D13 + đặc tả V1 xong (13/12/2026)**: HTML + JS thuần, `web/engine.js` độc lập, kiểm bằng `golden.json` do oracle sinh (nghiệm thu W01–W07 trong `SPEC.md`). Engine xong (13/12): `web/engine.js` viết độc lập chỉ từ SPEC (phiên riêng), khớp `golden.json` **256/256**; tìm ra L25–L28 (đã sửa; biên R04 không kiểm được bằng dữ liệu, ghi L26). Tiếp: giao diện → W03–W07. P17 (GitHub Pages) chờ chốt.
 - [ ] V2: nhắc hạn + engine cân bằng nợ tất định (mô phỏng dòng tiền, avalanche/snowball, "dồn thêm X thì sao"), có oracle và test.
 - [ ] V2.5 (D02): LLM chỉ giải thích kết quả engine V2 và hỏi gợi nhắc khoản bị quên; không tự tính. Điều kiện bắt đầu và bộ kiểm định LLM: xem `DECISIONS.md`.
 - [ ] V3: phân tích hành vi, R06, hiệu chỉnh ngưỡng bằng dữ liệu thật.
