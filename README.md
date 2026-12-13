@@ -13,7 +13,7 @@ Dự án làm theo quy trình **model validation** ở ngân hàng: tự viết 
 | Oracle Python với ca chuẩn T01–T17 + ca biên | 48/48 test (`test_oracle.py`) |
 | Câu nhắn theo mức (đủ ô, chỗ trống, từ cấm) | 14/14 test (`test_loi_nhan.py`) |
 | Sheet (LibreOffice tính lại) so với oracle: ca chuẩn, ca biên, 200 người giả lập | 257/257 ca khớp (`verify_sheet.py`) |
-| Engine web V1 viết độc lập chỉ từ đặc tả (phiên AI riêng, không xem code oracle) so với đáp án oracle | 258/258 ca khớp (`node web/test_engine.mjs`); quá trình này lộ ra 4 lỗi L25–L28 ở đặc tả, bộ ca và test |
+| Engine web V1 viết độc lập chỉ từ đặc tả (phiên AI riêng, không xem code oracle) so với đáp án oracle | 258/258 ca khớp (`node web/test_engine.mjs`); lưu/xuất/nhập 7/7 (`node web/test_store.mjs`); quá trình này lộ ra 4 lỗi L25–L28 ở đặc tả, bộ ca và test |
 | Thử trên Google Sheets thật sau mỗi lần tải template | Ghi trong `JOURNAL.md` |
 | Lỗi do AI gây ra và cách phát hiện | 24 lỗi, `ISSUES.md` |
 | Quyết định thiết kế và lý do | D01–D12, `DECISIONS.md` |
@@ -46,6 +46,14 @@ python test_loi_nhan.py
 python build.py ews.xlsx
 python gen.py data.xlsx 200 42
 python verify_sheet.py   # cần LibreOffice
+```
+
+App web V1 (dữ liệu chỉ lưu trong trình duyệt):
+
+```
+node web/test_engine.mjs
+node web/test_store.mjs
+python -m http.server 8000 --bind 127.0.0.1   # rồi mở http://localhost:8000/web/
 ```
 
 Trên Windows, đặt `PYTHONIOENCODING=utf-8` trước khi chạy `gen.py`.

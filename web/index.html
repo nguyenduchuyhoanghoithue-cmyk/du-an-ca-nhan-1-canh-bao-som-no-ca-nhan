@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Chặn mọi kết nối ra ngoài: chỉ tải file của chính app (SPEC V1, W07) -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Cảnh báo sớm nợ cá nhân</title>
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<header class="dau">
+  <h1>Cảnh báo sớm nợ</h1>
+  <span id="pb" class="pb"></span>
+</header>
+<main id="man" tabindex="-1" aria-live="polite"><p class="cho">Đang tải…</p></main>
+<nav class="tab" aria-label="Chuyển màn hình">
+  <button data-tab="tong_quan" aria-current="page">Tổng quan</button>
+  <button data-tab="khoan">Khoản nợ</button>
+  <button data-tab="the">Thẻ</button>
+  <button data-tab="ho_so">Hồ sơ</button>
+  <button data-tab="thu_mua">Thử mua</button>
+  <button data-tab="du_lieu">Dữ liệu</button>
+</nav>
+</body>
+</html>

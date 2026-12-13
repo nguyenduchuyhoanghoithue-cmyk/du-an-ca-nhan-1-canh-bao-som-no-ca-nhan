@@ -47,7 +47,13 @@ Lỗi phát hiện ghi ở `ISSUES.md`, quyết định ghi ở `DECISIONS.md`; 
 | --- | --- | --- | --- | --- |
 | E16 | Ca biên mới khóa được 4 lỗi cấy còn sống ở E15 | Chạy lại 4 bản engine cài lỗi trên golden 256 ca | 3/4 trượt (R02 = thu nhập, R09 = 24 tháng, làm tròn ,5); R04 `>` 20% vẫn sống | R04 không kiểm được bằng dữ liệu: APR là nghiệm IRR nên không có khoản tiền nguyên nào cho đúng 20%, ngưỡng khóa theo luật. Chấp nhận, ghi L26. Bài học validation: có giới hạn của bộ đối chiếu thì phải ghi ra, không im lặng. Bổ sung (chủ dự án yêu cầu): cặp kề biên 6×175.710 / 6×175.711 (APR 19,9994% / 20,0018%) theo phân tích giá trị biên 2 giá trị → khóa vị trí biên R03/R04; golden 258, sheet 257/257 |
 
-**Tiếp theo:** giao diện V1 (`web/index.html`, `app.js`) → W03–W07; bật chia sẻ "Người xem" cho template 4.0.0.
+**Giao diện V1:** test trước `web/test_store.mjs` (trượt khi chưa có store) → `web/store.js` 7/7 (W05, W06) → `index.html`, `app.js`, `style.css` (6 màn, CSP chặn kết nối ngoài, escape chữ người dùng, dữ liệu lưu hỏng thì cất riêng không ghi đè) → thử trên trình duyệt tích hợp. Phát hiện L29–L32 khi thử, sửa ngay.
+
+| Mã | Giả thuyết | Cách làm | Kết quả | Kết luận |
+| --- | --- | --- | --- | --- |
+| E17 | Giao diện qua W03, W04, W07 | Nhập T01 qua form, Thử mua T10, T11 trong form, ngưỡng 90%, ngưỡng tự đặt 35%, T14, bật trễ hạn, xóa hết, dữ liệu lưu hỏng; khổ 375 px + máy tính; tab Network | T01 33,3% Vàng; T10 33,3% → 46,7%, Vàng → Cam, số khoản giữ 3 (W03); T11 và ngưỡng ngoài khoảng bị chặn, ngưỡng khóa không sửa được (W04); D07 hiện Xanh (của bạn) / Vàng (gợi ý); T14 34,5%, 29 tháng, R09 Vàng; Đỏ có khối trợ giúp; mọi yêu cầu mạng đều `localhost` (W07) | Đạt. W05 kiểm ở mức hàm (`test_store`), chưa bấm nút xuất/nhập thật vì cần tải file. Thử tay quan trọng: 4 lỗi (L29–L32) không test tự động nào bắt được, trong đó L29 là lỗi lộ dữ liệu |
+
+**Tiếp theo:** chủ dự án thử tay nút Xuất/Nhập file (W05 trên trình duyệt); chốt P17 (GitHub Pages); bật chia sẻ "Người xem" cho template 4.0.0.
 
 # 📅 12/12/2026
 

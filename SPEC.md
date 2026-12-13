@@ -298,10 +298,11 @@ V1.0 là trang web tĩnh chạy cùng bộ quy tắc 4.0.0, tính năng ngang sh
 | Giao diện | `web/index.html`, `web/app.js`, `web/style.css` | HTML + JS thuần (ES module), không thư viện, không build |
 | Engine | `web/engine.js` | Hàm thuần, không đụng DOM, không đọc localStorage; chạy được trên Node |
 | Cấu hình | `rules.json`, `messages.json` ở gốc repo | App tải bằng đường dẫn tương đối; không chép thành bản thứ hai |
-| Đáp án | `golden.json` do `gen_golden.py` sinh từ `oracle.py` + `loi_nhan.py` | 250 ca: bộ `cases.doi_chieu()` dùng chung với `verify_sheet.py` (ca chuẩn, ca biên, 200 người trong `data.xlsx`) + T10 sau khi thêm khoản; `--check` kiểm W02 |
+| Đáp án | `golden.json` do `gen_golden.py` sinh từ `oracle.py` + `loi_nhan.py` | 258 ca: bộ `cases.doi_chieu()` dùng chung với `verify_sheet.py` (ca chuẩn, ca biên, 200 người trong `data.xlsx`) + T10 sau khi thêm khoản; `--check` kiểm W02 |
 | Test engine | `web/test_engine.mjs` | `node web/test_engine.mjs`, thoát mã 1 nếu lệch |
+| Lưu trữ | `web/store.js`, `web/test_store.mjs` | Hàm thuần `xuat`/`nhap` (W05, W06); `node web/test_store.mjs` |
 
-Chạy tại máy: `python -m http.server` ở gốc repo, mở `http://localhost:8000/web/`. Mở trực tiếp file (`file://`) không tải được cấu hình; khi đó app báo lỗi rõ ràng, không chạy với ngưỡng mặc định ngầm.
+Chạy tại máy: `python -m http.server --bind 127.0.0.1` ở gốc repo (chỉ máy này truy cập được; gốc repo trên máy có dữ liệu khảo sát), mở `http://localhost:8000/web/`. Mở trực tiếp file (`file://`) không tải được cấu hình; khi đó app báo lỗi rõ ràng, không chạy với ngưỡng mặc định ngầm.
 
 **Engine** (tên hàm theo danh mục biến; đầu vào/đầu ra bằng đối tượng JSON). `engine.js` xuất `taoEngine(rules, messages)` trả về 5 hàm dưới; khoản và thẻ là đối tượng có tên trường theo danh mục biến.
 
