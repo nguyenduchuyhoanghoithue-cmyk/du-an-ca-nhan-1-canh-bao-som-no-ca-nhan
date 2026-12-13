@@ -20,6 +20,7 @@ Mỗi đợt phát hiện lỗi là một mục ngày (mới nhất ở trên). 
 | L30 | 🟡 TB | **Ô nhập của form không có tên với trình đọc màn hình:** nhãn bọc ngoài ô cùng dòng gợi ý, cây trợ năng hiện `textbox` không tên (trái yêu cầu "mỗi ô có nhãn" của SPEC V1) | Kiểm giao diện bằng cây trợ năng (read_page) | Đã sửa 13/12 | Gắn nhãn bằng `for`/`id`, gợi ý bằng `aria-describedby` |
 | L31 | ⚪ Thấp | **Báo lỗi ngưỡng dùng tên biến và số thập phân** ("Ngưỡng dsr_vang ngoài khoảng 0.1–0.4"); ô bị trả về giá trị cũ, mất số vừa gõ | Thử W04 trên trình duyệt | Đã sửa 13/12 | App dịch tên biến sang nhãn, khoảng sang %; giữ bản nháp khi báo lỗi. Engine không đổi |
 | L32 | ⚪ Thấp | **Khổ điện thoại: hai huy hiệu mức "Của bạn" và "Gợi ý" mất tiêu đề cột**; huy hiệu gợi ý ở khối tổng to bằng mức chung | Ảnh chụp 375 px (W07) | Đã sửa 13/12 | Nhãn nhỏ trên mỗi huy hiệu khi màn hẹp; chỉ mức chung cỡ lớn |
+| L33 | 🟡 TB | **Nhập khoản xong không thấy cảnh báo:** mức chỉ hiện ở màn Tổng quan; lưu khoản xong app ở lại danh sách, không báo gì; trên màn rộng thanh tab dưới đáy dễ bỏ qua → người dùng tưởng app không cảnh báo | Chủ dự án thử tay (khoản lãi thật 281,6%/năm, "nó không ra cảnh báo gì") | Đã sửa 13/12 | Dải trạng thái đầu mọi màn: mức chung + tỷ lệ trả nợ + nút "Xem chi tiết"; chưa có hồ sơ thì nút "Nhập hồ sơ". Bài học: Claude tự thử (E17) biết trước cảnh báo nằm ở đâu nên không thấy lỗi này — cần người dùng thật thử |
 
 ---
 

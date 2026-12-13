@@ -46,6 +46,8 @@ small, .phu { color: var(--phu); font-size: .85rem; }
   .qt td[data-nhan]::before { content: attr(data-nhan); display: block; font-size: .7rem; color: var(--phu); }
 }
 
+.dai { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .6rem; background: var(--the); border: 1px solid var(--vien); border-radius: 10px; padding: .55rem .9rem; margin-bottom: .9rem; font-size: .9rem; }
+.dai .b { margin-left: auto; padding: .3rem .7rem; }
 .tro-giup { border-color: var(--do); background: var(--do-n); }
 .canh { border-color: var(--vang); background: var(--vang-n); }
 .loi { border-color: var(--do); background: var(--do-n); }

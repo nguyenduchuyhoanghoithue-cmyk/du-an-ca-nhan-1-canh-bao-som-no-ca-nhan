@@ -266,9 +266,17 @@ function manDuLieu() {
 
 // ---------- vẽ + sự kiện ----------
 const MAN = { tong_quan: manTongQuan, khoan: manKhoan, the: manThe, ho_so: manHoSo, thu_mua: manThuMua, du_lieu: manDuLieu };
+// Dải trạng thái ở mọi màn (trừ Tổng quan): người dùng thấy mức ngay sau khi nhập, không phải tìm tab.
+function daiTrangThai() {
+  if (tab === "tong_quan") return "";
+  if (!coHoSo()) return `<div class="dai">Chưa có thu nhập nên chưa tính được cảnh báo. <button class="b" data-tab="ho_so">Nhập hồ sơ</button></div>`;
+  const { loi, kq } = tinh();
+  if (loi) return `<div class="dai">Dữ liệu có lỗi, chưa tính được. <button class="b" data-tab="tong_quan">Xem lỗi</button></div>`;
+  return `<div class="dai">Mức cảnh báo chung: ${badge(kq.muc_tong)} · trả nợ ${pt(kq.dsr)} thu nhập <button class="b" data-tab="tong_quan">Xem chi tiết</button></div>`;
+}
 function ve() {
   const canh = ui.canhBaoNap ? hopLoi(ui.canhBaoNap, "Dữ liệu lưu trước đây bị hỏng, đã cất riêng một bản và bắt đầu trống:") : "";
-  $man.innerHTML = canh + MAN[tab]();
+  $man.innerHTML = canh + daiTrangThai() + MAN[tab]();
   document.querySelectorAll(".tab button").forEach((b) => (b.dataset.tab === tab ? b.setAttribute("aria-current", "page") : b.removeAttribute("aria-current")));
 }
 function doiTab(t) { tab = t; ui = {}; ve(); $man.focus(); window.scrollTo(0, 0); }
