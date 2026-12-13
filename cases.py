@@ -151,6 +151,10 @@ THU_SOC = [
     ("T28b thẻ T14, dự phòng 28,5tr", [], CARDS["T14"], 1.0, None, 28.5e6),
     ("T28b thẻ T14, dự phòng 30tr", [], CARDS["T14"], 1.0, None, 30e6),
     ("T28c quỹ về đúng 0 trong lịch nợ (dự phòng 18tr)", CASES["T01"], [], 1.0, 4e6, 18e6),  # khóa biên Q ≥ 0 trước tháng H
+    # L35: sai số số thực — 1 − 0,9 = 0,0999…98 nên thu nhập sau sốc hụt 2e-10 đồng
+    ("L35 sốc 54%, quỹ âm -2,8e-9 trong lịch nợ vẫn là 0", CASES["T01"], [], 0.54, 2e6, 3e5),          # đúng: 3 tháng
+    ("L35 sốc 90%, Q/(−d) = 2,999…994 sau tháng H", [], [], 0.9, 1.6e6, 3e5),                     # đúng: 3 tháng
+    ("L35 thẻ T16 trả hết sau 4 tháng rồi dư 0", [], CARDS["T16"], 1.0, None, 20e6),               # đúng: ∞
     ("T29 mức sốc 0", CASES["T01"], [], 0, None, None),
     ("T29 mức sốc 120%", CASES["T01"], [], 1.2, None, None),
     ("T29 dự phòng âm", CASES["T01"], [], 0.2, None, -1),

@@ -75,6 +75,7 @@ Lỗi phát hiện ghi ở `ISSUES.md`, quyết định ghi ở `DECISIONS.md`; 
 - Giả thuyết: thêm thử sốc không đổi kết quả cảnh báo cũ; oracle (vòng lặp thô từng tháng) và engine (vòng lặp đến tháng H rồi công thức đóng) khớp nhau.
 - Cách làm: so phần `ca` của golden trước/sau; thêm 1496 ca thử sốc (T22–T29 + mọi ca hợp lệ × 3 mức gợi ý, có/không chi và dự phòng); cấy 4 lỗi vào `thuSoc`; thử tay T22, T24, mức ngoài khoảng, khổ 375 px.
 - Kết quả: phần `ca` giữ nguyên 265/265 (chỉ đổi số phiên bản); sheet 264/264; oracle 63/63; engine 265/265 + 1496/1496 ngay lần đầu; store 7/7. Cấy lỗi: lần đầu bắt 3/4, lọt lỗi biên quỹ = 0 (L35) → thêm T28c → 4/4. Trên trình duyệt: T22 33,3% → 41,7%, Vàng → Cam; T24 trụ 2 tháng; mức chung đã lưu vẫn Vàng; mức sốc không lưu.
+- Bổ sung: phiên engine cấy 7 lỗi, lọt 2 lỗi sai số số thực → thêm 3 ca L35 (golden 1499 ca thử sốc, oracle 64/64), cấy lại đều bị bắt.
 - Kết luận: đạt W08. Bài học lặp lại từ L26: đáp án khớp 100% chưa chứng minh test đủ chặt, phải cấy lỗi mới thấy chỗ hở.
 
 **Tiếp theo:** đồng bộ SPEC (công thức 9, T22–T29) sang Claude Doc; chốt P20 rồi mới tải template lên Google Sheets; chốt P17 (GitHub Pages); bật chia sẻ "Người xem"; báo cáo một trang mang đi trợ giúp pháp lý (chỉ số liệu, chưa có nhận định pháp lý khi chưa có người duyệt).

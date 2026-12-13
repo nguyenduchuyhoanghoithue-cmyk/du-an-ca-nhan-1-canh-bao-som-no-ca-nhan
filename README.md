@@ -10,7 +10,7 @@ Dự án làm theo quy trình **model validation** ở ngân hàng: tự viết 
 
 | Kiểm tra | Kết quả |
 | --- | --- |
-| Oracle Python với ca chuẩn T01–T29 + ca biên | 63/63 test (`test_oracle.py`) |
+| Oracle Python với ca chuẩn T01–T29 + ca biên | 64/64 test (`test_oracle.py`) |
 | Câu nhắn theo mức (đủ ô, chỗ trống, từ cấm) | 14/14 test (`test_loi_nhan.py`) |
 | Sheet (LibreOffice tính lại) so với oracle: ca chuẩn, ca biên, 200 người giả lập | 264/264 ca khớp (`verify_sheet.py`) |
 | Engine web V1 viết độc lập chỉ từ đặc tả (phiên AI riêng, không xem code oracle) so với đáp án oracle | 258/258 ca khớp (`node web/test_engine.mjs`); lưu/xuất/nhập 7/7 (`node web/test_store.mjs`); quá trình này lộ ra 4 lỗi L25–L28 ở đặc tả, bộ ca và test |

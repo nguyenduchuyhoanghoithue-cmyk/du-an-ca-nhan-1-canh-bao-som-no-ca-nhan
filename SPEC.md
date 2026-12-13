@@ -343,7 +343,7 @@ Bản MVP được nghiệm thu khi toàn bộ ca dưới đây chạy đúng, t
 | T28 | Sốc 100% trên T15 (thẻ không bao giờ trả hết, 500 nghìn/tháng), dự phòng 2 triệu | Trụ được 4 tháng (quỹ về đúng 0 ở tháng 4 vẫn tính là trụ được) |
 | T29 | muc\_soc = 0 hoặc 120%, hoặc tien\_du\_phong âm | Chặn như T11 |
 
-Giá trị APR được tính độc lập bằng oracle Python (`oracle.py`, 63 test) và đối chiếu với hàm RATE của sheet (`verify_sheet.py`: 264/264 ca khớp, 13/12/2026, quy tắc 5.1.0). Thử sốc (T22–T29) chỉ có trên web, không đối chiếu sheet.
+Giá trị APR được tính độc lập bằng oracle Python (`oracle.py`, 64 test) và đối chiếu với hàm RATE của sheet (`verify_sheet.py`: 264/264 ca khớp, 13/12/2026, quy tắc 5.1.0). Thử sốc (T22–T29) chỉ có trên web, không đối chiếu sheet.
 
 ## Đặc tả V1 (web chạy trên máy, D13)
 
@@ -356,7 +356,7 @@ V1.0 là trang web tĩnh chạy cùng bộ quy tắc 4.0.0 (từ 13/12/2026: 5.0
 | Giao diện | `web/index.html`, `web/app.js`, `web/style.css` | HTML + JS thuần (ES module), không thư viện, không build |
 | Engine | `web/engine.js` | Hàm thuần, không đụng DOM, không đọc localStorage; chạy được trên Node |
 | Cấu hình | `rules.json`, `messages.json` ở gốc repo | App tải bằng đường dẫn tương đối; không chép thành bản thứ hai |
-| Đáp án | `golden.json` do `gen_golden.py` sinh từ `oracle.py` + `loi_nhan.py` | 265 ca + 1496 ca thử sốc (T22–T29 và mọi ca hợp lệ × 3 mức gợi ý, có/không chi thiết yếu và dự phòng): bộ `cases.doi_chieu()` dùng chung với `verify_sheet.py` (ca chuẩn, ca biên, 200 người trong `data.xlsx`) + T10 sau khi thêm khoản; `--check` kiểm W02 |
+| Đáp án | `golden.json` do `gen_golden.py` sinh từ `oracle.py` + `loi_nhan.py` | 265 ca + 1499 ca thử sốc (T22–T29 và mọi ca hợp lệ × 3 mức gợi ý, có/không chi thiết yếu và dự phòng): bộ `cases.doi_chieu()` dùng chung với `verify_sheet.py` (ca chuẩn, ca biên, 200 người trong `data.xlsx`) + T10 sau khi thêm khoản; `--check` kiểm W02 |
 | Test engine | `web/test_engine.mjs` | `node web/test_engine.mjs`, thoát mã 1 nếu lệch |
 | Lưu trữ | `web/store.js`, `web/test_store.mjs` | Hàm thuần `xuat`/`nhap` (W05, W06); `node web/test_store.mjs` |
 

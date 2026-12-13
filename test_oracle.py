@@ -426,6 +426,12 @@ def test_T28c_quy_ve_0_truoc_thang_H():  # quỹ 18 → 9 → 0: tháng 2 vẫn 
     assert s["thang_tru_duoc"] == 2
 
 
+def test_L35_sai_so_va_the_huu_han():
+    assert thu_soc(INCOME, PAYDAY, CASES["T01"], 0.54, chi_thiet_yeu=2e6, tien_du_phong=3e5)["thang_tru_duoc"] == 3
+    assert thu_soc(INCOME, PAYDAY, [], 0.9, chi_thiet_yeu=1.6e6, tien_du_phong=3e5)["thang_tru_duoc"] == 3
+    assert thu_soc(INCOME, PAYDAY, [], 1, tien_du_phong=20e6, cards=CARDS["T16"])["thang_tru_duoc"] == INF
+
+
 def test_T29_chan():
     for m in (0, 1.2, 0.04):
         assert raises(thu_soc, INCOME, PAYDAY, CASES["T01"], m), m

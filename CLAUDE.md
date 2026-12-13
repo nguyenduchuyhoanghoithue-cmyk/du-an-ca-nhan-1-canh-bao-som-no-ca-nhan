@@ -73,7 +73,7 @@ Mức tổng = mức nặng nhất. Cơ sở pháp lý: trần 20%/năm (Điều
 - `ews.xlsx`, `data.xlsx` — output tương ứng.
 - `oracle.py` — oracle độc lập với sheet: `validate` (chặn T11), `irr_apr`, `chi_phi_vay`, `evaluate`. `gen.py` dùng nó để sinh "Đáp án".
 - `cases.py` — đầu vào ca chuẩn (T01–T12), dùng chung cho `build.py --test` và test.
-- `test_oracle.py` — 63 test (T01–T29 + ca biên + L18/D06 + hồi quy khảo sát S09). Chạy: `python test_oracle.py` (thoát mã 1 nếu trượt). Phải đạt hết trước khi sửa sheet/sinh dữ liệu.
+- `test_oracle.py` — 64 test (T01–T29 + ca biên + L18/D06 + hồi quy khảo sát S09). Chạy: `python test_oracle.py` (thoát mã 1 nếu trượt). Phải đạt hết trước khi sửa sheet/sinh dữ liệu.
 - `messages.json` — câu nhắn theo quy tắc × mức (D09): ≥ 3 câu/ô, chỗ trống `{dsr}` `{apr}` `{don_han}` `{so_khoan_nho}`, dòng `tro_giup` cho mọi Đỏ, `tu_cam`, `tan_suat`. `loi_nhan.py` = oracle điền câu; `test_loi_nhan.py` 14 test. Sheet dùng câu số 1 (cột "Lời nhắn").
 - `rules.json` — **nguồn duy nhất** của ngưỡng, danh mục, nhóm (`tctd`, `vay_tra_no`, `tre_han`), đồng nghĩa + trạng thái áp dụng R01–R08, có `phien_ban` (D04). `build.py` và `gen.py` đọc từ đây; sheet và dữ liệu in phiên bản. Không viết cứng ngưỡng trong code.
 - `SURVEY_V0.md` — kết quả khảo sát V0 (ẩn danh S01–S10). `SURVEY_V2.md` — đợt 2 (S11–S20, quy tắc 3.0.1).
@@ -83,7 +83,7 @@ Mức tổng = mức nặng nhất. Cơ sở pháp lý: trần 20%/năm (Điều
 - Quyết định lớn (lộ trình, kiến trúc, phạm vi, quy trình) trong `DECISIONS.md` dùng `# 🔴 <span style="color:#c00">Dxx — …</span>`; quyết định thường dùng `## 🔹 Dxx — …`.
 - Biến mới → đăng ký trong mục "Danh mục biến" của `SPEC.md` trước khi dùng; theo 5 quy tắc mở rộng ở đó.
 - Windows: lệnh là `python` (không phải `python3`); đặt `PYTHONIOENCODING=utf-8` trước khi chạy `gen.py`, nếu không sẽ crash ở `print` (file vẫn được lưu).
-- `gen_golden.py` → `golden.json` (265 ca + 1496 ca thử sốc, đáp án oracle cho engine V1; `--check` thoát mã 1 nếu đáp án trôi). `web/test_engine.mjs` — test engine V1 (`node web/test_engine.mjs`). Giao diện: `web/index.html`, `app.js`, `style.css`; lưu/xuất/nhập: `web/store.js` + `web/test_store.mjs` (W05, W06). Chạy app: `python -m http.server --bind 127.0.0.1` ở gốc (bind bắt buộc: thư mục gốc có dữ liệu khảo sát, không mở ra mạng LAN), mở `http://localhost:8000/web/`. Bộ ca dùng chung: `cases.doi_chieu()`.
+- `gen_golden.py` → `golden.json` (265 ca + 1499 ca thử sốc, đáp án oracle cho engine V1; `--check` thoát mã 1 nếu đáp án trôi). `web/test_engine.mjs` — test engine V1 (`node web/test_engine.mjs`). Giao diện: `web/index.html`, `app.js`, `style.css`; lưu/xuất/nhập: `web/store.js` + `web/test_store.mjs` (W05, W06). Chạy app: `python -m http.server --bind 127.0.0.1` ở gốc (bind bắt buộc: thư mục gốc có dữ liệu khảo sát, không mở ra mạng LAN), mở `http://localhost:8000/web/`. Bộ ca dùng chung: `cases.doi_chieu()`.
 - `verify_sheet.py` — đối chiếu tự động sheet (LibreOffice tính lại) với oracle: ca chuẩn + ca biên + toàn bộ người trong `data.xlsx`. Chạy: `python verify_sheet.py` (~45 giây, thoát mã 1 nếu lệch). Cần LibreOffice (đã cài, `C:\Program Files\LibreOffice`). Lưu ý: hàm MAXIFS phải ghi `_xlfn.MAXIFS` trong openpyxl. LibreOffice ≠ Google Sheets (L21: Sheets không tự mở rộng mảng) → sau mỗi lần tải template phải thử tay T01/T11 trên Sheets.
 
 ## Trạng thái hiện tại

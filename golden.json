@@ -25111,7 +25111,7 @@
    ]
   }
  ],
- "so_ca_thu_soc": 1496,
+ "so_ca_thu_soc": 1499,
  "thu_soc": [
   {
    "ten": "T22 sốc 20% trên T01",
@@ -25689,6 +25689,173 @@
    "thu_nhap_soc": 0.0,
    "du_thang_dau": -9000000.0,
    "thang_tru_duoc": 2,
+   "ket_qua": null
+  },
+  {
+   "ten": "L35 sốc 54%, quỹ âm -2,8e-9 trong lịch nợ vẫn là 0",
+   "muc_soc": 0.54,
+   "dau_vao": {
+    "ho_so": {
+     "thu_nhap_thang": 15000000.0,
+     "ngay_nhan_luong": 10,
+     "chi_thiet_yeu": 2000000.0,
+     "tien_du_phong": 300000.0
+    },
+    "nguong": {},
+    "khoan": [
+     {
+      "loai": "Trả góp",
+      "ben_cho_vay": "Tổ chức tín dụng/Công ty tài chính",
+      "ten": "a",
+      "so_tien_nhan": 6000000.0,
+      "so_ky": 6,
+      "tien_moi_ky": 1000000.0,
+      "ngay_den_han": 20,
+      "muc_dich": "Mua sắm",
+      "ky_da_tra": 0,
+      "dang_tre_han": "Không"
+     },
+     {
+      "loai": "Trả góp",
+      "ben_cho_vay": "Tổ chức tín dụng/Công ty tài chính",
+      "ten": "b",
+      "so_tien_nhan": 9000000.0,
+      "so_ky": 6,
+      "tien_moi_ky": 1500000.0,
+      "ngay_den_han": 20,
+      "muc_dich": "Mua sắm",
+      "ky_da_tra": 0,
+      "dang_tre_han": "Không"
+     },
+     {
+      "loai": "Thẻ tín dụng",
+      "ben_cho_vay": "Tổ chức tín dụng/Công ty tài chính",
+      "ten": "c",
+      "so_tien_nhan": 15000000.0,
+      "so_ky": 6,
+      "tien_moi_ky": 2500000.0,
+      "ngay_den_han": 20,
+      "muc_dich": "Sinh hoạt",
+      "ky_da_tra": 0,
+      "dang_tre_han": "Không"
+     }
+    ],
+    "the": []
+   },
+   "bi_chan": false,
+   "thu_nhap_soc": 6899999.999999999,
+   "du_thang_dau": -100000.00000000093,
+   "thang_tru_duoc": 3,
+   "ket_qua": {
+    "so_khoan_mo": 3,
+    "M": 5000000.0,
+    "dsr": 0.7246376811594204,
+    "apr_max": 0.0,
+    "don_han": 0.0,
+    "so_khoan_nho": 0,
+    "so_thang": 0,
+    "muc": {
+     "R01": "Đỏ",
+     "R02": "Xanh",
+     "R03": "Xanh",
+     "R04": "Xanh",
+     "R05": "Xanh",
+     "R07": "Xanh",
+     "R08": "Xanh",
+     "R09": "Xanh"
+    },
+    "muc_tong": "Đỏ",
+    "muc_goi_y": {
+     "R01": "Đỏ",
+     "R02": "Xanh",
+     "R03": "Xanh",
+     "R04": "Xanh",
+     "R05": "Xanh",
+     "R07": "Xanh",
+     "R08": "Xanh",
+     "R09": "Xanh"
+    },
+    "muc_tong_goi_y": "Đỏ",
+    "tu_dat": false
+   }
+  },
+  {
+   "ten": "L35 sốc 90%, Q/(−d) = 2,999…994 sau tháng H",
+   "muc_soc": 0.9,
+   "dau_vao": {
+    "ho_so": {
+     "thu_nhap_thang": 15000000.0,
+     "ngay_nhan_luong": 10,
+     "chi_thiet_yeu": 1600000.0,
+     "tien_du_phong": 300000.0
+    },
+    "nguong": {},
+    "khoan": [],
+    "the": []
+   },
+   "bi_chan": false,
+   "thu_nhap_soc": 1499999.9999999998,
+   "du_thang_dau": -100000.00000000023,
+   "thang_tru_duoc": 3,
+   "ket_qua": {
+    "so_khoan_mo": 0,
+    "M": 0,
+    "dsr": 0.0,
+    "apr_max": 0,
+    "don_han": 0.0,
+    "so_khoan_nho": 0,
+    "so_thang": 0,
+    "muc": {
+     "R01": "Xanh",
+     "R02": "Xanh",
+     "R03": "Xanh",
+     "R04": "Xanh",
+     "R05": "Xanh",
+     "R07": "Xanh",
+     "R08": "Xanh",
+     "R09": "Xanh"
+    },
+    "muc_tong": "Xanh",
+    "muc_goi_y": {
+     "R01": "Xanh",
+     "R02": "Xanh",
+     "R03": "Xanh",
+     "R04": "Xanh",
+     "R05": "Xanh",
+     "R07": "Xanh",
+     "R08": "Xanh",
+     "R09": "Xanh"
+    },
+    "muc_tong_goi_y": "Xanh",
+    "tu_dat": false
+   }
+  },
+  {
+   "ten": "L35 thẻ T16 trả hết sau 4 tháng rồi dư 0",
+   "muc_soc": 1.0,
+   "dau_vao": {
+    "ho_so": {
+     "thu_nhap_thang": 15000000.0,
+     "ngay_nhan_luong": 10,
+     "tien_du_phong": 20000000.0
+    },
+    "nguong": {},
+    "khoan": [],
+    "the": [
+     {
+      "the_ten": "the",
+      "du_no_sao_ke": 20000000.0,
+      "tien_lai_sao_ke": 0,
+      "tra_moi_thang": 5000000.0,
+      "the_ngay_den_han": 20,
+      "the_tre_han": "Không"
+     }
+    ]
+   },
+   "bi_chan": false,
+   "thu_nhap_soc": 0.0,
+   "du_thang_dau": -5000000.0,
+   "thang_tru_duoc": null,
    "ket_qua": null
   },
   {
