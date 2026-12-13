@@ -318,6 +318,13 @@ def test_L26_bien_R02_R09():
     assert r["dsr"] == 0.375 and r["rules"]["R01"] == "Vàng"
 
 
+def test_L26_ke_bien_R04():
+    r = evb("L26 R04 kề dưới 20% (6×175.710)")
+    assert 0.1999 < r["maxapr"] < 0.2 and r["rules"]["R04"] == "Xanh" and r["rules"]["R03"] == "Xanh" and r["overall"] == "Xanh"
+    r = evb("L26 R04 kề trên 20% (6×175.711)")
+    assert 0.2 < r["maxapr"] < 0.2001 and r["rules"]["R04"] == "Vàng" and r["rules"]["R03"] == "Vàng" and r["overall"] == "Vàng"
+
+
 def test_L25_hai_the_so_thang_vo_cuc():
     r = evb("L25 2 thẻ: 1 không trả hết + 1 trả 30 tháng")
     assert r["so_thang"] == float("inf") and r["rules"]["R09"] == "Đỏ"

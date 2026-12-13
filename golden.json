@@ -1,6 +1,6 @@
 {
  "phien_ban_quy_tac": "4.0.0",
- "so_ca": 256,
+ "so_ca": 258,
  "ca": [
   {
    "ten": "T01",
@@ -4666,6 +4666,194 @@
      "R07": "",
      "R08": "",
      "R09": "Dư nợ thẻ đang đứng yên hoặc tăng. Ưu tiên trả thẻ trước các khoản chi khác và tạm khóa thẻ. Cần hỗ trợ: Trung tâm trợ giúp pháp lý nhà nước (miễn phí); nếu bị đe dọa, khủng bố đòi nợ thì báo công an hoặc gọi 113."
+    }
+   ]
+  },
+  {
+   "ten": "L26 R04 kề dưới 20% (6×175.710)",
+   "dau_vao": {
+    "ho_so": {
+     "thu_nhap_thang": 15000000.0,
+     "ngay_nhan_luong": 10
+    },
+    "nguong": {},
+    "khoan": [
+     {
+      "loai": "Vay người quen",
+      "ben_cho_vay": "Cá nhân",
+      "ten": "x",
+      "so_tien_nhan": 1000000.0,
+      "so_ky": 6,
+      "tien_moi_ky": 175710,
+      "ngay_den_han": 20,
+      "muc_dich": "Sinh hoạt",
+      "ky_da_tra": 0,
+      "dang_tre_han": "Không"
+     }
+    ],
+    "the": []
+   },
+   "bi_chan": null,
+   "apr_khoan": [
+    0.19999415748595428
+   ],
+   "the_chi_so": [],
+   "ket_qua": {
+    "so_khoan_mo": 1,
+    "M": 175710,
+    "dsr": 0.011714,
+    "apr_max": 0.19999415748595428,
+    "don_han": 0.0,
+    "so_khoan_nho": 1,
+    "so_thang": 0,
+    "muc": {
+     "R01": "Xanh",
+     "R02": "Xanh",
+     "R03": "Xanh",
+     "R04": "Xanh",
+     "R05": "Xanh",
+     "R07": "Xanh",
+     "R08": "Xanh",
+     "R09": "Xanh"
+    },
+    "muc_tong": "Xanh",
+    "muc_goi_y": {
+     "R01": "Xanh",
+     "R02": "Xanh",
+     "R03": "Xanh",
+     "R04": "Xanh",
+     "R05": "Xanh",
+     "R07": "Xanh",
+     "R08": "Xanh",
+     "R09": "Xanh"
+    },
+    "muc_tong_goi_y": "Xanh",
+    "tu_dat": false
+   },
+   "loi_nhan": [
+    {
+     "R01": "",
+     "R02": "",
+     "R03": "",
+     "R04": "",
+     "R05": "",
+     "R07": "",
+     "R08": "",
+     "R09": ""
+    },
+    {
+     "R01": "",
+     "R02": "",
+     "R03": "",
+     "R04": "",
+     "R05": "",
+     "R07": "",
+     "R08": "",
+     "R09": ""
+    },
+    {
+     "R01": "",
+     "R02": "",
+     "R03": "",
+     "R04": "",
+     "R05": "",
+     "R07": "",
+     "R08": "",
+     "R09": ""
+    }
+   ]
+  },
+  {
+   "ten": "L26 R04 kề trên 20% (6×175.711)",
+   "dau_vao": {
+    "ho_so": {
+     "thu_nhap_thang": 15000000.0,
+     "ngay_nhan_luong": 10
+    },
+    "nguong": {},
+    "khoan": [
+     {
+      "loai": "Vay người quen",
+      "ben_cho_vay": "Cá nhân",
+      "ten": "x",
+      "so_tien_nhan": 1000000.0,
+      "so_ky": 6,
+      "tien_moi_ky": 175711,
+      "ngay_den_han": 20,
+      "muc_dich": "Sinh hoạt",
+      "ky_da_tra": 0,
+      "dang_tre_han": "Không"
+     }
+    ],
+    "the": []
+   },
+   "bi_chan": null,
+   "apr_khoan": [
+    0.2000178729744606
+   ],
+   "the_chi_so": [],
+   "ket_qua": {
+    "so_khoan_mo": 1,
+    "M": 175711,
+    "dsr": 0.011714066666666667,
+    "apr_max": 0.2000178729744606,
+    "don_han": 0.0,
+    "so_khoan_nho": 1,
+    "so_thang": 0,
+    "muc": {
+     "R01": "Xanh",
+     "R02": "Xanh",
+     "R03": "Vàng",
+     "R04": "Vàng",
+     "R05": "Xanh",
+     "R07": "Xanh",
+     "R08": "Xanh",
+     "R09": "Xanh"
+    },
+    "muc_tong": "Vàng",
+    "muc_goi_y": {
+     "R01": "Xanh",
+     "R02": "Xanh",
+     "R03": "Vàng",
+     "R04": "Vàng",
+     "R05": "Xanh",
+     "R07": "Xanh",
+     "R08": "Xanh",
+     "R09": "Xanh"
+    },
+    "muc_tong_goi_y": "Vàng",
+    "tu_dat": false
+   },
+   "loi_nhan": [
+    {
+     "R01": "",
+     "R02": "",
+     "R03": "Có khoản đang tính lãi thật khoảng 20%/năm. Không ít đâu nha 👀",
+     "R04": "Có khoản vay ngoài ngân hàng/công ty tài chính với lãi vượt 20%/năm. Theo Bộ luật Dân sự, phần lãi vượt mức trần này không có hiệu lực 📄",
+     "R05": "",
+     "R07": "",
+     "R08": "",
+     "R09": ""
+    },
+    {
+     "R01": "",
+     "R02": "",
+     "R03": "Lãi thật cao nhất của bạn là 20%/năm. Nếu dư tiền, trả khoản này trước nhé.",
+     "R04": "Khoản vay cá nhân/không rõ nguồn có lãi vượt mức trần 20%/năm. Giữ lại giấy tờ, tin nhắn thỏa thuận vay nhé.",
+     "R05": "",
+     "R07": "",
+     "R08": "",
+     "R09": ""
+    },
+    {
+     "R01": "",
+     "R02": "",
+     "R03": "Phí nhỏ mỗi kỳ có thể thành lãi 20%/năm đó. Đọc kỹ điều khoản trước khi vay tiếp nha.",
+     "R04": "Lãi khoản này vượt mức trần dân sự 20%/năm. Trước khi vay tiếp từ nguồn này, hỏi lại người có chuyên môn nha.",
+     "R05": "",
+     "R07": "",
+     "R08": "",
+     "R09": ""
     }
    ]
   },

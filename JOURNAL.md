@@ -45,7 +45,7 @@ Lỗi phát hiện ghi ở `ISSUES.md`, quyết định ghi ở `DECISIONS.md`; 
 
 | Mã | Giả thuyết | Cách làm | Kết quả | Kết luận |
 | --- | --- | --- | --- | --- |
-| E16 | Ca biên mới khóa được 4 lỗi cấy còn sống ở E15 | Chạy lại 4 bản engine cài lỗi trên golden 256 ca | 3/4 trượt (R02 = thu nhập, R09 = 24 tháng, làm tròn ,5); R04 `>` 20% vẫn sống | R04 không kiểm được bằng dữ liệu: APR là nghiệm IRR nên không có khoản tiền nguyên nào cho đúng 20%, ngưỡng khóa theo luật. Chấp nhận, ghi L26. Bài học validation: có giới hạn của bộ đối chiếu thì phải ghi ra, không im lặng |
+| E16 | Ca biên mới khóa được 4 lỗi cấy còn sống ở E15 | Chạy lại 4 bản engine cài lỗi trên golden 256 ca | 3/4 trượt (R02 = thu nhập, R09 = 24 tháng, làm tròn ,5); R04 `>` 20% vẫn sống | R04 không kiểm được bằng dữ liệu: APR là nghiệm IRR nên không có khoản tiền nguyên nào cho đúng 20%, ngưỡng khóa theo luật. Chấp nhận, ghi L26. Bài học validation: có giới hạn của bộ đối chiếu thì phải ghi ra, không im lặng. Bổ sung (chủ dự án yêu cầu): cặp kề biên 6×175.710 / 6×175.711 (APR 19,9994% / 20,0018%) theo phân tích giá trị biên 2 giá trị → khóa vị trí biên R03/R04; golden 258, sheet 257/257 |
 
 **Tiếp theo:** giao diện V1 (`web/index.html`, `app.js`) → W03–W07; bật chia sẻ "Người xem" cho template 4.0.0.
 

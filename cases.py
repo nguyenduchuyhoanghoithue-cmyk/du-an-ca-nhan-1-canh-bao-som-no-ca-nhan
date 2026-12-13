@@ -51,6 +51,9 @@ BIEN = {
     "L26 R09 thẻ 24 tháng, ngưỡng 23": (INCOME, [], [card(24e6, 0, 1e6)], {"the_so_thang_vang": 23}),
     "L26 làm tròn DSR 37,5%": (16e6, [row("Trả góp", 36e6, 6, 6e6)], [], None),  # 0,375 biểu diễn đúng trong nhị phân
     "L25 2 thẻ: 1 không trả hết + 1 trả 30 tháng": (INCOME, [], [card(20e6, 500000, 500000), card(30e6, 0, 1e6, ten="t2")], None),
+    # R04: không có số tiền nguyên cho APR đúng 20% → cặp kề biên hẹp nhất (cách 1 đồng/kỳ), khóa vị trí biên, không phân biệt > với ≥
+    "L26 R04 kề dưới 20% (6×175.710)": (INCOME, [row("Vay người quen", 1e6, 6, 175710, ben="Cá nhân", muc="Sinh hoạt")], [], None),
+    "L26 R04 kề trên 20% (6×175.711)": (INCOME, [row("Vay người quen", 1e6, 6, 175711, ben="Cá nhân", muc="Sinh hoạt")], [], None),
     "L27 4 khoản nhỏ + thẻ trả 500k": (INCOME, [row("Mua trước trả sau", 2.4e6, 6, 400000, ten=f"x{i}") for i in range(4)], [card(10e6, 0, 500000)], None),
 }
 
