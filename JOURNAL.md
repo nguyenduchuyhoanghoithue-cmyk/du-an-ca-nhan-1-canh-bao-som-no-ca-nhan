@@ -53,7 +53,17 @@ Lỗi phát hiện ghi ở `ISSUES.md`, quyết định ghi ở `DECISIONS.md`; 
 | --- | --- | --- | --- | --- |
 | E17 | Giao diện qua W03, W04, W07 | Nhập T01 qua form, Thử mua T10, T11 trong form, ngưỡng 90%, ngưỡng tự đặt 35%, T14, bật trễ hạn, xóa hết, dữ liệu lưu hỏng; khổ 375 px + máy tính; tab Network | T01 33,3% Vàng; T10 33,3% → 46,7%, Vàng → Cam, số khoản giữ 3 (W03); T11 và ngưỡng ngoài khoảng bị chặn, ngưỡng khóa không sửa được (W04); D07 hiện Xanh (của bạn) / Vàng (gợi ý); T14 34,5%, 29 tháng, R09 Vàng; Đỏ có khối trợ giúp; mọi yêu cầu mạng đều `localhost` (W07) | Đạt. W05 kiểm ở mức hàm (`test_store`), chưa bấm nút xuất/nhập thật vì cần tải file. Thử tay quan trọng: 4 lỗi (L29–L32) không test tự động nào bắt được, trong đó L29 là lỗi lộ dữ liệu |
 
-**Tiếp theo:** chủ dự án thử tay nút Xuất/Nhập file (W05 trên trình duyệt); chốt P17 (GitHub Pages); bật chia sẻ "Người xem" cho template 4.0.0.
+**Chiều 13/12 — D14, P18, D15 (quy tắc 5.0.0):**
+- Chủ dự án thử app với khoản thật, hỏi "800k trả theo tháng là trả lãi hay trả gốc" → lộ L34: mô hình chỉ hiểu trả đều, báo thấp khoản trả lãi gốc cuối kỳ (281,6% thay vì 493,6%/năm). Ghi P18 (quảng cáo bảo hiểm, hoãn sau V3), D14 (tạm chấp nhận câu chữ R04).
+- D15 theo đúng quy trình D04: DECISIONS → SPEC (công thức 8, T18–T21) + Claude Doc → test trước (5 test mới trượt) → rules.json 5.0.0 + oracle → sheet (cột T kiểu trả, U tiền kỳ tới) → `gen.py` thêm 8 khoản gốc cuối (nguồn ngẫu nhiên riêng, khoản cũ giữ nguyên) → golden → engine (phiên độc lập, chỉ SPEC) → giao diện + store.
+
+**E18 — Hai cách tính APR gốc cuối kỳ có khớp nhau không?**
+- Giả thuyết: công thức đóng r = I/P (sheet, engine) khớp IRR chia đôi trên dòng tiền (oracle).
+- Cách làm: oracle giải IRR trên dòng tiền có gốc kỳ cuối; sheet dùng (1+G/E)^12−1; engine viết độc lập từ SPEC.
+- Kết quả: oracle 53/53, sheet 264/264, engine 265/265 lần chạy đầu, store 7/7. Phiên engine cài 4 lỗi: bắt 3 (bỏ gốc khỏi còn phải trả, R02 và R05 dùng tiền mỗi kỳ); lỗi "còn ≤ 1 kỳ" tương đương với "đúng 1 kỳ" trên khoản đang mở nên không phải lỗ hổng. Thử tay trên trình duyệt: T18 (493,6%, R03+R04 Đỏ) và T19 (DSR 38,7%) đúng.
+- Kết luận: ba cách tính khớp. Phân bố mức của 200 người giả lập không đổi (Xanh 102 / Vàng 17 / Cam 16 / Đỏ 65).
+
+**Tiếp theo:** tải `ews.xlsx` 5.0.0 lên Google Sheets và thử tay T18/T11; chủ dự án thử tay nút Xuất/Nhập file (W05); chốt P17 (GitHub Pages); bật chia sẻ "Người xem".
 
 # 📅 12/12/2026
 

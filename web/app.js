@@ -95,7 +95,8 @@ function formKhoan(k = {}, id = "f-khoan", nutLuu = "Lưu khoản") {
     ${o("Tên gợi nhớ", oChu("ten", k.ten))}
     ${o("Số tiền thực nhận (đ)", oSo("so_tien_nhan", k.so_tien_nhan, 'min="1"'), "Số tiền thật sự về tay, đã trừ phí (D10). Trả góp 0% có phí: nhập giá đã trừ phí.")}
     ${o("Số kỳ (tháng)", oSo("so_ky", k.so_ky, 'min="1" max="120" step="1"'))}
-    ${o("Tiền mỗi kỳ (đ)", oSo("tien_moi_ky", k.tien_moi_ky, 'min="1"'))}
+    ${o("Cách trả", oChon("kieu_tra", DM.kieu_tra, k.kieu_tra), "Vay mà mỗi tháng chỉ trả tiền lãi, cuối kỳ trả lại nguyên gốc: chọn \"" + DM.kieu_tra[1] + "\".")}
+    ${o("Tiền mỗi kỳ (đ)", oSo("tien_moi_ky", k.tien_moi_ky, 'min="1"'), "Trả đều: gồm cả gốc lẫn lãi. Trả lãi, gốc cuối kỳ: chỉ nhập tiền lãi mỗi tháng.")}
     ${o("Ngày đến hạn (1–31)", oSo("ngay_den_han", k.ngay_den_han, 'min="1" max="31" step="1"'))}
     ${o("Mục đích", oChon("muc_dich", DM.muc_dich, k.muc_dich))}
     ${o("Số kỳ đã trả", oSo("ky_da_tra", k.ky_da_tra ?? 0, 'min="0" step="1"'), "Kỳ đang trễ chưa trả thì không tính (D11).")}
@@ -108,7 +109,7 @@ function docKhoan(form) {
   return { loai: fd.get("loai"), ben_cho_vay: fd.get("ben_cho_vay"), ten: fd.get("ten").trim(),
     so_tien_nhan: docSo(fd, "so_tien_nhan"), so_ky: docSo(fd, "so_ky"), tien_moi_ky: docSo(fd, "tien_moi_ky"),
     ngay_den_han: docSo(fd, "ngay_den_han"), muc_dich: fd.get("muc_dich"), ky_da_tra: docSo(fd, "ky_da_tra") ?? 0,
-    dang_tre_han: fd.get("dang_tre_han") };
+    dang_tre_han: fd.get("dang_tre_han"), kieu_tra: fd.get("kieu_tra") };
 }
 
 function formThe(t = {}) {
@@ -160,9 +161,10 @@ function manKhoan() {
   if (ui.sua != null && ui.loai === "khoan") return `<h2>${ui.sua === -1 ? "Thêm khoản" : "Sửa khoản"}</h2>${formKhoan(ui.nhap ?? (ui.sua === -1 ? {} : st.khoan[ui.sua]))}`;
   const ds = st.khoan.map((k, i) => {
     let apr = "";
-    try { apr = `Lãi thật ${pt(E.aprKhoan(k.so_tien_nhan, k.so_ky, k.tien_moi_ky))}/năm · chi phí vay ${tien(k.so_ky * k.tien_moi_ky - k.so_tien_nhan)}`; } catch { /* dữ liệu sai: Tổng quan báo lỗi */ }
+    const goc = R.nhom.goc_cuoi_ky.includes(k.kieu_tra);  // D15: chi phí vay = n × lãi; gốc trả riêng kỳ cuối
+    try { apr = `Lãi thật ${pt(E.aprKhoan(k.so_tien_nhan, k.so_ky, k.tien_moi_ky, k.kieu_tra))}/năm · chi phí vay ${tien(k.so_ky * k.tien_moi_ky - (goc ? 0 : k.so_tien_nhan))}`; } catch { /* dữ liệu sai: Tổng quan báo lỗi */ }
     const xong = (k.ky_da_tra ?? 0) >= k.so_ky, tre = R.nhom.tre_han.includes(k.dang_tre_han);
-    return `<div class="khoi"><div class="dong"><h3>${esc(k.ten || k.loai)}</h3><span>${tien(k.tien_moi_ky)}/kỳ</span></div>
+    return `<div class="khoi"><div class="dong"><h3>${esc(k.ten || k.loai)}</h3><span>${tien(k.tien_moi_ky)}/kỳ${goc ? ` + gốc ${tien(k.so_tien_nhan)} kỳ cuối` : ""}</span></div>
       <p class="phu">${esc(k.loai)} · ${esc(k.ben_cho_vay)} · ${esc(k.muc_dich)} · đến hạn ngày ${k.ngay_den_han}</p>
       <p>Đã trả ${k.ky_da_tra ?? 0}/${k.so_ky} kỳ${xong ? " — đã xong" : ""}${apr ? ` · ${apr}` : ""}</p>
       <div class="nut">
@@ -236,7 +238,7 @@ function manThuMua() {
       : `<div class="khoi" role="status"><h3>Nếu thêm khoản này</h3>
         <p class="truoc-sau">Trả nợ / thu nhập: <b>${pt(truoc.kq.dsr)}</b> → <b>${pt(sau.kq.dsr)}</b></p>
         <p class="truoc-sau">Mức chung: ${badge(truoc.kq.muc_tong)} → ${badge(sau.kq.muc_tong)}</p>
-        <p>Lãi thật khoản này: ${pt(E.aprKhoan(ui.thuMua.so_tien_nhan, ui.thuMua.so_ky, ui.thuMua.tien_moi_ky))}/năm</p>
+        <p>Lãi thật khoản này: ${pt(E.aprKhoan(ui.thuMua.so_tien_nhan, ui.thuMua.so_ky, ui.thuMua.tien_moi_ky, ui.thuMua.kieu_tra))}/năm</p>
         ${Object.keys(sau.kq.muc).filter((r) => sau.kq.muc[r] !== truoc.kq.muc[r])
           .map((r) => `<p>${r} ${esc(R.quy_tac[r].ten)}: ${badge(truoc.kq.muc[r])} → ${badge(sau.kq.muc[r])}</p>`).join("")}
         <div class="nut"><button class="b" data-act="dong-thu">Đóng (không lưu)</button></div></div>`;

@@ -1,6 +1,6 @@
 {
- "phien_ban_quy_tac": "4.0.0",
- "so_ca": 258,
+ "phien_ban_quy_tac": "5.0.0",
+ "so_ca": 265,
  "ca": [
   {
    "ten": "T01",
@@ -1110,6 +1110,318 @@
      "R09": ""
     }
    ]
+  },
+  {
+   "ten": "T18",
+   "dau_vao": {
+    "ho_so": {
+     "thu_nhap_thang": 15000000.0,
+     "ngay_nhan_luong": 10
+    },
+    "nguong": {},
+    "khoan": [
+     {
+      "loai": "Vay người quen",
+      "ben_cho_vay": "Cá nhân",
+      "ten": "x",
+      "so_tien_nhan": 5000000.0,
+      "so_ky": 12,
+      "tien_moi_ky": 800000,
+      "ngay_den_han": 20,
+      "muc_dich": "Khẩn cấp",
+      "ky_da_tra": 0,
+      "dang_tre_han": "Không",
+      "kieu_tra": "Trả lãi, gốc cuối kỳ"
+     }
+    ],
+    "the": []
+   },
+   "bi_chan": null,
+   "apr_khoan": [
+    4.936027041831322
+   ],
+   "the_chi_so": [],
+   "ket_qua": {
+    "so_khoan_mo": 1,
+    "M": 800000,
+    "dsr": 0.05333333333333334,
+    "apr_max": 4.936027041831322,
+    "don_han": 0.0,
+    "so_khoan_nho": 1,
+    "so_thang": 0,
+    "muc": {
+     "R01": "Xanh",
+     "R02": "Xanh",
+     "R03": "Đỏ",
+     "R04": "Đỏ",
+     "R05": "Xanh",
+     "R07": "Xanh",
+     "R08": "Xanh",
+     "R09": "Xanh"
+    },
+    "muc_tong": "Đỏ",
+    "muc_goi_y": {
+     "R01": "Xanh",
+     "R02": "Xanh",
+     "R03": "Đỏ",
+     "R04": "Đỏ",
+     "R05": "Xanh",
+     "R07": "Xanh",
+     "R08": "Xanh",
+     "R09": "Xanh"
+    },
+    "muc_tong_goi_y": "Đỏ",
+    "tu_dat": false
+   },
+   "loi_nhan": [
+    {
+     "R01": "",
+     "R02": "",
+     "R03": "Có khoản đang tính lãi thật 494%/năm, rất cao. Nên ưu tiên trả khoản này và không vay thêm từ nguồn đó. Cần hỗ trợ: Trung tâm trợ giúp pháp lý nhà nước (miễn phí); nếu bị đe dọa, khủng bố đòi nợ thì báo công an hoặc gọi 113.",
+     "R04": "Có khoản vay ngoài tổ chức tín dụng với lãi từ 100%/năm trở lên, gấp 5 lần mức trần. Đây có thể là dấu hiệu cho vay lãi nặng. Cần hỗ trợ: Trung tâm trợ giúp pháp lý nhà nước (miễn phí); nếu bị đe dọa, khủng bố đòi nợ thì báo công an hoặc gọi 113.",
+     "R05": "",
+     "R07": "",
+     "R08": "",
+     "R09": ""
+    },
+    {
+     "R01": "",
+     "R02": "",
+     "R03": "Lãi 494%/năm khiến nợ tăng rất nhanh. Hãy kiểm tra lại hợp đồng và tính phương án trả sớm. Cần hỗ trợ: Trung tâm trợ giúp pháp lý nhà nước (miễn phí); nếu bị đe dọa, khủng bố đòi nợ thì báo công an hoặc gọi 113.",
+     "R04": "Lãi khoản này rất cao so với mức luật cho phép. Giữ lại mọi bằng chứng (hợp đồng, tin nhắn, chuyển khoản) và không vay thêm. Cần hỗ trợ: Trung tâm trợ giúp pháp lý nhà nước (miễn phí); nếu bị đe dọa, khủng bố đòi nợ thì báo công an hoặc gọi 113.",
+     "R05": "",
+     "R07": "",
+     "R08": "",
+     "R09": ""
+    },
+    {
+     "R01": "",
+     "R02": "",
+     "R03": "Mức lãi 494%/năm là mức rủi ro cao. Đừng vay khoản mới để trả khoản này. Cần hỗ trợ: Trung tâm trợ giúp pháp lý nhà nước (miễn phí); nếu bị đe dọa, khủng bố đòi nợ thì báo công an hoặc gọi 113.",
+     "R04": "Khoản này có dấu hiệu cho vay lãi nặng. Bạn không phải đối mặt một mình, hãy tìm trợ giúp pháp lý. Cần hỗ trợ: Trung tâm trợ giúp pháp lý nhà nước (miễn phí); nếu bị đe dọa, khủng bố đòi nợ thì báo công an hoặc gọi 113.",
+     "R05": "",
+     "R07": "",
+     "R08": "",
+     "R09": ""
+    }
+   ]
+  },
+  {
+   "ten": "T19",
+   "dau_vao": {
+    "ho_so": {
+     "thu_nhap_thang": 15000000.0,
+     "ngay_nhan_luong": 10
+    },
+    "nguong": {},
+    "khoan": [
+     {
+      "loai": "Vay người quen",
+      "ben_cho_vay": "Cá nhân",
+      "ten": "x",
+      "so_tien_nhan": 5000000.0,
+      "so_ky": 12,
+      "tien_moi_ky": 800000,
+      "ngay_den_han": 20,
+      "muc_dich": "Khẩn cấp",
+      "ky_da_tra": 11,
+      "dang_tre_han": "Không",
+      "kieu_tra": "Trả lãi, gốc cuối kỳ"
+     }
+    ],
+    "the": []
+   },
+   "bi_chan": null,
+   "apr_khoan": [
+    4.936027041831322
+   ],
+   "the_chi_so": [],
+   "ket_qua": {
+    "so_khoan_mo": 1,
+    "M": 5800000.0,
+    "dsr": 0.38666666666666666,
+    "apr_max": 4.936027041831322,
+    "don_han": 0.0,
+    "so_khoan_nho": 0,
+    "so_thang": 0,
+    "muc": {
+     "R01": "Vàng",
+     "R02": "Xanh",
+     "R03": "Đỏ",
+     "R04": "Đỏ",
+     "R05": "Xanh",
+     "R07": "Xanh",
+     "R08": "Xanh",
+     "R09": "Xanh"
+    },
+    "muc_tong": "Đỏ",
+    "muc_goi_y": {
+     "R01": "Vàng",
+     "R02": "Xanh",
+     "R03": "Đỏ",
+     "R04": "Đỏ",
+     "R05": "Xanh",
+     "R07": "Xanh",
+     "R08": "Xanh",
+     "R09": "Xanh"
+    },
+    "muc_tong_goi_y": "Đỏ",
+    "tu_dat": false
+   },
+   "loi_nhan": [
+    {
+     "R01": "Tháng này bạn dành 39% thu nhập để trả nợ rồi đó. Chậm lại xíu nha 🐢",
+     "R02": "",
+     "R03": "Có khoản đang tính lãi thật 494%/năm, rất cao. Nên ưu tiên trả khoản này và không vay thêm từ nguồn đó. Cần hỗ trợ: Trung tâm trợ giúp pháp lý nhà nước (miễn phí); nếu bị đe dọa, khủng bố đòi nợ thì báo công an hoặc gọi 113.",
+     "R04": "Có khoản vay ngoài tổ chức tín dụng với lãi từ 100%/năm trở lên, gấp 5 lần mức trần. Đây có thể là dấu hiệu cho vay lãi nặng. Cần hỗ trợ: Trung tâm trợ giúp pháp lý nhà nước (miễn phí); nếu bị đe dọa, khủng bố đòi nợ thì báo công an hoặc gọi 113.",
+     "R05": "",
+     "R07": "",
+     "R08": "",
+     "R09": ""
+    },
+    {
+     "R01": "Ê, 39% thu nhập đã có chỗ đi rồi. Khoan mở thêm khoản trả góp mới nhé 😉",
+     "R02": "",
+     "R03": "Lãi 494%/năm khiến nợ tăng rất nhanh. Hãy kiểm tra lại hợp đồng và tính phương án trả sớm. Cần hỗ trợ: Trung tâm trợ giúp pháp lý nhà nước (miễn phí); nếu bị đe dọa, khủng bố đòi nợ thì báo công an hoặc gọi 113.",
+     "R04": "Lãi khoản này rất cao so với mức luật cho phép. Giữ lại mọi bằng chứng (hợp đồng, tin nhắn, chuyển khoản) và không vay thêm. Cần hỗ trợ: Trung tâm trợ giúp pháp lý nhà nước (miễn phí); nếu bị đe dọa, khủng bố đòi nợ thì báo công an hoặc gọi 113.",
+     "R05": "",
+     "R07": "",
+     "R08": "",
+     "R09": ""
+    },
+    {
+     "R01": "Tiền trả nợ đang chiếm 39% thu nhập. Vẫn ổn, nhưng nên dừng ở đây thôi nha.",
+     "R02": "",
+     "R03": "Mức lãi 494%/năm là mức rủi ro cao. Đừng vay khoản mới để trả khoản này. Cần hỗ trợ: Trung tâm trợ giúp pháp lý nhà nước (miễn phí); nếu bị đe dọa, khủng bố đòi nợ thì báo công an hoặc gọi 113.",
+     "R04": "Khoản này có dấu hiệu cho vay lãi nặng. Bạn không phải đối mặt một mình, hãy tìm trợ giúp pháp lý. Cần hỗ trợ: Trung tâm trợ giúp pháp lý nhà nước (miễn phí); nếu bị đe dọa, khủng bố đòi nợ thì báo công an hoặc gọi 113.",
+     "R05": "",
+     "R07": "",
+     "R08": "",
+     "R09": ""
+    }
+   ]
+  },
+  {
+   "ten": "T20",
+   "dau_vao": {
+    "ho_so": {
+     "thu_nhap_thang": 15000000.0,
+     "ngay_nhan_luong": 10
+    },
+    "nguong": {},
+    "khoan": [
+     {
+      "loai": "Vay tiêu dùng",
+      "ben_cho_vay": "Tổ chức tín dụng/Công ty tài chính",
+      "ten": "x",
+      "so_tien_nhan": 5000000.0,
+      "so_ky": 2,
+      "tien_moi_ky": 100000,
+      "ngay_den_han": 20,
+      "muc_dich": "Sinh hoạt",
+      "ky_da_tra": 0,
+      "dang_tre_han": "Không",
+      "kieu_tra": "Trả lãi, gốc cuối kỳ"
+     }
+    ],
+    "the": []
+   },
+   "bi_chan": null,
+   "apr_khoan": [
+    0.2682417945625424
+   ],
+   "the_chi_so": [],
+   "ket_qua": {
+    "so_khoan_mo": 1,
+    "M": 100000,
+    "dsr": 0.006666666666666667,
+    "apr_max": 0.2682417945625424,
+    "don_han": 0.0,
+    "so_khoan_nho": 1,
+    "so_thang": 0,
+    "muc": {
+     "R01": "Xanh",
+     "R02": "Xanh",
+     "R03": "Vàng",
+     "R04": "Xanh",
+     "R05": "Xanh",
+     "R07": "Xanh",
+     "R08": "Xanh",
+     "R09": "Xanh"
+    },
+    "muc_tong": "Vàng",
+    "muc_goi_y": {
+     "R01": "Xanh",
+     "R02": "Xanh",
+     "R03": "Vàng",
+     "R04": "Xanh",
+     "R05": "Xanh",
+     "R07": "Xanh",
+     "R08": "Xanh",
+     "R09": "Xanh"
+    },
+    "muc_tong_goi_y": "Vàng",
+    "tu_dat": false
+   },
+   "loi_nhan": [
+    {
+     "R01": "",
+     "R02": "",
+     "R03": "Có khoản đang tính lãi thật khoảng 27%/năm. Không ít đâu nha 👀",
+     "R04": "",
+     "R05": "",
+     "R07": "",
+     "R08": "",
+     "R09": ""
+    },
+    {
+     "R01": "",
+     "R02": "",
+     "R03": "Lãi thật cao nhất của bạn là 27%/năm. Nếu dư tiền, trả khoản này trước nhé.",
+     "R04": "",
+     "R05": "",
+     "R07": "",
+     "R08": "",
+     "R09": ""
+    },
+    {
+     "R01": "",
+     "R02": "",
+     "R03": "Phí nhỏ mỗi kỳ có thể thành lãi 27%/năm đó. Đọc kỹ điều khoản trước khi vay tiếp nha.",
+     "R04": "",
+     "R05": "",
+     "R07": "",
+     "R08": "",
+     "R09": ""
+    }
+   ]
+  },
+  {
+   "ten": "T21",
+   "dau_vao": {
+    "ho_so": {
+     "thu_nhap_thang": 15000000.0,
+     "ngay_nhan_luong": 10
+    },
+    "nguong": {},
+    "khoan": [
+     {
+      "loai": "Vay người quen",
+      "ben_cho_vay": "Cá nhân",
+      "ten": "x",
+      "so_tien_nhan": 5000000.0,
+      "so_ky": 12,
+      "tien_moi_ky": 800000,
+      "ngay_den_han": 20,
+      "muc_dich": "Khẩn cấp",
+      "ky_da_tra": 0,
+      "dang_tre_han": "Không",
+      "kieu_tra": "gốc cuối"
+     }
+    ],
+    "the": []
+   },
+   "bi_chan": "du_lieu"
   },
   {
    "ten": "L01 thiếu tên vẫn tính",
@@ -4858,6 +5170,291 @@
    ]
   },
   {
+   "ten": "D15 kỳ cuối sát lương (R05 tính cả gốc)",
+   "dau_vao": {
+    "ho_so": {
+     "thu_nhap_thang": 15000000.0,
+     "ngay_nhan_luong": 10
+    },
+    "nguong": {},
+    "khoan": [
+     {
+      "loai": "Vay người quen",
+      "ben_cho_vay": "Cá nhân",
+      "ten": "x",
+      "so_tien_nhan": 5000000.0,
+      "so_ky": 12,
+      "tien_moi_ky": 800000,
+      "ngay_den_han": 5,
+      "muc_dich": "Mua sắm",
+      "ky_da_tra": 11,
+      "dang_tre_han": "Không",
+      "kieu_tra": "Trả lãi, gốc cuối kỳ"
+     }
+    ],
+    "the": []
+   },
+   "bi_chan": null,
+   "apr_khoan": [
+    4.936027041831322
+   ],
+   "the_chi_so": [],
+   "ket_qua": {
+    "so_khoan_mo": 1,
+    "M": 5800000.0,
+    "dsr": 0.38666666666666666,
+    "apr_max": 4.936027041831322,
+    "don_han": 0.38666666666666666,
+    "so_khoan_nho": 0,
+    "so_thang": 0,
+    "muc": {
+     "R01": "Vàng",
+     "R02": "Xanh",
+     "R03": "Đỏ",
+     "R04": "Đỏ",
+     "R05": "Cam",
+     "R07": "Xanh",
+     "R08": "Xanh",
+     "R09": "Xanh"
+    },
+    "muc_tong": "Đỏ",
+    "muc_goi_y": {
+     "R01": "Vàng",
+     "R02": "Xanh",
+     "R03": "Đỏ",
+     "R04": "Đỏ",
+     "R05": "Cam",
+     "R07": "Xanh",
+     "R08": "Xanh",
+     "R09": "Xanh"
+    },
+    "muc_tong_goi_y": "Đỏ",
+    "tu_dat": false
+   },
+   "loi_nhan": [
+    {
+     "R01": "Tháng này bạn dành 39% thu nhập để trả nợ rồi đó. Chậm lại xíu nha 🐢",
+     "R02": "",
+     "R03": "Có khoản đang tính lãi thật 494%/năm, rất cao. Nên ưu tiên trả khoản này và không vay thêm từ nguồn đó. Cần hỗ trợ: Trung tâm trợ giúp pháp lý nhà nước (miễn phí); nếu bị đe dọa, khủng bố đòi nợ thì báo công an hoặc gọi 113.",
+     "R04": "Có khoản vay ngoài tổ chức tín dụng với lãi từ 100%/năm trở lên, gấp 5 lần mức trần. Đây có thể là dấu hiệu cho vay lãi nặng. Cần hỗ trợ: Trung tâm trợ giúp pháp lý nhà nước (miễn phí); nếu bị đe dọa, khủng bố đòi nợ thì báo công an hoặc gọi 113.",
+     "R05": "Ối, 39% thu nhập dồn vào mấy ngày trước lương! Dễ trễ hạn lắm, xin đổi ngày đến hạn ngay nhé ⏰",
+     "R07": "",
+     "R08": "",
+     "R09": ""
+    },
+    {
+     "R01": "Ê, 39% thu nhập đã có chỗ đi rồi. Khoan mở thêm khoản trả góp mới nhé 😉",
+     "R02": "",
+     "R03": "Lãi 494%/năm khiến nợ tăng rất nhanh. Hãy kiểm tra lại hợp đồng và tính phương án trả sớm. Cần hỗ trợ: Trung tâm trợ giúp pháp lý nhà nước (miễn phí); nếu bị đe dọa, khủng bố đòi nợ thì báo công an hoặc gọi 113.",
+     "R04": "Lãi khoản này rất cao so với mức luật cho phép. Giữ lại mọi bằng chứng (hợp đồng, tin nhắn, chuyển khoản) và không vay thêm. Cần hỗ trợ: Trung tâm trợ giúp pháp lý nhà nước (miễn phí); nếu bị đe dọa, khủng bố đòi nợ thì báo công an hoặc gọi 113.",
+     "R05": "Trước ngày lương bạn phải trả tới 39% thu nhập. Đặt nhắc và chuẩn bị tiền từ tháng trước nha.",
+     "R07": "",
+     "R08": "",
+     "R09": ""
+    },
+    {
+     "R01": "Tiền trả nợ đang chiếm 39% thu nhập. Vẫn ổn, nhưng nên dừng ở đây thôi nha.",
+     "R02": "",
+     "R03": "Mức lãi 494%/năm là mức rủi ro cao. Đừng vay khoản mới để trả khoản này. Cần hỗ trợ: Trung tâm trợ giúp pháp lý nhà nước (miễn phí); nếu bị đe dọa, khủng bố đòi nợ thì báo công an hoặc gọi 113.",
+     "R04": "Khoản này có dấu hiệu cho vay lãi nặng. Bạn không phải đối mặt một mình, hãy tìm trợ giúp pháp lý. Cần hỗ trợ: Trung tâm trợ giúp pháp lý nhà nước (miễn phí); nếu bị đe dọa, khủng bố đòi nợ thì báo công an hoặc gọi 113.",
+     "R05": "Lịch trả đang dồn cục (39% thu nhập). Gọi bên cho vay hỏi dời ngày đến hạn nha 📞",
+     "R07": "",
+     "R08": "",
+     "R09": ""
+    }
+   ]
+  },
+  {
+   "ten": "D15 khoản nhỏ gốc cuối (R02 còn trả gồm gốc)",
+   "dau_vao": {
+    "ho_so": {
+     "thu_nhap_thang": 15000000.0,
+     "ngay_nhan_luong": 10
+    },
+    "nguong": {},
+    "khoan": [
+     {
+      "loai": "Vay người quen",
+      "ben_cho_vay": "Cá nhân",
+      "ten": "x",
+      "so_tien_nhan": 20000000.0,
+      "so_ky": 12,
+      "tien_moi_ky": 300000,
+      "ngay_den_han": 20,
+      "muc_dich": "Mua sắm",
+      "ky_da_tra": 0,
+      "dang_tre_han": "Không",
+      "kieu_tra": "Trả lãi, gốc cuối kỳ"
+     }
+    ],
+    "the": []
+   },
+   "bi_chan": null,
+   "apr_khoan": [
+    0.19561817146153393
+   ],
+   "the_chi_so": [],
+   "ket_qua": {
+    "so_khoan_mo": 1,
+    "M": 300000,
+    "dsr": 0.02,
+    "apr_max": 0.19561817146153393,
+    "don_han": 0.0,
+    "so_khoan_nho": 1,
+    "so_thang": 0,
+    "muc": {
+     "R01": "Xanh",
+     "R02": "Vàng",
+     "R03": "Xanh",
+     "R04": "Xanh",
+     "R05": "Xanh",
+     "R07": "Xanh",
+     "R08": "Xanh",
+     "R09": "Xanh"
+    },
+    "muc_tong": "Vàng",
+    "muc_goi_y": {
+     "R01": "Xanh",
+     "R02": "Vàng",
+     "R03": "Xanh",
+     "R04": "Xanh",
+     "R05": "Xanh",
+     "R07": "Xanh",
+     "R08": "Xanh",
+     "R09": "Xanh"
+    },
+    "muc_tong_goi_y": "Vàng",
+    "tu_dat": false
+   },
+   "loi_nhan": [
+    {
+     "R01": "",
+     "R02": "Bạn đang có 1 khoản trả góp nhỏ. Từng khoản thì nhẹ, cộng lại thì không nhẹ đâu nha 🧩",
+     "R03": "",
+     "R04": "",
+     "R05": "",
+     "R07": "",
+     "R08": "",
+     "R09": ""
+    },
+    {
+     "R01": "",
+     "R02": "1 khoản nhỏ đang chạy cùng lúc. Thử cộng lại xem mỗi tháng tổng là bao nhiêu nhé.",
+     "R03": "",
+     "R04": "",
+     "R05": "",
+     "R07": "",
+     "R08": "",
+     "R09": ""
+    },
+    {
+     "R01": "",
+     "R02": "Tích tiểu thành đại: 1 khoản nhỏ rồi đó. Món nhỏ thì cân nhắc trả thẳng thay vì trả góp nha 😉",
+     "R03": "",
+     "R04": "",
+     "R05": "",
+     "R07": "",
+     "R08": "",
+     "R09": ""
+    }
+   ]
+  },
+  {
+   "ten": "D15 Trả đều ghi rõ = bỏ trống",
+   "dau_vao": {
+    "ho_so": {
+     "thu_nhap_thang": 15000000.0,
+     "ngay_nhan_luong": 10
+    },
+    "nguong": {},
+    "khoan": [
+     {
+      "loai": "Trả góp",
+      "ben_cho_vay": "Tổ chức tín dụng/Công ty tài chính",
+      "ten": "x",
+      "so_tien_nhan": 3000000.0,
+      "so_ky": 6,
+      "tien_moi_ky": 550000,
+      "ngay_den_han": 20,
+      "muc_dich": "Mua sắm",
+      "ky_da_tra": 0,
+      "dang_tre_han": "Không",
+      "kieu_tra": "Trả đều"
+     }
+    ],
+    "the": []
+   },
+   "bi_chan": null,
+   "apr_khoan": [
+    0.39176290949527504
+   ],
+   "the_chi_so": [],
+   "ket_qua": {
+    "so_khoan_mo": 1,
+    "M": 550000,
+    "dsr": 0.03666666666666667,
+    "apr_max": 0.39176290949527504,
+    "don_han": 0.0,
+    "so_khoan_nho": 1,
+    "so_thang": 0,
+    "muc": {
+     "R01": "Xanh",
+     "R02": "Xanh",
+     "R03": "Cam",
+     "R04": "Xanh",
+     "R05": "Xanh",
+     "R07": "Xanh",
+     "R08": "Xanh",
+     "R09": "Xanh"
+    },
+    "muc_tong": "Cam",
+    "muc_goi_y": {
+     "R01": "Xanh",
+     "R02": "Xanh",
+     "R03": "Cam",
+     "R04": "Xanh",
+     "R05": "Xanh",
+     "R07": "Xanh",
+     "R08": "Xanh",
+     "R09": "Xanh"
+    },
+    "muc_tong_goi_y": "Cam",
+    "tu_dat": false
+   },
+   "loi_nhan": [
+    {
+     "R01": "",
+     "R02": "",
+     "R03": "Ối dồi ôi, có khoản lãi thật tới 39%/năm! Ưu tiên trả nó trước nha 🔥",
+     "R04": "",
+     "R05": "",
+     "R07": "",
+     "R08": "",
+     "R09": ""
+    },
+    {
+     "R01": "",
+     "R02": "",
+     "R03": "Lãi 39%/năm là đắt rồi đó bạn. Thử hỏi bên cho vay về trả trước hạn nhé.",
+     "R04": "",
+     "R05": "",
+     "R07": "",
+     "R08": "",
+     "R09": ""
+    },
+    {
+     "R01": "",
+     "R02": "",
+     "R03": "Khoản lãi cao nhất đang ở mức 39%/năm. Đừng vay thêm từ nguồn này nha 🙅",
+     "R04": "",
+     "R05": "",
+     "R07": "",
+     "R08": "",
+     "R09": ""
+    }
+   ]
+  },
+  {
    "ten": "L27 4 khoản nhỏ + thẻ trả 500k",
    "dau_vao": {
     "ho_so": {
@@ -7417,25 +8014,26 @@
       "ten": "Vay người quen",
       "so_tien_nhan": 16126000,
       "so_ky": 3,
-      "tien_moi_ky": 6075000,
+      "tien_moi_ky": 1028000,
       "ngay_den_han": 4,
       "muc_dich": "Khẩn cấp",
       "ky_da_tra": 2,
-      "dang_tre_han": "Không"
+      "dang_tre_han": "Không",
+      "kieu_tra": "Trả lãi, gốc cuối kỳ"
      }
     ],
     "the": []
    },
    "bi_chan": null,
    "apr_khoan": [
-    1.099729985907186
+    1.099254067475592
    ],
    "the_chi_so": [],
    "ket_qua": {
     "so_khoan_mo": 1,
-    "M": 6075000,
-    "dsr": 1.0196374622356494,
-    "apr_max": 1.099729985907186,
+    "M": 17154000,
+    "dsr": 2.879154078549849,
+    "apr_max": 1.099254067475592,
     "don_han": 0.0,
     "so_khoan_nho": 0,
     "so_thang": 0,
@@ -7465,7 +8063,7 @@
    },
    "loi_nhan": [
     {
-     "R01": "Bạn đang dùng 102% thu nhập để trả nợ. Nên dừng vay thêm và liệt kê lại toàn bộ khoản nợ. Cần hỗ trợ: Trung tâm trợ giúp pháp lý nhà nước (miễn phí); nếu bị đe dọa, khủng bố đòi nợ thì báo công an hoặc gọi 113.",
+     "R01": "Bạn đang dùng 288% thu nhập để trả nợ. Nên dừng vay thêm và liệt kê lại toàn bộ khoản nợ. Cần hỗ trợ: Trung tâm trợ giúp pháp lý nhà nước (miễn phí); nếu bị đe dọa, khủng bố đòi nợ thì báo công an hoặc gọi 113.",
      "R02": "",
      "R03": "Có khoản đang tính lãi thật 110%/năm, rất cao. Nên ưu tiên trả khoản này và không vay thêm từ nguồn đó. Cần hỗ trợ: Trung tâm trợ giúp pháp lý nhà nước (miễn phí); nếu bị đe dọa, khủng bố đòi nợ thì báo công an hoặc gọi 113.",
      "R04": "Có khoản vay ngoài tổ chức tín dụng với lãi từ 100%/năm trở lên, gấp 5 lần mức trần. Đây có thể là dấu hiệu cho vay lãi nặng. Cần hỗ trợ: Trung tâm trợ giúp pháp lý nhà nước (miễn phí); nếu bị đe dọa, khủng bố đòi nợ thì báo công an hoặc gọi 113.",
@@ -7475,7 +8073,7 @@
      "R09": ""
     },
     {
-     "R01": "Tiền trả nợ đã chiếm 102% thu nhập, phần còn lại khó đủ cho sinh hoạt. Hãy lập lộ trình trả trước khi nhận thêm khoản mới. Cần hỗ trợ: Trung tâm trợ giúp pháp lý nhà nước (miễn phí); nếu bị đe dọa, khủng bố đòi nợ thì báo công an hoặc gọi 113.",
+     "R01": "Tiền trả nợ đã chiếm 288% thu nhập, phần còn lại khó đủ cho sinh hoạt. Hãy lập lộ trình trả trước khi nhận thêm khoản mới. Cần hỗ trợ: Trung tâm trợ giúp pháp lý nhà nước (miễn phí); nếu bị đe dọa, khủng bố đòi nợ thì báo công an hoặc gọi 113.",
      "R02": "",
      "R03": "Lãi 110%/năm khiến nợ tăng rất nhanh. Hãy kiểm tra lại hợp đồng và tính phương án trả sớm. Cần hỗ trợ: Trung tâm trợ giúp pháp lý nhà nước (miễn phí); nếu bị đe dọa, khủng bố đòi nợ thì báo công an hoặc gọi 113.",
      "R04": "Lãi khoản này rất cao so với mức luật cho phép. Giữ lại mọi bằng chứng (hợp đồng, tin nhắn, chuyển khoản) và không vay thêm. Cần hỗ trợ: Trung tâm trợ giúp pháp lý nhà nước (miễn phí); nếu bị đe dọa, khủng bố đòi nợ thì báo công an hoặc gọi 113.",
@@ -7485,7 +8083,7 @@
      "R09": ""
     },
     {
-     "R01": "Mức trả nợ 102% thu nhập là mức rủi ro cao. Bạn nên nói chuyện với người thân tin cậy hoặc bên cho vay để giãn khoản trả. Cần hỗ trợ: Trung tâm trợ giúp pháp lý nhà nước (miễn phí); nếu bị đe dọa, khủng bố đòi nợ thì báo công an hoặc gọi 113.",
+     "R01": "Mức trả nợ 288% thu nhập là mức rủi ro cao. Bạn nên nói chuyện với người thân tin cậy hoặc bên cho vay để giãn khoản trả. Cần hỗ trợ: Trung tâm trợ giúp pháp lý nhà nước (miễn phí); nếu bị đe dọa, khủng bố đòi nợ thì báo công an hoặc gọi 113.",
      "R02": "",
      "R03": "Mức lãi 110%/năm là mức rủi ro cao. Đừng vay khoản mới để trả khoản này. Cần hỗ trợ: Trung tâm trợ giúp pháp lý nhà nước (miễn phí); nếu bị đe dọa, khủng bố đòi nợ thì báo công an hoặc gọi 113.",
      "R04": "Khoản này có dấu hiệu cho vay lãi nặng. Bạn không phải đối mặt một mình, hãy tìm trợ giúp pháp lý. Cần hỗ trợ: Trung tâm trợ giúp pháp lý nhà nước (miễn phí); nếu bị đe dọa, khủng bố đòi nợ thì báo công an hoặc gọi 113.",
@@ -12502,11 +13100,12 @@
       "ten": "Vay người quen",
       "so_tien_nhan": 11475000,
       "so_ky": 10,
-      "tien_moi_ky": 1426000,
+      "tien_moi_ky": 477000,
       "ngay_den_han": 27,
       "muc_dich": "Mua sắm",
       "ky_da_tra": 5,
-      "dang_tre_han": "Không"
+      "dang_tre_han": "Không",
+      "kieu_tra": "Trả lãi, gốc cuối kỳ"
      },
      {
       "loai": "Trả góp",
@@ -12562,7 +13161,7 @@
    "bi_chan": null,
    "apr_khoan": [
     0.3891674330197872,
-    0.6306958243697884,
+    0.6302517802911227,
     0.0,
     0.0,
     0.0,
@@ -12571,18 +13170,18 @@
    "the_chi_so": [],
    "ket_qua": {
     "so_khoan_mo": 6,
-    "M": 5084000,
-    "dsr": 0.8414432307183052,
-    "apr_max": 0.6306958243697884,
-    "don_han": 0.23601456471367097,
-    "so_khoan_nho": 4,
+    "M": 4135000,
+    "dsr": 0.6843760344256868,
+    "apr_max": 0.6302517802911227,
+    "don_han": 0.07894736842105263,
+    "so_khoan_nho": 5,
     "so_thang": 0,
     "muc": {
      "R01": "Đỏ",
-     "R02": "Vàng",
+     "R02": "Cam",
      "R03": "Đỏ",
      "R04": "Vàng",
-     "R05": "Vàng",
+     "R05": "Xanh",
      "R07": "Xanh",
      "R08": "Xanh",
      "R09": "Xanh"
@@ -12590,10 +13189,10 @@
     "muc_tong": "Đỏ",
     "muc_goi_y": {
      "R01": "Đỏ",
-     "R02": "Vàng",
+     "R02": "Cam",
      "R03": "Đỏ",
      "R04": "Vàng",
-     "R05": "Vàng",
+     "R05": "Xanh",
      "R07": "Xanh",
      "R08": "Xanh",
      "R09": "Xanh"
@@ -12603,31 +13202,31 @@
    },
    "loi_nhan": [
     {
-     "R01": "Bạn đang dùng 84% thu nhập để trả nợ. Nên dừng vay thêm và liệt kê lại toàn bộ khoản nợ. Cần hỗ trợ: Trung tâm trợ giúp pháp lý nhà nước (miễn phí); nếu bị đe dọa, khủng bố đòi nợ thì báo công an hoặc gọi 113.",
-     "R02": "Bạn đang có 4 khoản trả góp nhỏ. Từng khoản thì nhẹ, cộng lại thì không nhẹ đâu nha 🧩",
+     "R01": "Bạn đang dùng 68% thu nhập để trả nợ. Nên dừng vay thêm và liệt kê lại toàn bộ khoản nợ. Cần hỗ trợ: Trung tâm trợ giúp pháp lý nhà nước (miễn phí); nếu bị đe dọa, khủng bố đòi nợ thì báo công an hoặc gọi 113.",
+     "R02": "Ối, 5 khoản nhỏ mà tổng còn phải trả đã hơn một tháng thu nhập rồi! Tạm ngừng mua trả góp món nhỏ nhé 🙏",
      "R03": "Có khoản đang tính lãi thật 63%/năm, rất cao. Nên ưu tiên trả khoản này và không vay thêm từ nguồn đó. Cần hỗ trợ: Trung tâm trợ giúp pháp lý nhà nước (miễn phí); nếu bị đe dọa, khủng bố đòi nợ thì báo công an hoặc gọi 113.",
      "R04": "Có khoản vay ngoài ngân hàng/công ty tài chính với lãi vượt 20%/năm. Theo Bộ luật Dân sự, phần lãi vượt mức trần này không có hiệu lực 📄",
-     "R05": "Sắp tới ngày lương mà nhiều khoản đến hạn cùng lúc (24% thu nhập). Đặt nhắc sớm nha ⏰",
+     "R05": "",
      "R07": "",
      "R08": "",
      "R09": ""
     },
     {
-     "R01": "Tiền trả nợ đã chiếm 84% thu nhập, phần còn lại khó đủ cho sinh hoạt. Hãy lập lộ trình trả trước khi nhận thêm khoản mới. Cần hỗ trợ: Trung tâm trợ giúp pháp lý nhà nước (miễn phí); nếu bị đe dọa, khủng bố đòi nợ thì báo công an hoặc gọi 113.",
-     "R02": "4 khoản nhỏ đang chạy cùng lúc. Thử cộng lại xem mỗi tháng tổng là bao nhiêu nhé.",
+     "R01": "Tiền trả nợ đã chiếm 68% thu nhập, phần còn lại khó đủ cho sinh hoạt. Hãy lập lộ trình trả trước khi nhận thêm khoản mới. Cần hỗ trợ: Trung tâm trợ giúp pháp lý nhà nước (miễn phí); nếu bị đe dọa, khủng bố đòi nợ thì báo công an hoặc gọi 113.",
+     "R02": "5 khoản nhỏ đang cộng lại thành một khoản lớn. Tháng này đừng thêm khoản nào nữa nha.",
      "R03": "Lãi 63%/năm khiến nợ tăng rất nhanh. Hãy kiểm tra lại hợp đồng và tính phương án trả sớm. Cần hỗ trợ: Trung tâm trợ giúp pháp lý nhà nước (miễn phí); nếu bị đe dọa, khủng bố đòi nợ thì báo công an hoặc gọi 113.",
      "R04": "Khoản vay cá nhân/không rõ nguồn có lãi vượt mức trần 20%/năm. Giữ lại giấy tờ, tin nhắn thỏa thuận vay nhé.",
-     "R05": "24% thu nhập đến hạn ngay trước ngày lương. Thử xin đổi ngày đến hạn sang sau ngày lương nhé.",
+     "R05": "",
      "R07": "",
      "R08": "",
      "R09": ""
     },
     {
-     "R01": "Mức trả nợ 84% thu nhập là mức rủi ro cao. Bạn nên nói chuyện với người thân tin cậy hoặc bên cho vay để giãn khoản trả. Cần hỗ trợ: Trung tâm trợ giúp pháp lý nhà nước (miễn phí); nếu bị đe dọa, khủng bố đòi nợ thì báo công an hoặc gọi 113.",
-     "R02": "Tích tiểu thành đại: 4 khoản nhỏ rồi đó. Món nhỏ thì cân nhắc trả thẳng thay vì trả góp nha 😉",
+     "R01": "Mức trả nợ 68% thu nhập là mức rủi ro cao. Bạn nên nói chuyện với người thân tin cậy hoặc bên cho vay để giãn khoản trả. Cần hỗ trợ: Trung tâm trợ giúp pháp lý nhà nước (miễn phí); nếu bị đe dọa, khủng bố đòi nợ thì báo công an hoặc gọi 113.",
+     "R02": "Bạn ơi, khoản nhỏ nhiều quá rồi (5 khoản). Trả dứt điểm vài khoản trước cho nhẹ đầu nha 💪",
      "R03": "Mức lãi 63%/năm là mức rủi ro cao. Đừng vay khoản mới để trả khoản này. Cần hỗ trợ: Trung tâm trợ giúp pháp lý nhà nước (miễn phí); nếu bị đe dọa, khủng bố đòi nợ thì báo công an hoặc gọi 113.",
      "R04": "Lãi khoản này vượt mức trần dân sự 20%/năm. Trước khi vay tiếp từ nguồn này, hỏi lại người có chuyên môn nha.",
-     "R05": "Mấy ngày trước lương hơi căng đó (24% thu nhập phải trả). Để dành sẵn một khoản nha 😉",
+     "R05": "",
      "R07": "",
      "R08": "",
      "R09": ""
@@ -12661,11 +13260,12 @@
       "ten": "Vay người quen",
       "so_tien_nhan": 17058000,
       "so_ky": 12,
-      "tien_moi_ky": 2038000,
+      "tien_moi_ky": 1028000,
       "ngay_den_han": 20,
       "muc_dich": "Sinh hoạt",
       "ky_da_tra": 0,
-      "dang_tre_han": "Không"
+      "dang_tre_han": "Không",
+      "kieu_tra": "Trả lãi, gốc cuối kỳ"
      }
     ],
     "the": []
@@ -12673,14 +13273,14 @@
    "bi_chan": null,
    "apr_khoan": [
     0.0,
-    1.0190916721765904
+    1.018240873016735
    ],
    "the_chi_so": [],
    "ket_qua": {
     "so_khoan_mo": 2,
-    "M": 3313000,
-    "dsr": 0.27296696053390457,
-    "apr_max": 1.0190916721765904,
+    "M": 2303000,
+    "dsr": 0.189750350168905,
+    "apr_max": 1.018240873016735,
     "don_han": 0.0,
     "so_khoan_nho": 0,
     "so_thang": 0,
@@ -17630,11 +18230,12 @@
       "ten": "Vay người quen",
       "so_tien_nhan": 1709000,
       "so_ky": 2,
-      "tien_moi_ky": 907000,
+      "tien_moi_ky": 70000,
       "ngay_den_han": 26,
       "muc_dich": "Trả khoản khác",
       "ky_da_tra": 1,
-      "dang_tre_han": "Không"
+      "dang_tre_han": "Không",
+      "kieu_tra": "Trả lãi, gốc cuối kỳ"
      },
      {
       "loai": "Trả góp",
@@ -17665,18 +18266,18 @@
    },
    "bi_chan": null,
    "apr_khoan": [
-    0.6138104841869287,
+    0.6188500550141998,
     0.1532279700778345,
     0.43175052812509684
    ],
    "the_chi_so": [],
    "ket_qua": {
     "so_khoan_mo": 3,
-    "M": 4668000,
-    "dsr": 0.569893785862532,
-    "apr_max": 0.6138104841869287,
+    "M": 5540000,
+    "dsr": 0.6763520937614454,
+    "apr_max": 0.6188500550141998,
     "don_han": 0.0,
-    "so_khoan_nho": 1,
+    "so_khoan_nho": 0,
     "so_thang": 0,
     "muc": {
      "R01": "Đỏ",
@@ -17704,9 +18305,9 @@
    },
    "loi_nhan": [
     {
-     "R01": "Bạn đang dùng 57% thu nhập để trả nợ. Nên dừng vay thêm và liệt kê lại toàn bộ khoản nợ. Cần hỗ trợ: Trung tâm trợ giúp pháp lý nhà nước (miễn phí); nếu bị đe dọa, khủng bố đòi nợ thì báo công an hoặc gọi 113.",
+     "R01": "Bạn đang dùng 68% thu nhập để trả nợ. Nên dừng vay thêm và liệt kê lại toàn bộ khoản nợ. Cần hỗ trợ: Trung tâm trợ giúp pháp lý nhà nước (miễn phí); nếu bị đe dọa, khủng bố đòi nợ thì báo công an hoặc gọi 113.",
      "R02": "",
-     "R03": "Có khoản đang tính lãi thật 61%/năm, rất cao. Nên ưu tiên trả khoản này và không vay thêm từ nguồn đó. Cần hỗ trợ: Trung tâm trợ giúp pháp lý nhà nước (miễn phí); nếu bị đe dọa, khủng bố đòi nợ thì báo công an hoặc gọi 113.",
+     "R03": "Có khoản đang tính lãi thật 62%/năm, rất cao. Nên ưu tiên trả khoản này và không vay thêm từ nguồn đó. Cần hỗ trợ: Trung tâm trợ giúp pháp lý nhà nước (miễn phí); nếu bị đe dọa, khủng bố đòi nợ thì báo công an hoặc gọi 113.",
      "R04": "Có khoản vay ngoài ngân hàng/công ty tài chính với lãi vượt 20%/năm. Theo Bộ luật Dân sự, phần lãi vượt mức trần này không có hiệu lực 📄",
      "R05": "",
      "R07": "Có khoản vay để trả khoản khác. Đây là dấu hiệu nợ chồng nợ, hãy liệt kê toàn bộ nợ và lập lộ trình trả. Cần hỗ trợ: Trung tâm trợ giúp pháp lý nhà nước (miễn phí); nếu bị đe dọa, khủng bố đòi nợ thì báo công an hoặc gọi 113.",
@@ -17714,9 +18315,9 @@
      "R09": ""
     },
     {
-     "R01": "Tiền trả nợ đã chiếm 57% thu nhập, phần còn lại khó đủ cho sinh hoạt. Hãy lập lộ trình trả trước khi nhận thêm khoản mới. Cần hỗ trợ: Trung tâm trợ giúp pháp lý nhà nước (miễn phí); nếu bị đe dọa, khủng bố đòi nợ thì báo công an hoặc gọi 113.",
+     "R01": "Tiền trả nợ đã chiếm 68% thu nhập, phần còn lại khó đủ cho sinh hoạt. Hãy lập lộ trình trả trước khi nhận thêm khoản mới. Cần hỗ trợ: Trung tâm trợ giúp pháp lý nhà nước (miễn phí); nếu bị đe dọa, khủng bố đòi nợ thì báo công an hoặc gọi 113.",
      "R02": "",
-     "R03": "Lãi 61%/năm khiến nợ tăng rất nhanh. Hãy kiểm tra lại hợp đồng và tính phương án trả sớm. Cần hỗ trợ: Trung tâm trợ giúp pháp lý nhà nước (miễn phí); nếu bị đe dọa, khủng bố đòi nợ thì báo công an hoặc gọi 113.",
+     "R03": "Lãi 62%/năm khiến nợ tăng rất nhanh. Hãy kiểm tra lại hợp đồng và tính phương án trả sớm. Cần hỗ trợ: Trung tâm trợ giúp pháp lý nhà nước (miễn phí); nếu bị đe dọa, khủng bố đòi nợ thì báo công an hoặc gọi 113.",
      "R04": "Khoản vay cá nhân/không rõ nguồn có lãi vượt mức trần 20%/năm. Giữ lại giấy tờ, tin nhắn thỏa thuận vay nhé.",
      "R05": "",
      "R07": "Vay mới để trả nợ cũ thường làm tổng nợ tăng lên. Dừng vay thêm và tìm người tư vấn tin cậy. Cần hỗ trợ: Trung tâm trợ giúp pháp lý nhà nước (miễn phí); nếu bị đe dọa, khủng bố đòi nợ thì báo công an hoặc gọi 113.",
@@ -17724,9 +18325,9 @@
      "R09": ""
     },
     {
-     "R01": "Mức trả nợ 57% thu nhập là mức rủi ro cao. Bạn nên nói chuyện với người thân tin cậy hoặc bên cho vay để giãn khoản trả. Cần hỗ trợ: Trung tâm trợ giúp pháp lý nhà nước (miễn phí); nếu bị đe dọa, khủng bố đòi nợ thì báo công an hoặc gọi 113.",
+     "R01": "Mức trả nợ 68% thu nhập là mức rủi ro cao. Bạn nên nói chuyện với người thân tin cậy hoặc bên cho vay để giãn khoản trả. Cần hỗ trợ: Trung tâm trợ giúp pháp lý nhà nước (miễn phí); nếu bị đe dọa, khủng bố đòi nợ thì báo công an hoặc gọi 113.",
      "R02": "",
-     "R03": "Mức lãi 61%/năm là mức rủi ro cao. Đừng vay khoản mới để trả khoản này. Cần hỗ trợ: Trung tâm trợ giúp pháp lý nhà nước (miễn phí); nếu bị đe dọa, khủng bố đòi nợ thì báo công an hoặc gọi 113.",
+     "R03": "Mức lãi 62%/năm là mức rủi ro cao. Đừng vay khoản mới để trả khoản này. Cần hỗ trợ: Trung tâm trợ giúp pháp lý nhà nước (miễn phí); nếu bị đe dọa, khủng bố đòi nợ thì báo công an hoặc gọi 113.",
      "R04": "Lãi khoản này vượt mức trần dân sự 20%/năm. Trước khi vay tiếp từ nguồn này, hỏi lại người có chuyên môn nha.",
      "R05": "",
      "R07": "Bạn đang dùng khoản vay này để trả khoản khác. Hãy nói chuyện với bên cho vay về giãn nợ thay vì vay tiếp. Cần hỗ trợ: Trung tâm trợ giúp pháp lý nhà nước (miễn phí); nếu bị đe dọa, khủng bố đòi nợ thì báo công an hoặc gọi 113.",
@@ -18428,11 +19029,12 @@
       "ten": "Vay người quen",
       "so_tien_nhan": 15367000,
       "so_ky": 10,
-      "tien_moi_ky": 1926000,
+      "tien_moi_ky": 665000,
       "ngay_den_han": 13,
       "muc_dich": "Trả khoản khác",
       "ky_da_tra": 8,
-      "dang_tre_han": "Không"
+      "dang_tre_han": "Không",
+      "kieu_tra": "Trả lãi, gốc cuối kỳ"
      },
      {
       "loai": "Vay người quen",
@@ -18499,7 +19101,7 @@
    },
    "bi_chan": null,
    "apr_khoan": [
-    0.6633429602103573,
+    0.6625830745459094,
     0.0,
     2.2339795669184697,
     0.20858062932489152,
@@ -18509,15 +19111,15 @@
    "the_chi_so": [],
    "ket_qua": {
     "so_khoan_mo": 6,
-    "M": 11894000,
-    "dsr": 2.4268516629259334,
+    "M": 10633000,
+    "dsr": 2.1695572332177107,
     "apr_max": 2.2339795669184697,
     "don_han": 1.1934299122628036,
-    "so_khoan_nho": 3,
+    "so_khoan_nho": 4,
     "so_thang": 0,
     "muc": {
      "R01": "Đỏ",
-     "R02": "Xanh",
+     "R02": "Vàng",
      "R03": "Đỏ",
      "R04": "Đỏ",
      "R05": "Cam",
@@ -18528,7 +19130,7 @@
     "muc_tong": "Đỏ",
     "muc_goi_y": {
      "R01": "Đỏ",
-     "R02": "Xanh",
+     "R02": "Vàng",
      "R03": "Đỏ",
      "R04": "Đỏ",
      "R05": "Cam",
@@ -18541,8 +19143,8 @@
    },
    "loi_nhan": [
     {
-     "R01": "Bạn đang dùng 243% thu nhập để trả nợ. Nên dừng vay thêm và liệt kê lại toàn bộ khoản nợ. Cần hỗ trợ: Trung tâm trợ giúp pháp lý nhà nước (miễn phí); nếu bị đe dọa, khủng bố đòi nợ thì báo công an hoặc gọi 113.",
-     "R02": "",
+     "R01": "Bạn đang dùng 217% thu nhập để trả nợ. Nên dừng vay thêm và liệt kê lại toàn bộ khoản nợ. Cần hỗ trợ: Trung tâm trợ giúp pháp lý nhà nước (miễn phí); nếu bị đe dọa, khủng bố đòi nợ thì báo công an hoặc gọi 113.",
+     "R02": "Bạn đang có 4 khoản trả góp nhỏ. Từng khoản thì nhẹ, cộng lại thì không nhẹ đâu nha 🧩",
      "R03": "Có khoản đang tính lãi thật 223%/năm, rất cao. Nên ưu tiên trả khoản này và không vay thêm từ nguồn đó. Cần hỗ trợ: Trung tâm trợ giúp pháp lý nhà nước (miễn phí); nếu bị đe dọa, khủng bố đòi nợ thì báo công an hoặc gọi 113.",
      "R04": "Có khoản vay ngoài tổ chức tín dụng với lãi từ 100%/năm trở lên, gấp 5 lần mức trần. Đây có thể là dấu hiệu cho vay lãi nặng. Cần hỗ trợ: Trung tâm trợ giúp pháp lý nhà nước (miễn phí); nếu bị đe dọa, khủng bố đòi nợ thì báo công an hoặc gọi 113.",
      "R05": "Ối, 119% thu nhập dồn vào mấy ngày trước lương! Dễ trễ hạn lắm, xin đổi ngày đến hạn ngay nhé ⏰",
@@ -18551,8 +19153,8 @@
      "R09": ""
     },
     {
-     "R01": "Tiền trả nợ đã chiếm 243% thu nhập, phần còn lại khó đủ cho sinh hoạt. Hãy lập lộ trình trả trước khi nhận thêm khoản mới. Cần hỗ trợ: Trung tâm trợ giúp pháp lý nhà nước (miễn phí); nếu bị đe dọa, khủng bố đòi nợ thì báo công an hoặc gọi 113.",
-     "R02": "",
+     "R01": "Tiền trả nợ đã chiếm 217% thu nhập, phần còn lại khó đủ cho sinh hoạt. Hãy lập lộ trình trả trước khi nhận thêm khoản mới. Cần hỗ trợ: Trung tâm trợ giúp pháp lý nhà nước (miễn phí); nếu bị đe dọa, khủng bố đòi nợ thì báo công an hoặc gọi 113.",
+     "R02": "4 khoản nhỏ đang chạy cùng lúc. Thử cộng lại xem mỗi tháng tổng là bao nhiêu nhé.",
      "R03": "Lãi 223%/năm khiến nợ tăng rất nhanh. Hãy kiểm tra lại hợp đồng và tính phương án trả sớm. Cần hỗ trợ: Trung tâm trợ giúp pháp lý nhà nước (miễn phí); nếu bị đe dọa, khủng bố đòi nợ thì báo công an hoặc gọi 113.",
      "R04": "Lãi khoản này rất cao so với mức luật cho phép. Giữ lại mọi bằng chứng (hợp đồng, tin nhắn, chuyển khoản) và không vay thêm. Cần hỗ trợ: Trung tâm trợ giúp pháp lý nhà nước (miễn phí); nếu bị đe dọa, khủng bố đòi nợ thì báo công an hoặc gọi 113.",
      "R05": "Trước ngày lương bạn phải trả tới 119% thu nhập. Đặt nhắc và chuẩn bị tiền từ tháng trước nha.",
@@ -18561,8 +19163,8 @@
      "R09": ""
     },
     {
-     "R01": "Mức trả nợ 243% thu nhập là mức rủi ro cao. Bạn nên nói chuyện với người thân tin cậy hoặc bên cho vay để giãn khoản trả. Cần hỗ trợ: Trung tâm trợ giúp pháp lý nhà nước (miễn phí); nếu bị đe dọa, khủng bố đòi nợ thì báo công an hoặc gọi 113.",
-     "R02": "",
+     "R01": "Mức trả nợ 217% thu nhập là mức rủi ro cao. Bạn nên nói chuyện với người thân tin cậy hoặc bên cho vay để giãn khoản trả. Cần hỗ trợ: Trung tâm trợ giúp pháp lý nhà nước (miễn phí); nếu bị đe dọa, khủng bố đòi nợ thì báo công an hoặc gọi 113.",
+     "R02": "Tích tiểu thành đại: 4 khoản nhỏ rồi đó. Món nhỏ thì cân nhắc trả thẳng thay vì trả góp nha 😉",
      "R03": "Mức lãi 223%/năm là mức rủi ro cao. Đừng vay khoản mới để trả khoản này. Cần hỗ trợ: Trung tâm trợ giúp pháp lý nhà nước (miễn phí); nếu bị đe dọa, khủng bố đòi nợ thì báo công an hoặc gọi 113.",
      "R04": "Khoản này có dấu hiệu cho vay lãi nặng. Bạn không phải đối mặt một mình, hãy tìm trợ giúp pháp lý. Cần hỗ trợ: Trung tâm trợ giúp pháp lý nhà nước (miễn phí); nếu bị đe dọa, khủng bố đòi nợ thì báo công an hoặc gọi 113.",
      "R05": "Lịch trả đang dồn cục (119% thu nhập). Gọi bên cho vay hỏi dời ngày đến hạn nha 📞",
@@ -19385,25 +19987,26 @@
       "ten": "Vay người quen",
       "so_tien_nhan": 2501000,
       "so_ky": 3,
-      "tien_moi_ky": 907000,
+      "tien_moi_ky": 108000,
       "ngay_den_han": 22,
       "muc_dich": "Khẩn cấp",
       "ky_da_tra": 1,
-      "dang_tre_han": "Không"
+      "dang_tre_han": "Không",
+      "kieu_tra": "Trả lãi, gốc cuối kỳ"
      }
     ],
     "the": []
    },
    "bi_chan": null,
    "apr_khoan": [
-    0.6643873860397373
+    0.660827963324105
    ],
    "the_chi_so": [],
    "ket_qua": {
     "so_khoan_mo": 1,
-    "M": 907000,
-    "dsr": 0.1751979911145451,
-    "apr_max": 0.6643873860397373,
+    "M": 108000,
+    "dsr": 0.020861502800849915,
+    "apr_max": 0.660827963324105,
     "don_han": 0.0,
     "so_khoan_nho": 1,
     "so_thang": 0,
@@ -21730,11 +22333,12 @@
       "ten": "Vay người quen",
       "so_tien_nhan": 18457000,
       "so_ky": 3,
-      "tien_moi_ky": 6935000,
+      "tien_moi_ky": 1151000,
       "ngay_den_han": 5,
       "muc_dich": "Khẩn cấp",
       "ky_da_tra": 0,
-      "dang_tre_han": "Không"
+      "dang_tre_han": "Không",
+      "kieu_tra": "Trả lãi, gốc cuối kỳ"
      },
      {
       "loai": "App vay",
@@ -21754,20 +22358,20 @@
    "bi_chan": null,
    "apr_khoan": [
     0.3311394169976971,
-    1.0664090181820467,
+    1.066646668508318,
     0.341052744629619
    ],
    "the_chi_so": [],
    "ket_qua": {
     "so_khoan_mo": 3,
-    "M": 7972000,
-    "dsr": 1.316815328708292,
-    "apr_max": 1.0664090181820467,
+    "M": 2188000,
+    "dsr": 0.36141394119590353,
+    "apr_max": 1.066646668508318,
     "don_han": 0.030558308556326397,
     "so_khoan_nho": 2,
     "so_thang": 0,
     "muc": {
-     "R01": "Đỏ",
+     "R01": "Vàng",
      "R02": "Xanh",
      "R03": "Đỏ",
      "R04": "Đỏ",
@@ -21778,7 +22382,7 @@
     },
     "muc_tong": "Đỏ",
     "muc_goi_y": {
-     "R01": "Đỏ",
+     "R01": "Vàng",
      "R02": "Xanh",
      "R03": "Đỏ",
      "R04": "Đỏ",
@@ -21792,7 +22396,7 @@
    },
    "loi_nhan": [
     {
-     "R01": "Bạn đang dùng 132% thu nhập để trả nợ. Nên dừng vay thêm và liệt kê lại toàn bộ khoản nợ. Cần hỗ trợ: Trung tâm trợ giúp pháp lý nhà nước (miễn phí); nếu bị đe dọa, khủng bố đòi nợ thì báo công an hoặc gọi 113.",
+     "R01": "Tháng này bạn dành 36% thu nhập để trả nợ rồi đó. Chậm lại xíu nha 🐢",
      "R02": "",
      "R03": "Có khoản đang tính lãi thật 107%/năm, rất cao. Nên ưu tiên trả khoản này và không vay thêm từ nguồn đó. Cần hỗ trợ: Trung tâm trợ giúp pháp lý nhà nước (miễn phí); nếu bị đe dọa, khủng bố đòi nợ thì báo công an hoặc gọi 113.",
      "R04": "Có khoản vay ngoài tổ chức tín dụng với lãi từ 100%/năm trở lên, gấp 5 lần mức trần. Đây có thể là dấu hiệu cho vay lãi nặng. Cần hỗ trợ: Trung tâm trợ giúp pháp lý nhà nước (miễn phí); nếu bị đe dọa, khủng bố đòi nợ thì báo công an hoặc gọi 113.",
@@ -21802,7 +22406,7 @@
      "R09": ""
     },
     {
-     "R01": "Tiền trả nợ đã chiếm 132% thu nhập, phần còn lại khó đủ cho sinh hoạt. Hãy lập lộ trình trả trước khi nhận thêm khoản mới. Cần hỗ trợ: Trung tâm trợ giúp pháp lý nhà nước (miễn phí); nếu bị đe dọa, khủng bố đòi nợ thì báo công an hoặc gọi 113.",
+     "R01": "Ê, 36% thu nhập đã có chỗ đi rồi. Khoan mở thêm khoản trả góp mới nhé 😉",
      "R02": "",
      "R03": "Lãi 107%/năm khiến nợ tăng rất nhanh. Hãy kiểm tra lại hợp đồng và tính phương án trả sớm. Cần hỗ trợ: Trung tâm trợ giúp pháp lý nhà nước (miễn phí); nếu bị đe dọa, khủng bố đòi nợ thì báo công an hoặc gọi 113.",
      "R04": "Lãi khoản này rất cao so với mức luật cho phép. Giữ lại mọi bằng chứng (hợp đồng, tin nhắn, chuyển khoản) và không vay thêm. Cần hỗ trợ: Trung tâm trợ giúp pháp lý nhà nước (miễn phí); nếu bị đe dọa, khủng bố đòi nợ thì báo công an hoặc gọi 113.",
@@ -21812,7 +22416,7 @@
      "R09": ""
     },
     {
-     "R01": "Mức trả nợ 132% thu nhập là mức rủi ro cao. Bạn nên nói chuyện với người thân tin cậy hoặc bên cho vay để giãn khoản trả. Cần hỗ trợ: Trung tâm trợ giúp pháp lý nhà nước (miễn phí); nếu bị đe dọa, khủng bố đòi nợ thì báo công an hoặc gọi 113.",
+     "R01": "Tiền trả nợ đang chiếm 36% thu nhập. Vẫn ổn, nhưng nên dừng ở đây thôi nha.",
      "R02": "",
      "R03": "Mức lãi 107%/năm là mức rủi ro cao. Đừng vay khoản mới để trả khoản này. Cần hỗ trợ: Trung tâm trợ giúp pháp lý nhà nước (miễn phí); nếu bị đe dọa, khủng bố đòi nợ thì báo công an hoặc gọi 113.",
      "R04": "Khoản này có dấu hiệu cho vay lãi nặng. Bạn không phải đối mặt một mình, hãy tìm trợ giúp pháp lý. Cần hỗ trợ: Trung tâm trợ giúp pháp lý nhà nước (miễn phí); nếu bị đe dọa, khủng bố đòi nợ thì báo công an hoặc gọi 113.",
@@ -23999,11 +24603,12 @@
       "ten": "Vay người quen",
       "so_tien_nhan": 6780000,
       "so_ky": 6,
-      "tien_moi_ky": 1337000,
+      "tien_moi_ky": 341000,
       "ngay_den_han": 3,
       "muc_dich": "Khẩn cấp",
       "ky_da_tra": 1,
-      "dang_tre_han": "Không"
+      "dang_tre_han": "Không",
+      "kieu_tra": "Trả lãi, gốc cuối kỳ"
      }
     ],
     "the": []
@@ -24011,23 +24616,23 @@
    "bi_chan": null,
    "apr_khoan": [
     0.2894499111393851,
-    0.8017329702524321
+    0.801919988266047
    ],
    "the_chi_so": [],
    "ket_qua": {
     "so_khoan_mo": 2,
-    "M": 3334000,
-    "dsr": 0.7274710888064586,
-    "apr_max": 0.8017329702524321,
-    "don_han": 0.2917303076587388,
-    "so_khoan_nho": 0,
+    "M": 2338000,
+    "dsr": 0.5101461924503601,
+    "apr_max": 0.801919988266047,
+    "don_han": 0.0744054113026402,
+    "so_khoan_nho": 1,
     "so_thang": 0,
     "muc": {
      "R01": "Đỏ",
-     "R02": "Xanh",
+     "R02": "Vàng",
      "R03": "Đỏ",
      "R04": "Vàng",
-     "R05": "Cam",
+     "R05": "Xanh",
      "R07": "Xanh",
      "R08": "Xanh",
      "R09": "Xanh"
@@ -24035,10 +24640,10 @@
     "muc_tong": "Đỏ",
     "muc_goi_y": {
      "R01": "Đỏ",
-     "R02": "Xanh",
+     "R02": "Vàng",
      "R03": "Đỏ",
      "R04": "Vàng",
-     "R05": "Cam",
+     "R05": "Xanh",
      "R07": "Xanh",
      "R08": "Xanh",
      "R09": "Xanh"
@@ -24048,31 +24653,31 @@
    },
    "loi_nhan": [
     {
-     "R01": "Bạn đang dùng 73% thu nhập để trả nợ. Nên dừng vay thêm và liệt kê lại toàn bộ khoản nợ. Cần hỗ trợ: Trung tâm trợ giúp pháp lý nhà nước (miễn phí); nếu bị đe dọa, khủng bố đòi nợ thì báo công an hoặc gọi 113.",
-     "R02": "",
+     "R01": "Bạn đang dùng 51% thu nhập để trả nợ. Nên dừng vay thêm và liệt kê lại toàn bộ khoản nợ. Cần hỗ trợ: Trung tâm trợ giúp pháp lý nhà nước (miễn phí); nếu bị đe dọa, khủng bố đòi nợ thì báo công an hoặc gọi 113.",
+     "R02": "Bạn đang có 1 khoản trả góp nhỏ. Từng khoản thì nhẹ, cộng lại thì không nhẹ đâu nha 🧩",
      "R03": "Có khoản đang tính lãi thật 80%/năm, rất cao. Nên ưu tiên trả khoản này và không vay thêm từ nguồn đó. Cần hỗ trợ: Trung tâm trợ giúp pháp lý nhà nước (miễn phí); nếu bị đe dọa, khủng bố đòi nợ thì báo công an hoặc gọi 113.",
      "R04": "Có khoản vay ngoài ngân hàng/công ty tài chính với lãi vượt 20%/năm. Theo Bộ luật Dân sự, phần lãi vượt mức trần này không có hiệu lực 📄",
-     "R05": "Ối, 29% thu nhập dồn vào mấy ngày trước lương! Dễ trễ hạn lắm, xin đổi ngày đến hạn ngay nhé ⏰",
+     "R05": "",
      "R07": "",
      "R08": "",
      "R09": ""
     },
     {
-     "R01": "Tiền trả nợ đã chiếm 73% thu nhập, phần còn lại khó đủ cho sinh hoạt. Hãy lập lộ trình trả trước khi nhận thêm khoản mới. Cần hỗ trợ: Trung tâm trợ giúp pháp lý nhà nước (miễn phí); nếu bị đe dọa, khủng bố đòi nợ thì báo công an hoặc gọi 113.",
-     "R02": "",
+     "R01": "Tiền trả nợ đã chiếm 51% thu nhập, phần còn lại khó đủ cho sinh hoạt. Hãy lập lộ trình trả trước khi nhận thêm khoản mới. Cần hỗ trợ: Trung tâm trợ giúp pháp lý nhà nước (miễn phí); nếu bị đe dọa, khủng bố đòi nợ thì báo công an hoặc gọi 113.",
+     "R02": "1 khoản nhỏ đang chạy cùng lúc. Thử cộng lại xem mỗi tháng tổng là bao nhiêu nhé.",
      "R03": "Lãi 80%/năm khiến nợ tăng rất nhanh. Hãy kiểm tra lại hợp đồng và tính phương án trả sớm. Cần hỗ trợ: Trung tâm trợ giúp pháp lý nhà nước (miễn phí); nếu bị đe dọa, khủng bố đòi nợ thì báo công an hoặc gọi 113.",
      "R04": "Khoản vay cá nhân/không rõ nguồn có lãi vượt mức trần 20%/năm. Giữ lại giấy tờ, tin nhắn thỏa thuận vay nhé.",
-     "R05": "Trước ngày lương bạn phải trả tới 29% thu nhập. Đặt nhắc và chuẩn bị tiền từ tháng trước nha.",
+     "R05": "",
      "R07": "",
      "R08": "",
      "R09": ""
     },
     {
-     "R01": "Mức trả nợ 73% thu nhập là mức rủi ro cao. Bạn nên nói chuyện với người thân tin cậy hoặc bên cho vay để giãn khoản trả. Cần hỗ trợ: Trung tâm trợ giúp pháp lý nhà nước (miễn phí); nếu bị đe dọa, khủng bố đòi nợ thì báo công an hoặc gọi 113.",
-     "R02": "",
+     "R01": "Mức trả nợ 51% thu nhập là mức rủi ro cao. Bạn nên nói chuyện với người thân tin cậy hoặc bên cho vay để giãn khoản trả. Cần hỗ trợ: Trung tâm trợ giúp pháp lý nhà nước (miễn phí); nếu bị đe dọa, khủng bố đòi nợ thì báo công an hoặc gọi 113.",
+     "R02": "Tích tiểu thành đại: 1 khoản nhỏ rồi đó. Món nhỏ thì cân nhắc trả thẳng thay vì trả góp nha 😉",
      "R03": "Mức lãi 80%/năm là mức rủi ro cao. Đừng vay khoản mới để trả khoản này. Cần hỗ trợ: Trung tâm trợ giúp pháp lý nhà nước (miễn phí); nếu bị đe dọa, khủng bố đòi nợ thì báo công an hoặc gọi 113.",
      "R04": "Lãi khoản này vượt mức trần dân sự 20%/năm. Trước khi vay tiếp từ nguồn này, hỏi lại người có chuyên môn nha.",
-     "R05": "Lịch trả đang dồn cục (29% thu nhập). Gọi bên cho vay hỏi dời ngày đến hạn nha 📞",
+     "R05": "",
      "R07": "",
      "R08": "",
      "R09": ""

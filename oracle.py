@@ -1,7 +1,8 @@
 """Oracle: tính lại chỉ số và cảnh báo theo đặc tả, độc lập với công thức sheet (và engine V1 sau này).
 Chỉ dùng chung ngưỡng trong rules.json (D04); phần tính viết riêng.
 Dòng khoản nợ theo thứ tự cột B–K của sheet 'Khoản nợ':
-(loai, ben_cho_vay, ten, so_tien_nhan, so_ky, tien_moi_ky, ngay_den_han, muc_dich, ky_da_tra, dang_tre_han)"""
+(loai, ben_cho_vay, ten, so_tien_nhan, so_ky, tien_moi_ky, ngay_den_han, muc_dich, ky_da_tra, dang_tre_han[, kieu_tra])
+kieu_tra (D15, 5.0.0) tùy chọn: thiếu hoặc trống = Trả đều."""
 import json, math, os
 
 RULES = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "rules.json"), encoding="utf-8"))
@@ -11,6 +12,24 @@ DM, NHOM, DONG_NGHIA = RULES["danh_muc"], RULES["nhom"], RULES["dong_nghia"]  # 
 TCTD = "Tổ chức tín dụng/Công ty tài chính"  # giá trị mặc định cho cases/gen; quy tắc dùng NHOM["tctd"]
 WORST = {"Tắt": -1, **{m: i for i, m in enumerate(RULES["muc"])}}  # Xanh < Vàng < Cam < Đỏ (D08)
 RULE_CODES = ["R01", "R02", "R03", "R04", "R05", "R07", "R08", "R09"]  # R06 chưa có trong V0
+
+
+def kieu(r):
+    """kieu_tra của dòng khoản (D15); None = Trả đều."""
+    return r[10] if len(r) > 10 and r[10] not in (None, "") else None
+
+
+def goc_cuoi(k):
+    return k in NHOM["goc_cuoi_ky"]
+
+
+def tien_ky_toi(r):
+    """Tiền phải trả kỳ tới (công thức 8): gốc cuối kỳ còn đúng 1 kỳ thì cộng gốc."""
+    return r[5] + (r[3] if goc_cuoi(kieu(r)) and r[4] - (r[8] or 0) == 1 else 0)
+
+
+def con_phai_tra(r):
+    return (r[4] - (r[8] or 0)) * r[5] + (r[3] if goc_cuoi(kieu(r)) else 0)
 
 
 def normalize(rows):
@@ -33,13 +52,15 @@ def validate(income, rows):
                 raise ValueError(f"Khoản {i}: {field} = {r[j]!r} ngoài danh mục")
         if r[9] not in (None, "") and r[9] not in DM["dang_tre_han"]:
             raise ValueError(f"Khoản {i}: dang_tre_han = {r[9]!r} ngoài danh mục")
+        if kieu(r) is not None and kieu(r) not in DM["kieu_tra"]:  # D15
+            raise ValueError(f"Khoản {i}: kieu_tra = {kieu(r)!r} ngoài danh mục")
         if not (due and due == int(due) and 1 <= due <= 31):
             raise ValueError(f"Khoản {i}: ngày đến hạn phải là số 1–31")
         if not (P and P > 0 and pay and pay > 0):
             raise ValueError(f"Khoản {i}: số tiền nhận và tiền mỗi kỳ phải lớn hơn 0")
         if not (n and n == int(n) and 1 <= n <= 120):
             raise ValueError(f"Khoản {i}: số kỳ phải là số nguyên 1–120")
-        if n * pay < P:
+        if n * pay < P and not goc_cuoi(kieu(r)):  # T11; gốc cuối kỳ thì gốc trả riêng (D15)
             raise ValueError(f"Khoản {i}: tổng phải trả {n * pay:,.0f} nhỏ hơn số tiền nhận {P:,.0f}")
         if not 0 <= paid <= n:
             raise ValueError(f"Khoản {i}: kỳ đã trả phải trong 0–{n}")
@@ -70,22 +91,25 @@ def the_chi_so(B, L, P):
     return apr, math.ceil(n - 1e-9)
 
 
-def irr_apr(P, n, pay):
-    """Lãi suất thật/năm: giải r từ P = Σ pay/(1+r)^k bằng chia đôi, APR = (1+r)^12 − 1."""
-    if n * pay < P:
+def irr_apr(P, n, pay, kieu_tra=None):
+    """Lãi suất thật/năm: giải r từ P = Σ pay/(1+r)^k (+ P/(1+r)^n nếu gốc cuối kỳ, D15) bằng chia đôi, APR = (1+r)^12 − 1."""
+    goc = goc_cuoi(kieu_tra)
+    if goc and pay <= 0:
+        raise ValueError("Tiền lãi mỗi kỳ phải lớn hơn 0")
+    if not goc and n * pay < P:
         raise ValueError("Tổng phải trả nhỏ hơn số tiền nhận (T11)")
-    if n * pay == P:
+    if not goc and n * pay == P:
         return 0.0
-    lo, hi = 1e-12, 10.0  # lãi tháng
-    f = lambda r: sum(pay / (1 + r) ** k for k in range(1, n + 1)) - P
+    lo, hi = 1e-12, max(10.0, 2 * pay / P)  # lãi tháng
+    f = lambda r: sum(pay / (1 + r) ** k for k in range(1, n + 1)) + (P / (1 + r) ** n if goc else 0) - P
     for _ in range(200):
         mid = (lo + hi) / 2
         lo, hi = (mid, hi) if f(mid) > 0 else (lo, mid)
     return (1 + lo) ** 12 - 1
 
 
-def chi_phi_vay(P, n, pay):
-    return n * pay - P
+def chi_phi_vay(P, n, pay, kieu_tra=None):
+    return n * pay if goc_cuoi(kieu_tra) else n * pay - P
 
 
 def nguong_nguoi_dung(user=None):
@@ -111,13 +135,13 @@ def nguong_nguoi_dung(user=None):
 def _levels(t, income, payday, mine, aprs, the):
     """Mức từng quy tắc theo bộ ngưỡng t."""
     lv = lambda x, *pairs: next((m for th, m in pairs if x >= th), "Xanh")  # pairs từ nặng đến nhẹ
-    M = sum(r[5] for r in mine) + sum(c[3] for c, _, _ in the)
+    M = sum(tien_ky_toi(r) for r in mine) + sum(c[3] for c, _, _ in the)
     dsr = M / income
-    small = [r for r in mine if r[5] < t["khoan_nho_tien_ky"]]
-    many, big = len(small) >= t["khoan_nho_so_khoan"], sum((r[4] - r[8]) * r[5] for r in small) >= income
+    small = [r for r in mine if tien_ky_toi(r) < t["khoan_nho_tien_ky"]]
+    many, big = len(small) >= t["khoan_nho_so_khoan"], sum(con_phai_tra(r) for r in small) >= income
     # shortcut: chu kỳ 30 ngày gần đúng (L06: lương ngày 1, hạn ngày 31 bị bỏ sót), sửa ở V1 khi có lịch trả
     near = lambda due: 1 <= (payday - due) % 30 <= t["don_han_so_ngay"]
-    bunch = (sum(r[5] for r in mine if near(r[6])) + sum(c[3] for c, _, _ in the if near(c[4]))) / income
+    bunch = (sum(tien_ky_toi(r) for r in mine if near(r[6])) + sum(c[3] for c, _, _ in the if near(c[4]))) / income
     maxapr = max([a for _, a in aprs] + [a for _, a, _ in the], default=0)
     months = [n for _, _, n in the]
     nonT = [a for r, a in aprs if r[1] not in NHOM["tctd"]]
@@ -145,7 +169,7 @@ def evaluate(income, payday, rows, nguong=None, cards=None):
     validate(income, rows)
     validate_the(cards or [])
     mine = [r for r in rows if r[4] - r[8] > 0]  # khoản đang mở
-    aprs = [(r, irr_apr(r[3], r[4], r[5])) for r in mine]
+    aprs = [(r, irr_apr(r[3], r[4], r[5], kieu(r))) for r in mine]
     the = [(c, *the_chi_so(c[1], c[2] or 0, c[3])) for c in cards or []]  # thẻ hợp lệ = đang mở (dư nợ > 0)
     rule, overall, m = _levels(t, income, payday, mine, aprs, the)
     rule_g, overall_g, _ = _levels(GOI_Y, income, payday, mine, aprs, the)

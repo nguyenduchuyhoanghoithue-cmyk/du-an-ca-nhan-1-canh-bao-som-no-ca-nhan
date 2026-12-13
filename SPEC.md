@@ -51,7 +51,8 @@ Hệ thống có 5 thực thể. Người dùng chỉ nhập Hồ sơ, Khoản n
 | ten | chuỗi | Có | Ví dụ "Tai nghe trả góp Shopee" |
 | so\_tien\_nhan | số (VND) | Có | Số tiền thực nhận hoặc giá trị món hàng, **đã trừ mọi phí trả một lần** (phí chuyển đổi trả góp, bảo hiểm khoản vay, phí giải ngân). Phí đã nằm trong tiền mỗi kỳ thì không trừ lại (D10, từ 3.0.2) |
 | so\_ky | số nguyên | Có | 1 nếu trả một lần |
-| tien\_moi\_ky | số (VND) | Có | Tổng phải trả mỗi kỳ, đã gồm gốc, lãi, phí |
+| tien\_moi\_ky | số (VND) | Có | Trả đều: tổng phải trả mỗi kỳ, đã gồm gốc, lãi, phí. Trả lãi, gốc cuối kỳ: tiền lãi (và phí) mỗi kỳ, **không** gồm gốc |
+| kieu\_tra | danh mục | Không, mặc định "Trả đều" | "Trả đều" (mỗi kỳ trả cả gốc lẫn lãi) hoặc "Trả lãi, gốc cuối kỳ" (mỗi kỳ chỉ trả lãi, kỳ cuối trả thêm toàn bộ gốc) (D15, từ 5.0.0) |
 | ngay\_bat\_dau | ngày | Có | Kỳ đầu tiên |
 | ngay\_den\_han | số 1–31 | Có | Ngày đến hạn hằng tháng |
 | muc\_dich | danh mục | Có | mua\_sam, sinh\_hoat, khan\_cap, hoc\_tap\_cong\_viec, kinh\_doanh\_nho, tra\_khoan\_khac |
@@ -63,6 +64,7 @@ Hệ thống có 5 thực thể. Người dùng chỉ nhập Hồ sơ, Khoản n
 - `tctd` = {ngan\_hang, to\_chuc\_tin\_dung}: miễn R04 (không áp trần 20%).
 - vi\_dien\_tu\_bnpl **không** thuộc nhóm tctd: chưa xác định được bên cấp tín dụng thật sau ví, nên xử lý thận trọng (R04 vẫn xét).
 - `vay_tra_no` = {tra\_khoan\_khac}: R07. `tre_han` = {Có}: R08.
+- `goc_cuoi_ky` = {Trả lãi, gốc cuối kỳ}: công thức 8 (D15). kieu\_tra trống = Trả đều (dữ liệu cũ vẫn hợp lệ).
 
 Bảng `dong_nghia` chỉ dùng khi **nhập dữ liệu từ nguồn ngoài** (khảo sát, file cũ): ánh xạ một chiều về giá trị chuẩn, ví dụ "Trả nợ khoản khác" → tra\_khoan\_khac, "Y tế / Khẩn cấp" → khan\_cap. Công cụ tính không tự đoán đồng nghĩa.
 
@@ -98,6 +100,8 @@ Mọi biến phải có tên trong danh mục này **trước** khi được dù
 | so\_tien\_nhan | Nhập | số VND > 0 | Có | APR, chi phí vay | V0 |
 | so\_ky | Nhập | số nguyên 1–120 | Có | APR, khoản đang mở | V0 |
 | tien\_moi\_ky | Nhập | số VND > 0 | Có | M, APR, R02, R05 | V0 |
+| kieu\_tra | Nhập | danh mục `kieu_tra` | Không, mặc định Trả đều | APR, chi phí vay, còn phải trả, tiền kỳ tới (công thức 8) | 5.0.0 |
+| tien\_ky\_toi | Tính | số VND | — | M, R01, R02, R05 (thay tien\_moi\_ky; trả đều thì bằng nhau) | 5.0.0 |
 | ngay\_den\_han | Nhập | số 1–31 | Có | Dồn hạn, R05 | V0 |
 | muc\_dich | Nhập | danh mục | Có | R07 | V0 |
 | ky\_da\_tra | Nhập (V0) / Tính (V1) | số nguyên 0–so\_ky | Có, mặc định 0 | Khoản đang mở, còn phải trả | V0 |
@@ -127,7 +131,7 @@ Mọi biến phải có tên trong danh mục này **trước** khi được dù
 
 ## Công thức chỉ số
 
-Mọi cảnh báo dựa trên 7 chỉ số dưới đây, tính lại mỗi khi người dùng thêm, sửa hoặc đánh dấu trả một khoản.
+Mọi cảnh báo dựa trên 8 chỉ số dưới đây, tính lại mỗi khi người dùng thêm, sửa hoặc đánh dấu trả một khoản.
 
 **1. Nghĩa vụ tháng** của tháng t: tổng tiền đến hạn trong tháng t của mọi khoản đang trả.
 
@@ -164,6 +168,18 @@ so\_thang = \begin{cases} \lceil B/P \rceil & L = 0 \\ \left\lceil \dfrac{-\ln(1
 
 Thẻ đang mở = dòng hợp lệ có dư nợ > 0. Tiền trả/tháng cộng vào M và dồn hạn; APR\_the vào lãi cao nhất; số khoản đang mở (so\_khoan\_mo) tính cả thẻ. Thẻ **không** tính vào R02 khoản nhỏ, R04, R07 (D12). Số tháng trả hết chung (so\_thang, dùng cho R09 và lời nhắn) = số tháng lớn nhất trong các thẻ; **∞ nếu có thẻ trả ≤ tiền lãi** (ghi `null` trong JSON); 0 khi không có thẻ. Kiểm tra nhập: dư nợ > 0, 0 ≤ tiền lãi < dư nợ, trả > 0, ngày 1–31, trễ hạn trong danh mục; sai → chặn (như T11). Giản lược: coi lãi sao kê gần nhất là cố định; V2 mô phỏng dòng tiền thật.
 
+**8. Khoản trả lãi, gốc cuối kỳ (D15, từ 5.0.0).** Kiểu vay hay gặp khi vay người quen hoặc vay ngoài: mỗi kỳ chỉ trả tiền lãi I = tien\_moi\_ky, kỳ cuối trả thêm toàn bộ gốc. Gốc phải trả cuối kỳ = so\_tien\_nhan = P. Dòng tiền giải như công thức 3:
+
+```latex
+P = \sum_{k=1}^{n} \frac{I}{(1+r)^k} + \frac{P}{(1+r)^n} \;\Rightarrow\; r = \frac{I}{P}, \qquad APR = \left(1+\frac{I}{P}\right)^{12} - 1
+```
+
+- Không áp kiểm tra T11 (n × I < P là hợp lệ, vì gốc trả riêng); vẫn chặn I ≤ 0 như mọi khoản.
+- Chi phí vay = n × I. Còn phải trả = (n − ky\_da\_tra) × I + P khi khoản còn mở.
+- **Tiền kỳ tới** (tien\_ky\_toi) = I + P nếu chỉ còn đúng 1 kỳ (n − ky\_da\_tra = 1), ngược lại I. Trả đều: tien\_ky\_toi = tien\_moi\_ky. Mọi chỗ dùng tiền phải trả trong tháng (M, DSR, R01, R02 khoản nhỏ, R05 dồn hạn) dùng tien\_ky\_toi.
+- Nhập khoản này là "Trả đều" thì APR bị tính thấp (ví dụ T18: 281,6% thay vì 493,6%/năm), nên form phải hỏi kiểu trả.
+- Giản lược: coi gốc trả cuối = số tiền thực nhận. Vay bị trừ trước ("vay 10 nhận 8") thì APR vẫn bị tính thấp (P19).
+
 Chỉ số phụ khi có chi\_thiet\_yeu: **dư sau nghĩa vụ** = thu\_nhap\_thang − chi\_thiet\_yeu − M\_t; âm nghĩa là thiếu tiền trong tháng t.
 
 ## Bộ quy tắc cảnh báo
@@ -172,7 +188,7 @@ Chín quy tắc (R01–R09, từ 4.0.0) chạy sau mỗi thay đổi; mức tổ
 
 | Mã | Tên | Điều kiện bật | Mức | Thông điệp mẫu | Việc nên làm |
 | --- | --- | --- | --- | --- | --- |
-| R01 | Gánh nặng nghĩa vụ | DSR tháng này hoặc tháng tới ≥ dsr\_vang (30%); ≥ dsr\_cam (40%); ≥ dsr\_do (50%) (V0 chưa có lịch trả nên chỉ xét tháng này, M = tổng tien\_moi\_ky các khoản đang trả, kể cả thẻ) | Vàng; Cam; Đỏ | "Tháng 1 bạn phải trả 5,1 triệu, bằng 34% thu nhập." | Không thêm khoản mới đến khi DSR dưới ngưỡng vàng |
+| R01 | Gánh nặng nghĩa vụ | DSR tháng này hoặc tháng tới ≥ dsr\_vang (30%); ≥ dsr\_cam (40%); ≥ dsr\_do (50%) (V0 chưa có lịch trả nên chỉ xét tháng này, M = tổng tien\_ky\_toi các khoản đang trả, kể cả thẻ; từ 5.0.0 khoản gốc cuối kỳ còn 1 kỳ tính cả gốc, công thức 8) | Vàng; Cam; Đỏ | "Tháng 1 bạn phải trả 5,1 triệu, bằng 34% thu nhập." | Không thêm khoản mới đến khi DSR dưới ngưỡng vàng |
 | R02 | Tích tiểu thành đại | Từ 5 khoản đang trả có tiền mỗi kỳ dưới 1 triệu, hoặc tổng phải trả còn lại của chúng ≥ 1 tháng thu nhập; Cam khi đủ cả hai điều kiện | Vàng; Cam | "8 khoản nhỏ = 3,4 triệu/tháng, 41 triệu trong 12 tháng." | Xem danh sách khoản nhỏ, ngừng mua trả góp món dưới 1 triệu |
 | R03 | Lãi suất thật cao | APR ≥ 20%/năm; APR ≥ 35%/năm; APR ≥ 50%/năm (xét cả thẻ) | Vàng; Cam; Đỏ | "Phí 30 nghìn/kỳ đưa lãi thật lên khoảng 63%/năm." | Ưu tiên trả khoản này trước |
 | R04 | Dấu hiệu lãi vượt luật | ben\_cho\_vay không thuộc nhóm tctd (ca\_nhan, khong\_ro, vi\_dien\_tu\_bnpl) và APR > apr\_tran\_dan\_su (20%/năm, khóa); APR ≥ 100%/năm với mọi bên cho vay không phải tổ chức tín dụng | Vàng; Đỏ | "Lãi khoản này vượt mức trần cho vay dân sự 20%/năm." | Đọc hướng dẫn quyền của người vay; bị đe dọa thì báo công an |
@@ -284,12 +300,16 @@ Bản MVP được nghiệm thu khi toàn bộ ca dưới đây chạy đúng, t
 | T15 | Như T14 nhưng chỉ trả 500 nghìn/tháng | Không bao giờ hết nợ → R09 Đỏ, kèm dòng trợ giúp |
 | T16 | Thẻ dư nợ 20 triệu, lãi 0, trả 5 triệu/tháng | Lãi thật 0, 4 tháng → R09 Xanh, R03 Xanh; DSR 33,3% → R01 Vàng |
 | T17 | Thẻ có tiền lãi ≥ dư nợ, hoặc trả 0 | Chặn nhập như T11 |
+| T18 | Vay cá nhân, nhận 5 triệu, 12 kỳ, mỗi kỳ trả 800 nghìn tiền lãi, gốc trả cuối kỳ (D15) | APR ≈ 493,6% (cùng số liệu nhập kiểu Trả đều chỉ ra ≈ 281,6%), chi phí 9,6 triệu, R03 Đỏ, R04 Đỏ; DSR 5,3% |
+| T19 | Như T18, đã trả 11 kỳ | Tiền kỳ tới = 5,8 triệu (lãi + gốc), DSR 38,7% → R01 Vàng; còn phải trả 5,8 triệu |
+| T20 | TCTD, nhận 5 triệu, 2 kỳ × 100 nghìn tiền lãi, gốc cuối kỳ | Không bị chặn dù 2 × 100 nghìn < 5 triệu; APR ≈ 26,8%, R03 Vàng |
+| T21 | kieu\_tra ngoài danh mục | Chặn nhập như T11 |
 
-Giá trị APR được tính độc lập bằng oracle Python (`oracle.py`, 44 test) và đối chiếu với hàm RATE của sheet (`verify_sheet.py`: 249/249 ca khớp, 12/12/2026).
+Giá trị APR được tính độc lập bằng oracle Python (`oracle.py`, 53 test) và đối chiếu với hàm RATE của sheet (`verify_sheet.py`: 264/264 ca khớp, 13/12/2026, quy tắc 5.0.0).
 
 ## Đặc tả V1 (web chạy trên máy, D13)
 
-V1.0 là trang web tĩnh chạy cùng bộ quy tắc 4.0.0, tính năng ngang sheet V0 cộng lời nhắn ngẫu nhiên, kiểm tra trước khi mua, xuất/nhập và xóa dữ liệu. Engine viết lại độc lập và phải khớp đáp án oracle 100%.
+V1.0 là trang web tĩnh chạy cùng bộ quy tắc 4.0.0 (từ 13/12/2026: 5.0.0, D15), tính năng ngang sheet V0 cộng lời nhắn ngẫu nhiên, kiểm tra trước khi mua, xuất/nhập và xóa dữ liệu. Engine viết lại độc lập và phải khớp đáp án oracle 100%.
 
 **Kiến trúc**
 
@@ -298,7 +318,7 @@ V1.0 là trang web tĩnh chạy cùng bộ quy tắc 4.0.0, tính năng ngang sh
 | Giao diện | `web/index.html`, `web/app.js`, `web/style.css` | HTML + JS thuần (ES module), không thư viện, không build |
 | Engine | `web/engine.js` | Hàm thuần, không đụng DOM, không đọc localStorage; chạy được trên Node |
 | Cấu hình | `rules.json`, `messages.json` ở gốc repo | App tải bằng đường dẫn tương đối; không chép thành bản thứ hai |
-| Đáp án | `golden.json` do `gen_golden.py` sinh từ `oracle.py` + `loi_nhan.py` | 258 ca: bộ `cases.doi_chieu()` dùng chung với `verify_sheet.py` (ca chuẩn, ca biên, 200 người trong `data.xlsx`) + T10 sau khi thêm khoản; `--check` kiểm W02 |
+| Đáp án | `golden.json` do `gen_golden.py` sinh từ `oracle.py` + `loi_nhan.py` | 265 ca: bộ `cases.doi_chieu()` dùng chung với `verify_sheet.py` (ca chuẩn, ca biên, 200 người trong `data.xlsx`) + T10 sau khi thêm khoản; `--check` kiểm W02 |
 | Test engine | `web/test_engine.mjs` | `node web/test_engine.mjs`, thoát mã 1 nếu lệch |
 | Lưu trữ | `web/store.js`, `web/test_store.mjs` | Hàm thuần `xuat`/`nhap` (W05, W06); `node web/test_store.mjs` |
 
@@ -307,7 +327,7 @@ Chạy tại máy: `python -m http.server --bind 127.0.0.1` ở gốc repo (ch�
 **Engine** (tên hàm theo danh mục biến; đầu vào/đầu ra bằng đối tượng JSON). `engine.js` xuất `taoEngine(rules, messages)` trả về 5 hàm dưới; khoản và thẻ là đối tượng có tên trường theo danh mục biến.
 
 - `validate(hoSo, khoan, the, nguong)` → danh sách lỗi `{loai: "nguong" | "du_lieu", thong_bao}`, ngưỡng kiểm trước; có lỗi thì không tính (T11, T17, ngưỡng ngoài khoảng / sai thứ tự / sửa ngưỡng khóa).
-- `aprKhoan(so_tien_nhan, so_ky, tien_moi_ky)` → APR năm; tổng trả = số nhận → 0; giải r bằng chia đôi hoặc Newton có chặn, sai số r ≤ 1e-10.
+- `aprKhoan(so_tien_nhan, so_ky, tien_moi_ky, kieu_tra)` → APR năm; `kieu_tra` bỏ trống = Trả đều; tổng trả = số nhận → 0; giải r bằng chia đôi hoặc Newton có chặn, sai số r ≤ 1e-10; Trả lãi, gốc cuối kỳ theo công thức 8.
 - `theChiSo(du_no, tien_lai, tra)` → {apr, so_thang}; so\_thang = ∞ khi trả ≤ tiền lãi (công thức 7).
 - `danhGia(hoSo, khoan, the, nguong)` → `{so_khoan_mo, M, dsr, apr_max, don_han, so_khoan_nho, so_thang, muc, muc_tong, muc_goi_y, muc_tong_goi_y, tu_dat}` (cùng khóa với `ket_qua` trong `golden.json`); mức tính cho **cả hai bộ ngưỡng**, chỉ số theo ngưỡng người dùng. `so_thang` = ∞ (`Infinity`; `null` trong JSON) khi có thẻ không trả hết (công thức 7).
 - `loiNhan(ketQua, chon)` → câu nhắn theo quy tắc × mức; `chon` là hàm chọn chỉ số câu (app: ngẫu nhiên; test: cố định 0, 1, 2). Đỏ luôn nối `tro_giup`.
@@ -324,7 +344,7 @@ Chạy tại máy: `python -m http.server --bind 127.0.0.1` ở gốc repo (ch�
 
 **Lưu trữ và file xuất**
 
-- localStorage, một khóa `ews_v1`. Nội dung = file xuất: `{"phien_ban_du_lieu": 1, "phien_ban_quy_tac": "4.0.0", "ho_so": {...}, "nguong": {...}, "khoan": [...], "the": [...]}`; tên trường theo danh mục biến.
+- localStorage, một khóa `ews_v1`. Nội dung = file xuất: `{"phien_ban_du_lieu": 1, "phien_ban_quy_tac": "5.0.0", "ho_so": {...}, "nguong": {...}, "khoan": [...], "the": [...]}`; tên trường theo danh mục biến.
 - Nhập file: kiểm bằng `validate`; sai thì từ chối cả file, giữ dữ liệu cũ. `phien_ban_du_lieu` lạ → từ chối; cũ hơn → chuyển đổi một chiều có test (quy tắc mở rộng 3).
 - Không cookie, không analytics, không font/CDN bên ngoài; thêm thẻ Content-Security-Policy chặn kết nối ra ngoài.
 

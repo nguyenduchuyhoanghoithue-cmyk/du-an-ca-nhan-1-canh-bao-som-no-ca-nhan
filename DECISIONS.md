@@ -244,6 +244,22 @@ Quyết định đổi quy tắc/ngưỡng phải cập nhật đặc tả (Clau
 
 **Hệ quả:** không đổi phiên bản quy tắc (không đổi câu chữ, ngưỡng hay logic).
 
+# 🔴 <span style="color:#c00">D15 — Thêm kiểu trả "Trả lãi, gốc cuối kỳ" (quy tắc 5.0.0, 13/12/2026)</span>
+
+**Bối cảnh:** L34. Chủ dự án thử app với khoản vay chị Ánh (nhận 5 triệu, 12 kỳ, 800 nghìn/kỳ). Mô hình chỉ hiểu trả đều (mỗi kỳ gồm gốc + lãi). Vay người quen và vay ngoài hay theo kiểu mỗi tháng chỉ trả lãi, cuối kỳ trả nguyên gốc; khi đó APR thật ≈ 493,6% nhưng app ra 281,6%, và tháng trả gốc không được tính vào DSR. Mô hình cảnh báo **báo thấp rủi ro** là lỗi nặng nhất (P04).
+
+**Quyết định:**
+- Thêm biến tùy chọn `kieu_tra` (danh mục: "Trả đều" mặc định, "Trả lãi, gốc cuối kỳ"; nhóm `goc_cuoi_ky`). Dữ liệu cũ không có biến này = Trả đều (quy tắc mở rộng 1), nên `phien_ban_du_lieu` giữ 1.
+- Công thức 8 trong SPEC: APR = (1 + I/P)^12 − 1; chi phí = n × I; còn phải trả cộng gốc; **tiền kỳ tới** = I + P khi chỉ còn 1 kỳ. M, R01, R02, R05 dùng tiền kỳ tới thay tiền mỗi kỳ.
+- Không áp chặn T11 cho kiểu này (n × I < P là bình thường).
+- Oracle giải bằng IRR chia đôi trên dòng tiền (không dùng công thức đóng), sheet dùng công thức đóng → hai cách tính độc lập.
+
+**Cá nhân hóa (D07):** người dùng khai đúng kiểu trả của chính khoản mình; ngưỡng không đổi.
+
+**Giản lược:** gốc cuối kỳ = số tiền thực nhận. Vay bị trừ trước ("vay 10 nhận 8") vẫn bị tính thấp → P19.
+
+**Hệ quả:** đổi logic → MAJOR **5.0.0**. Ca mới T18–T21. Sheet thêm cột T (kiểu trả, nhập) và U (tiền kỳ tới, tính). Engine V1 do phiên engine độc lập sửa từ SPEC.
+
 ---
 
 ## Chờ chốt
@@ -262,5 +278,6 @@ Quyết định đổi quy tắc/ngưỡng phải cập nhật đặc tả (Clau
 | P16 | Thu nhập không cố định ngày / nhiều nguồn (S16, S20 đợt 2) | Cho nhập nhiều nguồn thu nhập, mỗi nguồn có ngày nhận; dồn hạn tính theo ngày nhận chính. Cần đặc tả + biến mới — cân nhắc ở V1 |
 | P17 | Đưa app V1 lên mạng để mở trên điện thoại (D13) | GitHub Pages từ repo công khai: chỉ là trang tĩnh, dữ liệu vẫn ở trình duyệt người dùng, không analytics, không tài nguyên bên thứ ba. Chạy tại máy: `python -m http.server --bind 127.0.0.1` ở gốc repo (L29). Chờ chủ dự án chốt khi V1.0 qua nghiệm thu |
 | P18 | Quảng cáo gợi ý bảo hiểm khoản vay (bảo hiểm trả nợ thay) trong app, người dùng tự liên hệ — ý của chủ dự án 13/12/2026 | **Hoãn, xem lại sau V3** (khi có người dùng thật). Xung đột hiện tại: nguyên tắc "không giới thiệu khoản vay, không nhận hoa hồng"; cam kết không cookie/analytics + CSP chặn kết nối ngoài (mạng quảng cáo cần theo dõi); người ở mức Đỏ là nhóm dễ tổn thương; làm yếu thông điệp "mô hình độc lập" của portfolio. Nếu mở lại phải có D mới sửa nguyên tắc đạo đức, và tối thiểu: ghi rõ "Quảng cáo", quảng cáo tĩnh không theo dõi, không hiện cạnh mức Đỏ, không gửi dữ liệu người dùng. Phương án thay thế không xung đột: mục giáo dục "Tìm hiểu bảo hiểm khoản vay" (quyền từ chối bảo hiểm bán kèm, link nguồn chính thống, không tên công ty) |
+| P19 | Vay bị trừ trước khi giải ngân ("vay 10 nhận 8") theo kiểu trả lãi, gốc cuối kỳ: gốc phải trả > số tiền nhận (D15 giản lược) | Thêm biến tùy chọn `goc_tra_cuoi` (mặc định = so\_tien\_nhan); dòng tiền cuối = I + goc\_tra\_cuoi, giải IRR. Cân nhắc khi khảo sát đợt 3 gặp ca thật |
 | P13 | Cá nhân hóa theo thu nhập: quy tắc "tiền còn lại sau nghĩa vụ + chi thiết yếu" | Thêm quy tắc mới (R09): còn lại < X/tháng → Đỏ; X theo mốc tài chính (chuẩn nghèo, lương tối thiểu vùng…) — cân nhắc sau |
 | P14 | Căn cứ cho ngưỡng gợi ý (DSR 30/50%, lãi Đỏ 50%, dồn hạn, khoản nhỏ) | Tra nguồn (văn bản NHNN, chuẩn DTI quốc tế, nghiên cứu BNPL); ghi bảng "căn cứ ngưỡng" trong SPEC; không có nguồn → ghi "phán đoán, chờ hiệu chỉnh". **Đã tra 12/12/2026** → bảng trong SPEC: 2 luật, 2 chuẩn tham chiếu (DSR 50% ECB; DSR 30% yếu — quy tắc 20/10 gợi ý ~10% cho nợ tiêu dùng), 3 phán đoán. **Chốt 12/12:** chỉ 2 ngưỡng luật khóa (R04 20%, 100%); 7 ngưỡng còn lại là gợi ý chỉnh được, mặc định giữ nguyên (DSR Vàng 30%). Phát sinh: tách `apr_vang` R03/R04 ở 3.0.0 |

@@ -10,6 +10,10 @@ export function taoEngine(rules, messages) {
   const coSo = (x) => typeof x === "number" && Number.isFinite(x);
   const soNguyen = (x, a, b) => Number.isInteger(x) && x >= a && x <= b;
 
+  // kieu_tra thiếu/null/"" = Trả đều (D15); giá trị lạ bị validate chặn.
+  const kieuTra = (v) => (v == null || v === "" ? DM.kieu_tra[0] : v);
+  const gocCuoi = (v) => NHOM.goc_cuoi_ky.includes(kieuTra(v));
+
   const ngBo = (nguong) => ({ ...rules.nguong, ...(nguong || {}) });
 
   function validate(hoSo, khoan = [], the = [], nguong = {}) {
@@ -37,12 +41,13 @@ export function taoEngine(rules, messages) {
       const t = `Khoản ${i + 1}`;
       for (const f of ["loai", "ben_cho_vay", "muc_dich"]) if (!DM[f].includes(k[f])) dl(`${t}: ${f} ngoài danh mục`);
       if (!DM.dang_tre_han.includes(k.dang_tre_han ?? DM.dang_tre_han[0])) dl(`${t}: dang_tre_han ngoài danh mục`);
+      if (!DM.kieu_tra.includes(kieuTra(k.kieu_tra))) dl(`${t}: kiểu trả ngoài danh mục`);
       if (!coSo(k.so_tien_nhan) || k.so_tien_nhan <= 0) dl(`${t}: số tiền nhận phải > 0`);
       if (!soNguyen(k.so_ky, 1, 120)) dl(`${t}: số kỳ phải là số nguyên 1–120`);
       if (!coSo(k.tien_moi_ky) || k.tien_moi_ky <= 0) dl(`${t}: tiền mỗi kỳ phải > 0`);
       if (!soNguyen(k.ngay_den_han, 1, 31)) dl(`${t}: ngày đến hạn phải từ 1 đến 31`);
       if (!soNguyen(k.ky_da_tra ?? 0, 0, Number.isInteger(k.so_ky) ? k.so_ky : 120)) dl(`${t}: kỳ đã trả phải từ 0 đến số kỳ`);
-      if (coSo(k.so_ky) && coSo(k.tien_moi_ky) && coSo(k.so_tien_nhan) && k.so_ky * k.tien_moi_ky < k.so_tien_nhan)
+      if (!gocCuoi(k.kieu_tra) && coSo(k.so_ky) && coSo(k.tien_moi_ky) && coSo(k.so_tien_nhan) && k.so_ky * k.tien_moi_ky < k.so_tien_nhan)
         dl(`${t}: tổng trả nhỏ hơn số tiền nhận (T11)`);
     });
     (the || []).forEach((x, i) => {
@@ -57,7 +62,8 @@ export function taoEngine(rules, messages) {
   }
 
   // Công thức 3: so_tien_nhan = Σ pay/(1+r)^k; APR = (1+r)^12 − 1. Chia đôi (f giảm theo r).
-  function aprKhoan(P, n, pay) {
+  function aprKhoan(P, n, pay, kieu_tra) {
+    if (gocCuoi(kieu_tra)) return (1 + pay / P) ** 12 - 1;  // công thức 8: r = I/P
     if (n * pay === P) return 0;
     if (n * pay < P) throw new Error("Tổng trả nhỏ hơn số tiền nhận (T11)");
     const f = (r) => { let s = 0, d = 1; for (let k = 1; k <= n; k++) { d /= 1 + r; s += pay * d; } return s - P; };
@@ -82,14 +88,21 @@ export function taoEngine(rules, messages) {
   function chiSo(hoSo, khoan, the, N) {
     const tn = hoSo.thu_nhap_thang, luong = hoSo.ngay_nhan_luong;
     const mo = (khoan || []).filter((k) => k.so_ky - (k.ky_da_tra ?? 0) > 0)
-      .map((k) => ({ ...k, apr: aprKhoan(k.so_tien_nhan, k.so_ky, k.tien_moi_ky) }));
+      .map((k) => {
+        const con = k.so_ky - (k.ky_da_tra ?? 0), goc = gocCuoi(k.kieu_tra);
+        return {
+          ...k, apr: aprKhoan(k.so_tien_nhan, k.so_ky, k.tien_moi_ky, k.kieu_tra),
+          ky_toi: goc && con === 1 ? k.tien_moi_ky + k.so_tien_nhan : k.tien_moi_ky,  // tien_ky_toi
+          con_tra: con * k.tien_moi_ky + (goc ? k.so_tien_nhan : 0),
+        };
+      });
     const theMo = (the || []).filter((x) => x.du_no_sao_ke > 0)
       .map((x) => ({ ...x, ...theChiSo(x.du_no_sao_ke, x.tien_lai_sao_ke ?? 0, x.tra_moi_thang) }));
     const sat = (ngay) => { const d = (((luong - ngay) % 30) + 30) % 30; return d >= 1 && d <= N.don_han_so_ngay; };
-    const M = mo.reduce((s, k) => s + k.tien_moi_ky, 0) + theMo.reduce((s, x) => s + x.tra_moi_thang, 0);
-    const donHan = mo.filter((k) => sat(k.ngay_den_han)).reduce((s, k) => s + k.tien_moi_ky, 0)
+    const M = mo.reduce((s, k) => s + k.ky_toi, 0) + theMo.reduce((s, x) => s + x.tra_moi_thang, 0);
+    const donHan = mo.filter((k) => sat(k.ngay_den_han)).reduce((s, k) => s + k.ky_toi, 0)
       + theMo.filter((x) => sat(x.the_ngay_den_han)).reduce((s, x) => s + x.tra_moi_thang, 0);
-    const nho = mo.filter((k) => k.tien_moi_ky < N.khoan_nho_tien_ky);
+    const nho = mo.filter((k) => k.ky_toi < N.khoan_nho_tien_ky);
     return {
       tn, mo, theMo, nho,
       so_khoan_mo: mo.length + theMo.length,
@@ -97,7 +110,7 @@ export function taoEngine(rules, messages) {
       apr_max: Math.max(0, ...mo.map((k) => k.apr), ...theMo.map((x) => x.apr)),
       don_han: donHan / tn,
       so_khoan_nho: nho.length,
-      con_nho: nho.reduce((s, k) => s + (k.so_ky - (k.ky_da_tra ?? 0)) * k.tien_moi_ky, 0),
+      con_nho: nho.reduce((s, k) => s + k.con_tra, 0),
       so_thang: Math.max(0, ...theMo.map((x) => x.so_thang)),  // ∞ nếu có thẻ trả ≤ lãi; 0 khi không có thẻ
 
     };

@@ -27,7 +27,7 @@ for i, (_, inc, pay, rows, _, ng, cards) in enumerate(cases):
         wb["Hồ sơ"][f"B{NG_ROW[key]}"] = v
     for j, r in enumerate(rows):
         for c, v in enumerate(r):
-            wb["Khoản nợ"].cell(FIRST + j, 2 + c, v)
+            wb["Khoản nợ"].cell(FIRST + j, 2 + c if c < 10 else 20, v)  # kieu_tra → cột T (D15)
     for j, r in enumerate(cards or []):
         for c, v in enumerate(r):
             wb["Thẻ tín dụng"].cell(FIRST + j, 2 + c, v)

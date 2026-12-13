@@ -1,14 +1,17 @@
 """Đầu vào các ca kiểm thử chuẩn (SPEC.md, mục Tiêu chí nghiệm thu).
 Dùng chung cho `build.py --test` (nạp vào sheet) và `test_oracle.py` (kiểm oracle).
 Hồ sơ chuẩn: thu nhập 15 triệu, ngày lương 10. Mỗi dòng theo thứ tự cột B–K của sheet 'Khoản nợ':
-(loai, ben_cho_vay, ten, so_tien_nhan, so_ky, tien_moi_ky, ngay_den_han, muc_dich, ky_da_tra, dang_tre_han)"""
+(loai, ben_cho_vay, ten, so_tien_nhan, so_ky, tien_moi_ky, ngay_den_han, muc_dich, ky_da_tra, dang_tre_han[, kieu_tra])
+kieu_tra (D15, 5.0.0) ghi ở cột T của sheet; bỏ trống = Trả đều."""
 
 INCOME, PAYDAY = 15e6, 10
 TCTD = "Tổ chức tín dụng/Công ty tài chính"
+GOC_CUOI = "Trả lãi, gốc cuối kỳ"  # D15
 
 
-def row(loai, P, n, pay, ben=TCTD, ten="x", due=20, muc="Mua sắm", paid=0, late="Không"):
-    return (loai, ben, ten, P, n, pay, due, muc, paid, late)
+def row(loai, P, n, pay, ben=TCTD, ten="x", due=20, muc="Mua sắm", paid=0, late="Không", kieu=None):
+    r = (loai, ben, ten, P, n, pay, due, muc, paid, late)
+    return r if kieu is None else r + (kieu,)
 
 
 T01 = [row("Trả góp", 6e6, 6, 1e6, ten="a"),
@@ -29,6 +32,11 @@ CASES = {
     "T11": [row("App vay", 3e6, 6, 400000, muc="Sinh hoạt")],
     # T12: trả một lần, nhận 1tr trả 1,1tr sau 1 tháng
     "T12": [row("App vay", 1e6, 1, 1.1e6, muc="Khẩn cấp")],
+    # D15 (5.0.0): trả lãi hằng tháng, gốc cuối kỳ (L34, khoản chị Ánh)
+    "T18": [row("Vay người quen", 5e6, 12, 800000, ben="Cá nhân", muc="Khẩn cấp", kieu=GOC_CUOI)],
+    "T19": [row("Vay người quen", 5e6, 12, 800000, ben="Cá nhân", muc="Khẩn cấp", paid=11, kieu=GOC_CUOI)],
+    "T20": [row("Vay tiêu dùng", 5e6, 2, 100000, muc="Sinh hoạt", kieu=GOC_CUOI)],
+    "T21": [row("Vay người quen", 5e6, 12, 800000, ben="Cá nhân", muc="Khẩn cấp", kieu="gốc cuối")],
 }
 
 
@@ -54,6 +62,9 @@ BIEN = {
     # R04: không có số tiền nguyên cho APR đúng 20% → cặp kề biên hẹp nhất (cách 1 đồng/kỳ), khóa vị trí biên, không phân biệt > với ≥
     "L26 R04 kề dưới 20% (6×175.710)": (INCOME, [row("Vay người quen", 1e6, 6, 175710, ben="Cá nhân", muc="Sinh hoạt")], [], None),
     "L26 R04 kề trên 20% (6×175.711)": (INCOME, [row("Vay người quen", 1e6, 6, 175711, ben="Cá nhân", muc="Sinh hoạt")], [], None),
+    "D15 kỳ cuối sát lương (R05 tính cả gốc)": (INCOME, [row("Vay người quen", 5e6, 12, 800000, ben="Cá nhân", due=5, paid=11, kieu=GOC_CUOI)], [], None),
+    "D15 khoản nhỏ gốc cuối (R02 còn trả gồm gốc)": (INCOME, [row("Vay người quen", 20e6, 12, 300000, ben="Cá nhân", kieu=GOC_CUOI)], [], None),
+    "D15 Trả đều ghi rõ = bỏ trống": (INCOME, [row("Trả góp", 3e6, 6, 550000, kieu="Trả đều")], [], None),
     "L27 4 khoản nhỏ + thẻ trả 500k": (INCOME, [row("Mua trước trả sau", 2.4e6, 6, 400000, ten=f"x{i}") for i in range(4)], [card(10e6, 0, 500000)], None),
 }
 

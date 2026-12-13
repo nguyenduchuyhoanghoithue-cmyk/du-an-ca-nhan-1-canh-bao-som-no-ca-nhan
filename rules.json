@@ -1,6 +1,6 @@
 {
-  "phien_ban": "4.0.0",
-  "ngay_hieu_luc": "2026-12-12",
+  "phien_ban": "5.0.0",
+  "ngay_hieu_luc": "2026-12-13",
   "quyet_dinh": [
     "D03",
     "D04",
@@ -10,7 +10,8 @@
     "D09",
     "D10",
     "D11",
-    "D12"
+    "D12",
+    "D15"
   ],
   "muc": [
     "Xanh",
@@ -47,6 +48,10 @@
     "dang_tre_han": [
       "Không",
       "Có"
+    ],
+    "kieu_tra": [
+      "Trả đều",
+      "Trả lãi, gốc cuối kỳ"
     ]
   },
   "nhom": {
@@ -59,6 +64,9 @@
     ],
     "tre_han": [
       "Có"
+    ],
+    "goc_cuoi_ky": [
+      "Trả lãi, gốc cuối kỳ"
     ]
   },
   "dong_nghia": {

@@ -48,6 +48,8 @@ lines = [
     ("   Kỳ đã trả = số kỳ đã đóng đủ tiền. Kỳ đang trễ chưa đóng thì không tính, chọn 'Đang trễ hạn: Có'.", None),
     ("   Số tiền nhận = tiền thực vào tay sau khi trừ phí trả một lần (phí chuyển đổi trả góp 0%,", None),
     ("   bảo hiểm khoản vay, phí giải ngân). Ví dụ trả góp 0% 1,8tr, phí 5% → nhập 1.710.000.", None),
+    ("   Vay mà mỗi tháng chỉ trả tiền lãi, cuối kỳ trả lại nguyên gốc: cột T chọn 'Trả lãi, gốc cuối kỳ',", None),
+    ("   cột 'Tiền mỗi kỳ' nhập tiền lãi mỗi tháng. Bỏ trống cột T = trả đều (mỗi kỳ gồm cả gốc lẫn lãi).", None),
     ("   Thẻ tín dụng còn dư nợ (trả tối thiểu / trả dần): nhập ở sheet 'Thẻ tín dụng', không nhập ở 'Khoản nợ'.", None),
     ("   Lấy dư nợ và tiền lãi trên sao kê gần nhất; hệ thống tự tính lãi thật và số tháng trả hết.", None),
     ("4. Xem sheet 'Cảnh báo' để biết mức rủi ro Xanh / Vàng / Cam / Đỏ.", None),
@@ -154,14 +156,15 @@ h.add_data_validation(dvi); dvi.add("B4")
 # ---------- Khoản nợ ----------
 k = wb.create_sheet("Khoản nợ")
 k["A1"] = "CÁC KHOẢN NỢ / TRẢ DẦN ĐANG CÓ"; k["A1"].font = Font(bold=True, size=13)
-k["A2"] = "Nhập cột B–K (nền vàng). Cột L–S tự tính. Mỗi khoản 1 dòng, trả theo tháng."
+k["A2"] = "Nhập cột B–K và T (nền vàng). Cột L–S, U tự tính. Mỗi khoản 1 dòng, trả theo tháng."
 k["A2"].font = Font(italic=True, color="666666")
 cols = ["STT", "Loại", "Bên cho vay", "Tên khoản", "Số tiền thực nhận (đã trừ phí) / giá món hàng",
         "Số kỳ", "Tiền mỗi kỳ", "Ngày đến hạn (1–31)", "Mục đích", "Kỳ đã trả xong (không tính kỳ đang trễ)",
         "Đang trễ hạn?",
         "Kỳ còn lại", "Còn phải trả", "Tổng chi phí vay", "Lãi suất thật/năm",
-        "Hạn sát ngày lương?", "Mức", "Lý do", "Sát lương (theo ngưỡng gợi ý)"]
-widths = [5, 18, 30, 24, 16, 8, 14, 11, 16, 9, 11, 9, 14, 14, 13, 12, 8, 46, 12]
+        "Hạn sát ngày lương?", "Mức", "Lý do", "Sát lương (theo ngưỡng gợi ý)",
+        "Kiểu trả (bỏ trống = Trả đều)", "Tiền phải trả kỳ tới"]
+widths = [5, 18, 30, 24, 16, 8, 14, 11, 16, 9, 11, 9, 14, 14, 13, 12, 8, 46, 12, 20, 14]
 for c, (t, w) in enumerate(zip(cols, widths), 1):
     x = k.cell(4, c, t); x.font = BOLD; x.fill = HEAD; x.border = BOX
     x.alignment = Alignment(wrap_text=True, vertical="center")
@@ -170,21 +173,24 @@ k.row_dimensions[4].height = 45
 GRAY = PatternFill("solid", fgColor="F2F2F2")
 for r in range(FIRST, LAST + 1):
     k.cell(r, 1, r - FIRST + 1)
-    for c in range(2, 12):
+    for c in (*range(2, 12), 20):  # B–K + T kiểu trả (D15)
         x = k.cell(r, c); x.fill = INP; x.font = BLUE; x.border = BOX
     for c in (5, 7): k.cell(r, c).number_format = VND
     e = f'COUNTA($B{r}:$K{r})=0'  # L01: dòng trống thật mới bỏ qua; thiếu tên vẫn tính
     miss = f'COUNTA($B{r},$C{r},$E{r},$F{r},$G{r},$H{r},$I{r})<7'  # thiếu trường bắt buộc để tính
-    low = f'F{r}*G{r}<E{r}'  # L03 / T11: tổng phải trả < số tiền nhận
+    goc = IN(f"T{r}", NHOM["goc_cuoi_ky"])  # D15: trả lãi, gốc cuối kỳ
+    low = f'AND(NOT({goc}),F{r}*G{r}<E{r})'  # L03 / T11: tổng phải trả < số tiền nhận (gốc cuối kỳ: gốc trả riêng)
     bad = (f'OR(NOT({IN(f"B{r}", DM["loai"])}),NOT({IN(f"C{r}", DM["ben_cho_vay"])}),'  # L18: giá trị ngoài danh mục
-           f'NOT({IN(f"I{r}", DM["muc_dich"])}),AND(K{r}<>"",NOT({IN(f"K{r}", DM["dang_tre_han"])})))')
+           f'NOT({IN(f"I{r}", DM["muc_dich"])}),AND(K{r}<>"",NOT({IN(f"K{r}", DM["dang_tre_han"])})),'
+           f'AND(T{r}<>"",NOT({IN(f"T{r}", DM["kieu_tra"])})))')
     notT = f'NOT({IN(f"C{r}", NHOM["tctd"])})'
     x = f'OR({e},{miss},{bad},{low})'  # dòng không tính → loại khỏi tổng; mức tổng báo "Kiểm tra lại dữ liệu"
     f = {
         12: f'=IF({x},"",MAX(F{r}-J{r},0))',
-        13: f'=IF({x},"",L{r}*G{r})',
-        14: f'=IF({x},"",F{r}*G{r}-E{r})',
-        15: f'=IF({x},"",IF(F{r}*G{r}=E{r},0,(1+RATE(F{r},-G{r},E{r}))^12-1))',
+        13: f'=IF({x},"",L{r}*G{r}+IF(AND({goc},L{r}>0),E{r},0))',
+        14: f'=IF({x},"",IF({goc},F{r}*G{r},F{r}*G{r}-E{r}))',
+        15: f'=IF({x},"",IF({goc},(1+G{r}/E{r})^12-1,IF(F{r}*G{r}=E{r},0,(1+RATE(F{r},-G{r},E{r}))^12-1)))',
+        21: f'=IF({x},"",G{r}+IF(AND({goc},L{r}=1),E{r},0))',  # tiền kỳ tới (công thức 8)
         16: f'=IF({x},"",IF(AND(MOD({P["pay"]}-H{r},30)>=1,MOD({P["pay"]}-H{r},30)<={P["don_han_so_ngay"]}),"Có","Không"))',
         19: f'=IF({x},"",IF(AND(MOD({P["pay"]}-H{r},30)>=1,MOD({P["pay"]}-H{r},30)<={G["don_han_so_ngay"]}),"Có","Không"))',
         17: (f'=IF({e},"",IF({miss},"Thiếu dữ liệu",IF(OR({bad},{low}),"Sai số liệu",'
@@ -203,12 +209,12 @@ for r in range(FIRST, LAST + 1):
     }
     for c, fx in f.items():
         x = k.cell(r, c, fx); x.fill = GRAY; x.border = BOX
-    for c in (13, 14): k.cell(r, c).number_format = VND
+    for c in (13, 14, 21): k.cell(r, c).number_format = VND
     k.cell(r, 15).number_format = PCT
     k.cell(r, 18).alignment = Alignment(wrap_text=True)
 k.freeze_panes = "E5"
 rng = lambda col: f"{col}{FIRST}:{col}{LAST}"
-for col, key in [("B", "loai"), ("C", "ben_cho_vay"), ("I", "muc_dich"), ("K", "dang_tre_han")]:
+for col, key in [("B", "loai"), ("C", "ben_cho_vay"), ("I", "muc_dich"), ("K", "dang_tre_han"), ("T", "kieu_tra")]:
     dv = DataValidation(type="list", formula1='"' + ",".join(DM[key]) + '"', showErrorMessage=True,
                         error="Chọn trong danh sách")
     k.add_data_validation(dv); dv.add(rng(col))
@@ -315,14 +321,14 @@ w["C4"].font = Font(italic=True, color="C00000")
 w["C3"].font = Font(italic=True, color="C00000")
 metrics = [
     ("Số khoản đang trả", f'=COUNTIF({K("L")},">0")+COUNT({TH("H")})', "0"),
-    ("Tổng phải trả mỗi tháng", f'=SUMIFS({K("G")},{K("L")},">0")+SUMPRODUCT(--ISNUMBER({TH("H")}),{TH("E")})', VND),
+    ("Tổng phải trả mỗi tháng", f'=SUMIFS({K("U")},{K("L")},">0")+SUMPRODUCT(--ISNUMBER({TH("H")}),{TH("E")})', VND),
     ("Tỷ lệ trả nợ / thu nhập (DSR)", f'=IF({P["inc"]}>0,B6/{P["inc"]},0)', PCT),
     ("Còn lại sau trả nợ (và chi thiết yếu)", f'={P["inc"]}-N({P["ess"]})-B6', VND),
     ("Tổng còn phải trả", f'=SUM({K("M")})+SUMPRODUCT(--ISNUMBER({TH("H")}),{TH("C")})', VND),
     ("Lãi suất thật cao nhất/năm", f'=MAX(IF(COUNTIF({K("L")},">0")=0,0,_xlfn.MAXIFS({K("O")},{K("L")},">0")),MAX({TH("H")}))', PCT),
-    ("Khoản nhỏ đang mở", f'=COUNTIFS({K("G")},"<"&{P["khoan_nho_tien_ky"]},{K("L")},">0")', "0"),
+    ("Khoản nhỏ đang mở", f'=COUNTIFS({K("U")},"<"&{P["khoan_nho_tien_ky"]},{K("L")},">0")', "0"),
     ("Tiền đến hạn ngay trước lương / thu nhập",
-     f'=IF({P["inc"]}>0,(SUMIFS({K("G")},{K("P")},"Có",{K("L")},">0")+SUMIFS({TH("E")},{TH("J")},"Có"))/{P["inc"]},0)', PCT),
+     f'=IF({P["inc"]}>0,(SUMIFS({K("U")},{K("P")},"Có",{K("L")},">0")+SUMIFS({TH("E")},{TH("J")},"Có"))/{P["inc"]},0)', PCT),
 ]
 for i, (lab, fx, fmt) in enumerate(metrics, 5):
     w.cell(i, 1, lab).border = BOX
@@ -336,9 +342,9 @@ for c, t in enumerate(["Mã", "Quy tắc", "Theo ngưỡng của bạn", "Theo n
 
 def rule_fx(t, near_col, near_card):
     """Công thức 8 quy tắc theo bộ ngưỡng t (ô tham chiếu hoặc hằng); near_col = cột 'sát lương' tương ứng."""
-    nsmall = f'COUNTIFS({K("G")},"<"&{t["khoan_nho_tien_ky"]},{K("L")},">0")'
-    smallsum = f'SUMIFS({K("M")},{K("G")},"<"&{t["khoan_nho_tien_ky"]},{K("L")},">0")'
-    bunch = f'IF({P["inc"]}>0,(SUMIFS({K("G")},{K(near_col)},"Có",{K("L")},">0")+SUMIFS({TH("E")},{TH(near_card)},"Có"))/{P["inc"]},0)'
+    nsmall = f'COUNTIFS({K("U")},"<"&{t["khoan_nho_tien_ky"]},{K("L")},">0")'
+    smallsum = f'SUMIFS({K("M")},{K("U")},"<"&{t["khoan_nho_tien_ky"]},{K("L")},">0")'
+    bunch = f'IF({P["inc"]}>0,(SUMIFS({K("U")},{K(near_col)},"Có",{K("L")},">0")+SUMIFS({TH("E")},{TH(near_card)},"Có"))/{P["inc"]},0)'
     many, big = f'{nsmall}>={t["khoan_nho_so_khoan"]}', f'{smallsum}>={P["inc"]}'
     return {
         "R01": f'=IF(B7>={t["dsr_do"]},"Đỏ",IF(B7>={t["dsr_cam"]},"Cam",IF(B7>={t["dsr_vang"]},"Vàng","Xanh")))',
@@ -432,7 +438,7 @@ if "--test" in sys.argv:  # nạp ca kiểm thử từ cases.py (dùng chung v�
             tc.cell(CF + i, 2 + j, v)
     for i, row in enumerate(CASES.get(t, [])):
         for j, v in enumerate(row):
-            k.cell(FIRST + i, 2 + j, v)
+            k.cell(FIRST + i, 2 + j if j < 10 else 20, v)  # phần tử 11 = kieu_tra, cột T (D15)
 
 wb.active = 1
 wb.save(sys.argv[1])

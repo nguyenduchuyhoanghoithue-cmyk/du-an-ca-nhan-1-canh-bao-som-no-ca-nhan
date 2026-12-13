@@ -9,7 +9,10 @@ from oracle import RULES, TCTD, RULE_CODES, evaluate, irr_apr  # oracle độc l
 
 OUT = sys.argv[1]
 N = int(sys.argv[2]) if len(sys.argv) > 2 else 200
-rnd = random.Random(int(sys.argv[3]) if len(sys.argv) > 3 else 42)
+SEED = int(sys.argv[3]) if len(sys.argv) > 3 else 42
+rnd = random.Random(SEED)
+rnd_kieu = random.Random(SEED + 1)  # D15: nguồn ngẫu nhiên riêng để các khoản cũ giữ nguyên giá trị
+GOC_CUOI = "Trả lãi, gốc cuối kỳ"
 
 GROUPS = [  # (nhóm, tỷ trọng, median thu nhập triệu, sigma)
     ("Sinh viên làm thêm", 0.35, 4.5, 0.30),
@@ -81,9 +84,12 @@ for i in range(1, N + 1):
         lender, name, P, n, apr, purpose = make_item(typ, income)
         P = r1000(P)
         pay = r1000(pmt_from_apr(P, n, apr))
+        kieu = None
+        if lender == "Cá nhân" and apr > 0 and rnd_kieu.random() < .5:  # D15: vay người quen hay trả lãi hằng tháng, gốc cuối kỳ
+            kieu, pay = GOC_CUOI, r1000(P * ((1 + apr) ** (1 / 12) - 1))
         if apr == 0: P = n * pay  # L04: làm tròn tiền mỗi kỳ có thể làm n×pay < P (vi phạm T11); lãi 0% thì giá = tổng trả
         paid = rnd.randint(0, n - 1)
-        rows.append([pid, typ, lender, name, P, n, pay, rnd.randint(1, 28), purpose, paid, "Không"])
+        rows.append([pid, typ, lender, name, P, n, pay, rnd.randint(1, 28), purpose, paid, "Không", kieu])
     if rnd.random() < .25:  # ~25% thường quên/chậm thanh toán (VNPAY 2025)
         rnd.choice(rows)[10] = "Có"
     items += rows
@@ -119,7 +125,7 @@ for line in [
     "",
     "Cách dùng với sheet V0:",
     "1. Chọn 1 mã người ở sheet 'Hồ sơ' → nhập thu nhập, ngày lương, chi thiết yếu vào sheet 'Hồ sơ' của V0.",
-    "2. Lọc sheet 'Khoản nợ' theo mã đó → copy cột Loại … Đang trễ hạn? → dán vào cột B–K của V0.",
+    "2. Lọc sheet 'Khoản nợ' theo mã đó → copy cột Loại … Đang trễ hạn? → dán vào cột B–K của V0; cột Kiểu trả → cột T.",
     "3. So mức tổng của V0 với cột 'Mức tổng' ở sheet 'Đáp án'. Khác nhau = có lỗi ở sheet hoặc ở đáp án → ghi vào nhật ký lỗi.",
     "",
     "Giả định hiệu chỉnh (nguồn công khai):",
@@ -141,7 +147,8 @@ sheet(wb.create_sheet("Hồ sơ"), ["Mã", "Nhóm", "Thu nhập/tháng", "Ngày 
       people, {"C": "#,##0", "E": "#,##0"})
 sheet(wb.create_sheet("Khoản nợ"),
       ["Mã", "Loại", "Bên cho vay", "Tên khoản", "Số tiền thực nhận (đã trừ phí) / giá món hàng", "Số kỳ", "Tiền mỗi kỳ",
-       "Ngày đến hạn (1–31)", "Mục đích", "Kỳ đã trả xong (không tính kỳ đang trễ)", "Đang trễ hạn?"], items, {"E": "#,##0", "G": "#,##0"})
+       "Ngày đến hạn (1–31)", "Mục đích", "Kỳ đã trả xong (không tính kỳ đang trễ)", "Đang trễ hạn?",
+       "Kiểu trả (trống = Trả đều)"], items, {"E": "#,##0", "G": "#,##0"})
 sheet(wb.create_sheet("Đáp án"),
       ["Mã", "Số khoản đang trả", "Tổng trả/tháng", "DSR", "Lãi thật cao nhất", "Dồn hạn trước lương",
        "R01", "R02", "R03", "R04", "R05", "R07", "R08", "Mức tổng"], labels,

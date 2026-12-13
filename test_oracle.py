@@ -1,6 +1,6 @@
 """Bộ kiểm thử chuẩn T01–T12 + ca biên cho oracle (SPEC.md, mục Tiêu chí nghiệm thu).
 Chạy: python test_oracle.py   (hoặc: pytest test_oracle.py)"""
-from cases import CASES, CARDS, INCOME, PAYDAY, T10_NEW, BIEN, row, card
+from cases import CASES, CARDS, INCOME, PAYDAY, T10_NEW, BIEN, GOC_CUOI, row, card
 from oracle import evaluate, irr_apr, chi_phi_vay, validate, the_chi_so
 
 
@@ -304,6 +304,41 @@ def test_D12_khong_the_khong_doi_ket_qua_cu():
 
 
 # ---------- L25–L27: ca biên engine V1 tìm ra (13/12/2026) ----------
+# ---------- D15 (5.0.0): trả lãi, gốc cuối kỳ ----------
+def test_T18_goc_cuoi_ky_apr_that():
+    assert near(irr_apr(5e6, 12, 800000, GOC_CUOI), 1.16 ** 12 - 1) and near(irr_apr(5e6, 12, 800000, GOC_CUOI), 4.936)
+    assert near(irr_apr(5e6, 12, 800000), 2.816)                     # cùng số liệu nhập Trả đều: báo thấp (L34)
+    assert chi_phi_vay(5e6, 12, 800000, GOC_CUOI) == 9.6e6
+    r = ev("T18")
+    assert r["rules"]["R03"] == "Đỏ" and r["rules"]["R04"] == "Đỏ" and r["overall"] == "Đỏ"
+    assert r["M"] == 800000 and near(r["dsr"], 0.8 / 15) and r["rules"]["R01"] == "Xanh"
+
+
+def test_T19_ky_cuoi_tinh_ca_goc():
+    r = ev("T19")
+    assert r["M"] == 5.8e6 and near(r["dsr"], 5.8 / 15) and r["rules"]["R01"] == "Vàng"
+
+
+def test_T20_goc_cuoi_khong_chan_T11():
+    assert not raises(validate, INCOME, CASES["T20"])
+    assert near(irr_apr(5e6, 2, 100000, GOC_CUOI), 1.02 ** 12 - 1)
+    r = ev("T20")
+    assert r["rules"]["R03"] == "Vàng" and r["rules"]["R04"] == "Xanh"
+
+
+def test_T21_kieu_tra_la_bi_chan():
+    assert raises(ev, "T21")
+    assert raises(irr_apr, 5e6, 12, 0, GOC_CUOI) or raises(validate, INCOME, [row("Vay người quen", 5e6, 12, 0, kieu=GOC_CUOI)])
+
+
+def test_D15_R05_R02_dung_tien_ky_toi():
+    r = evb("D15 kỳ cuối sát lương (R05 tính cả gốc)")
+    assert near(r["bunch"], 5.8 / 15) and r["rules"]["R05"] == "Cam"
+    r = evb("D15 khoản nhỏ gốc cuối (R02 còn trả gồm gốc)")
+    assert r["so_khoan_nho"] == 1 and r["rules"]["R02"] == "Vàng"     # 12×300k + 20tr gốc ≥ 15tr thu nhập
+    assert evb("D15 Trả đều ghi rõ = bỏ trống") == ev("T04")          # hồi quy: Trả đều không đổi kết quả
+
+
 def evb(k):
     inc, rows, cards, ng = BIEN[k]
     return evaluate(inc, PAYDAY, rows, ng, cards)

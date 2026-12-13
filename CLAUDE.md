@@ -31,14 +31,16 @@ Ngôn ngữ làm việc: tiếng Việt. Ưu tiên câu trả lời ngắn, th�
 - **Hồ sơ**: thu_nhap_thang, ngay_nhan_luong (1–31), chi_thiet_yeu (tùy chọn), ngưỡng (mặc định bên dưới).
 - **Khoản nghĩa vụ** (mỗi khoản 1 dòng, trả theo tháng): loai; ben_cho_vay; ten; so_tien_nhan; so_ky; tien_moi_ky; ngay_den_han (1–31); muc_dich; ky_da_tra; dang_tre_han. Danh mục giá trị + nhóm (`tctd`, `vay_tra_no`, `tre_han`): xem `rules.json` (D06).
 - Khoản "đang mở" = so_ky − ky_da_tra > 0.
+- `kieu_tra` (D15, 5.0.0, tùy chọn): "Trả đều" (mặc định) hoặc "Trả lãi, gốc cuối kỳ" (tien_moi_ky = tiền lãi; kỳ cuối trả thêm gốc = so_tien_nhan). Sheet: cột T (nhập), U (tiền kỳ tới).
 
 ## Công thức
 - M = tổng tien_moi_ky của khoản đang mở; DSR = M / thu nhập.
 - Lãi suất thật/năm (APR): giải r từ so_tien_nhan = Σ_{k=1..n} tien_moi_ky/(1+r)^k; APR = (1+r)^12 − 1. Nếu so_ky×tien_moi_ky = so_tien_nhan → APR = 0 (không giải IRR); nếu < → chặn nhập (T11, D03). Sheet dùng RATE().
 - Chi phí vay = so_ky×tien_moi_ky − so_tien_nhan.
+- Gốc cuối kỳ (D15): APR = (1 + tien_moi_ky/so_tien_nhan)^12 − 1, không chặn T11, chi phí = so_ky×tien_moi_ky; tiền kỳ tới = lãi + gốc khi còn đúng 1 kỳ; M, R02, R05 dùng tiền kỳ tới.
 - Dồn hạn: khoản có 1 ≤ (ngay_nhan_luong − ngay_den_han) mod 30 ≤ 7; tỷ lệ = tổng tien_moi_ky các khoản đó / thu nhập. (shortcut: chu kỳ 30 ngày gần đúng.)
 
-## 9 quy tắc (quy tắc 4.0.0 — ngưỡng gợi ý, người dùng chỉnh trong khoảng; R04 khóa)
+## 9 quy tắc (quy tắc 5.0.0 — ngưỡng gợi ý, người dùng chỉnh trong khoảng; R04 khóa)
 | Mã | Điều kiện | Mức |
 |---|---|---|
 | R01 | DSR ≥ 30% / ≥ 40% / ≥ 50% (V0: chỉ tháng hiện tại; V1 thêm tháng tới khi có lịch trả) | Vàng / Cam / Đỏ |
@@ -60,6 +62,7 @@ Mức tổng = mức nặng nhất. Cơ sở pháp lý: trần 20%/năm (Điều
 - T08: 3 khoản đến hạn ngày 3–5, tổng 2,4tr → dồn hạn 16%, R05. T09: mục đích trả khoản khác → R07 Đỏ.
 - T10: kiểm tra trước khi mua +2tr → 33,3% → 46,7%, không lưu. T11: nhập sai bị chặn. T12: so_ky = 1 không lỗi chia.
 - T13 (D10): trả góp 0% 1,8tr, 6×300k, phí 5% → nhập thực nhận 1,71tr → APR ≈ 19,4%, chi phí 90k; nhập giá gốc → APR 0.
+- T18 (D15): cá nhân nhận 5tr, 12 kỳ × 800k lãi, gốc cuối → APR ≈ 493,6% (nhập Trả đều chỉ ra 281,6%), R03+R04 Đỏ. T19: đã trả 11 kỳ → kỳ tới 5,8tr, DSR 38,7% Vàng. T20: 2 kỳ × 100k lãi, gốc 5tr → không chặn, APR ≈ 26,8%. T21: kieu_tra lạ → chặn.
 - Thẻ (D12, `CARDS` trong `cases.py`): T14 dư nợ 20tr, lãi sao kê 500k, trả 1tr → APR ≈ 34,5%, 29 tháng, R09 Vàng. T15 trả 500k → không trả hết, R09 Đỏ. T16 lãi 0, trả 5tr → 4 tháng. T17 nhập sai bị chặn.
 
 ## File trong thư mục
@@ -68,7 +71,7 @@ Mức tổng = mức nặng nhất. Cơ sở pháp lý: trần 20%/năm (Điều
 - `ews.xlsx`, `data.xlsx` — output tương ứng.
 - `oracle.py` — oracle độc lập với sheet: `validate` (chặn T11), `irr_apr`, `chi_phi_vay`, `evaluate`. `gen.py` dùng nó để sinh "Đáp án".
 - `cases.py` — đầu vào ca chuẩn (T01–T12), dùng chung cho `build.py --test` và test.
-- `test_oracle.py` — 48 test (T01–T17 + ca biên + L18/D06 + hồi quy khảo sát S09). Chạy: `python test_oracle.py` (thoát mã 1 nếu trượt). Phải đạt hết trước khi sửa sheet/sinh dữ liệu.
+- `test_oracle.py` — 53 test (T01–T21 + ca biên + L18/D06 + hồi quy khảo sát S09). Chạy: `python test_oracle.py` (thoát mã 1 nếu trượt). Phải đạt hết trước khi sửa sheet/sinh dữ liệu.
 - `messages.json` — câu nhắn theo quy tắc × mức (D09): ≥ 3 câu/ô, chỗ trống `{dsr}` `{apr}` `{don_han}` `{so_khoan_nho}`, dòng `tro_giup` cho mọi Đỏ, `tu_cam`, `tan_suat`. `loi_nhan.py` = oracle điền câu; `test_loi_nhan.py` 14 test. Sheet dùng câu số 1 (cột "Lời nhắn").
 - `rules.json` — **nguồn duy nhất** của ngưỡng, danh mục, nhóm (`tctd`, `vay_tra_no`, `tre_han`), đồng nghĩa + trạng thái áp dụng R01–R08, có `phien_ban` (D04). `build.py` và `gen.py` đọc từ đây; sheet và dữ liệu in phiên bản. Không viết cứng ngưỡng trong code.
 - `SURVEY_V0.md` — kết quả khảo sát V0 (ẩn danh S01–S10). `SURVEY_V2.md` — đợt 2 (S11–S20, quy tắc 3.0.1).
@@ -78,13 +81,13 @@ Mức tổng = mức nặng nhất. Cơ sở pháp lý: trần 20%/năm (Điều
 - Quyết định lớn (lộ trình, kiến trúc, phạm vi, quy trình) trong `DECISIONS.md` dùng `# 🔴 <span style="color:#c00">Dxx — …</span>`; quyết định thường dùng `## 🔹 Dxx — …`.
 - Biến mới → đăng ký trong mục "Danh mục biến" của `SPEC.md` trước khi dùng; theo 5 quy tắc mở rộng ở đó.
 - Windows: lệnh là `python` (không phải `python3`); đặt `PYTHONIOENCODING=utf-8` trước khi chạy `gen.py`, nếu không sẽ crash ở `print` (file vẫn được lưu).
-- `gen_golden.py` → `golden.json` (258 ca, đáp án oracle cho engine V1; `--check` thoát mã 1 nếu đáp án trôi). `web/test_engine.mjs` — test engine V1 (`node web/test_engine.mjs`). Giao diện: `web/index.html`, `app.js`, `style.css`; lưu/xuất/nhập: `web/store.js` + `web/test_store.mjs` (W05, W06). Chạy app: `python -m http.server --bind 127.0.0.1` ở gốc (bind bắt buộc: thư mục gốc có dữ liệu khảo sát, không mở ra mạng LAN), mở `http://localhost:8000/web/`. Bộ ca dùng chung: `cases.doi_chieu()`.
+- `gen_golden.py` → `golden.json` (265 ca, đáp án oracle cho engine V1; `--check` thoát mã 1 nếu đáp án trôi). `web/test_engine.mjs` — test engine V1 (`node web/test_engine.mjs`). Giao diện: `web/index.html`, `app.js`, `style.css`; lưu/xuất/nhập: `web/store.js` + `web/test_store.mjs` (W05, W06). Chạy app: `python -m http.server --bind 127.0.0.1` ở gốc (bind bắt buộc: thư mục gốc có dữ liệu khảo sát, không mở ra mạng LAN), mở `http://localhost:8000/web/`. Bộ ca dùng chung: `cases.doi_chieu()`.
 - `verify_sheet.py` — đối chiếu tự động sheet (LibreOffice tính lại) với oracle: ca chuẩn + ca biên + toàn bộ người trong `data.xlsx`. Chạy: `python verify_sheet.py` (~45 giây, thoát mã 1 nếu lệch). Cần LibreOffice (đã cài, `C:\Program Files\LibreOffice`). Lưu ý: hàm MAXIFS phải ghi `_xlfn.MAXIFS` trong openpyxl. LibreOffice ≠ Google Sheets (L21: Sheets không tự mở rộng mảng) → sau mỗi lần tải template phải thử tay T01/T11 trên Sheets.
 
 ## Trạng thái hiện tại
 - [x] Đặc tả V0 xong.
 - [x] Template Google Sheets V0 xong, T01–T09 đúng.
-- [x] Dữ liệu giả lập 200 người (120 có nợ, 256 khoản; quy tắc 3.0.1: Xanh 102 / Vàng 17 / Cam 16 / Đỏ 65). Sheet khớp oracle 257/257 ca (4.0.0, gồm 15 ca thẻ + 8 ca biên L25–L27) (`verify_sheet.py`, 13/12/2026; so cả mức theo ngưỡng gợi ý và lời nhắn).
+- [x] Dữ liệu giả lập 200 người (120 có nợ, 256 khoản; quy tắc 3.0.1: Xanh 102 / Vàng 17 / Cam 16 / Đỏ 65). Sheet khớp oracle 264/264 ca (5.0.0, 13/12; trước đó 257/257 ở 4.0.0, gồm 15 ca thẻ + 8 ca biên L25–L27) (`verify_sheet.py`, 13/12/2026; so cả mức theo ngưỡng gợi ý và lời nhắn).
 - [x] **D01:** sửa lỗi logic trước khi khảo sát. ~~Chốt P01–P03~~ (xong, D03) → ~~test T01–T12 + ca biên~~ → ~~sửa L01–L04~~ (xong 11/12) → ~~kiểm sheet bằng tính toán thật~~ (`verify_sheet.py` 216/216, 11/12) → ~~tải `ews.xlsx` 2.0.0 lên Google Sheets~~ (11/12) → ~~thử vài ca trên Sheets~~ (2.0.0: 3/3; 3.0.0: 4/4; 3.0.1: 2/2, 12/12).
 - [x] 3.0.0–3.0.1 (D07 cá nhân hóa, D08 mức Cam, D09 lời nhắn): xong 12/12/2026.
 - [x] Khảo sát V0: 10 hồ sơ (D05, nguồn do chủ dự án xác nhận) → `SURVEY_V0.md`. Xanh 2 / Vàng 3 / Đỏ 5; công thức khớp 10/10; vấn đề nằm ở đầu vào (L18, P05, P06–P10).

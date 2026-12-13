@@ -3,12 +3,12 @@ Bộ ca = cases.doi_chieu() (cùng bộ với verify_sheet.py) + T10 sau khi th�
 Chạy: python gen_golden.py           → ghi golden.json
       python gen_golden.py --check   → thoát mã 1 nếu golden.json khác đáp án oracle hiện hành (W02)"""
 import json, math, sys
-from oracle import evaluate, irr_apr, the_chi_so, nguong_nguoi_dung, validate, validate_the, RULES
+from oracle import evaluate, irr_apr, kieu, the_chi_so, nguong_nguoi_dung, validate, validate_the, RULES
 from loi_nhan import loi_nhan, MSG
 from cases import doi_chieu, CASES, INCOME, PAYDAY, T10_NEW
 
 OUT = "golden.json"
-KHOAN = ["loai", "ben_cho_vay", "ten", "so_tien_nhan", "so_ky", "tien_moi_ky", "ngay_den_han", "muc_dich", "ky_da_tra", "dang_tre_han"]
+KHOAN = ["loai", "ben_cho_vay", "ten", "so_tien_nhan", "so_ky", "tien_moi_ky", "ngay_den_han", "muc_dich", "ky_da_tra", "dang_tre_han", "kieu_tra"]
 THE = ["the_ten", "du_no_sao_ke", "tien_lai_sao_ke", "tra_moi_thang", "the_ngay_den_han", "the_tre_han"]
 SO_CAU = max(len(cs) for o in MSG["cau"].values() for cs in o.values())  # mỗi ô ≥ 3 câu (D09)
 
@@ -29,12 +29,12 @@ def chan(inc, rows, ng, cards):
 def ca(name, inc, pay, rows, ng, cards):
     g = {"ten": name,
          "dau_vao": {"ho_so": {"thu_nhap_thang": inc, "ngay_nhan_luong": pay}, "nguong": ng or {},
-                     "khoan": [dict(zip(KHOAN, r)) for r in rows], "the": [dict(zip(THE, c)) for c in cards or []]}}
+                     "khoan": [{k: v for k, v in zip(KHOAN, r) if k != "kieu_tra" or v is not None} for r in rows], "the": [dict(zip(THE, c)) for c in cards or []]}}
     g["bi_chan"] = chan(inc, rows, ng, cards)
     if g["bi_chan"]:
         return g
     e = evaluate(inc, pay, rows, ng, cards)
-    g["apr_khoan"] = [irr_apr(r[3], r[4], r[5]) for r in rows]
+    g["apr_khoan"] = [irr_apr(r[3], r[4], r[5], kieu(r)) for r in rows]
     g["the_chi_so"] = [dict(zip(("apr", "so_thang"), the_chi_so(c[1], c[2] or 0, c[3]))) for c in cards or []]
     for t in g["the_chi_so"]:
         t["so_thang"] = None if t["so_thang"] == math.inf else t["so_thang"]  # null = không bao giờ trả hết

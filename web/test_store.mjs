@@ -19,8 +19,8 @@ const tuGolden = (ten) => {
 const danhGia = (s) => E.danhGia(s.ho_so, s.khoan, s.the, s.nguong);
 
 const tests = {
-  "W05 xuất → nhập lại: dữ liệu và kết quả giống hệt (T01, T14, có ngưỡng tự đặt)"() {
-    const ds = [tuGolden("T01"), tuGolden("T14"), { ...tuGolden("T04"), nguong: { dsr_vang: 0.25 } }];
+  "W05 xuất → nhập lại: dữ liệu và kết quả giống hệt (T01, T14, T18 gốc cuối kỳ, có ngưỡng tự đặt)"() {
+    const ds = [tuGolden("T01"), tuGolden("T14"), tuGolden("T18"), { ...tuGolden("T04"), nguong: { dsr_vang: 0.25 } }];
     for (const s of ds) {
       const f = S.xuat(s, V), r = S.nhap(f, E, V);
       ok(r.ok, JSON.stringify(r.loi));

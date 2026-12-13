@@ -38,7 +38,7 @@ for (const c of G.ca) {
     if (loi.length) { ghi(c.ten, "bi_chan", loi, null); continue; }
 
     c.apr_khoan.forEach((a, i) => {
-      const k = khoan[i], co = E.aprKhoan(k.so_tien_nhan, k.so_ky, k.tien_moi_ky);
+      const k = khoan[i], co = E.aprKhoan(k.so_tien_nhan, k.so_ky, k.tien_moi_ky, k.kieu_tra);
       if (!so(co, a)) ghi(c.ten, `apr_khoan[${i}]`, co, a);
     });
     c.the_chi_so.forEach((t, i) => {
