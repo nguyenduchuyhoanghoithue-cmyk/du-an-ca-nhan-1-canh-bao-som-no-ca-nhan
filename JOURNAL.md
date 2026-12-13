@@ -63,7 +63,13 @@ Lỗi phát hiện ghi ở `ISSUES.md`, quyết định ghi ở `DECISIONS.md`; 
 - Kết quả: oracle 53/53, sheet 264/264, engine 265/265 lần chạy đầu, store 7/7. Phiên engine cài 4 lỗi: bắt 3 (bỏ gốc khỏi còn phải trả, R02 và R05 dùng tiền mỗi kỳ); lỗi "còn ≤ 1 kỳ" tương đương với "đúng 1 kỳ" trên khoản đang mở nên không phải lỗ hổng. Thử tay trên trình duyệt: T18 (493,6%, R03+R04 Đỏ) và T19 (DSR 38,7%) đúng.
 - Kết luận: ba cách tính khớp. Phân bố mức của 200 người giả lập không đổi (Xanh 102 / Vàng 17 / Cam 16 / Đỏ 65).
 
-**Tiếp theo:** tải `ews.xlsx` 5.0.0 lên Google Sheets và thử tay T18/T11; chủ dự án thử tay nút Xuất/Nhập file (W05); chốt P17 (GitHub Pages); bật chia sẻ "Người xem".
+**E19 — W05 trên giao diện thật: xuất → xóa hết → nhập lại có giữ nguyên dữ liệu không?**
+- Giả thuyết: nút Xuất/Nhập cho ra đúng kết quả mà `test_store` đã kiểm ở mức hàm.
+- Cách làm: trên trình duyệt tích hợp, nạp dữ liệu giả lập (T18 đã trả 11 kỳ, T04, thẻ T14). Bấm Xuất (bắt nội dung file thay vì tải xuống). Xóa hết qua nút. Đưa file vào ô Nhập. Thử thêm file hỏng JSON và file có tiền mỗi kỳ âm.
+- Kết quả: file `canh-bao-no_2026-12-13.json` có 2 khoản, 1 thẻ và giữ `kieu_tra`. Sau khi nhập, dữ liệu lưu giống hệt từng byte so với file. Tổng quan trước và sau giống nhau (Đỏ, trả 7,35 triệu/tháng). File hỏng và file sai đều bị từ chối, có báo lỗi, dữ liệu cũ giữ nguyên. Dữ liệu lưu không hợp lệ (danh mục sai) được cất sang khóa `ews_v1_hong_*`, không bị ghi đè.
+- Kết luận: W05 đạt trên giao diện. Bước bấm hộp chọn file của hệ điều hành chưa thử, vì trình duyệt tự động không mở được hộp này.
+
+**Tiếp theo:** chốt P20 (đề xuất: gốc đều lãi giảm dần + ân hạn gốc → 6.0.0) rồi mới tải template lên Google Sheets; chốt P17 (GitHub Pages); bật chia sẻ "Người xem".
 
 # 📅 12/12/2026
 
