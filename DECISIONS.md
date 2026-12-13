@@ -232,6 +232,18 @@ Quyết định đổi quy tắc/ngưỡng phải cập nhật đặc tả (Clau
 
 **Hệ quả:** phiên bản app tách khỏi phiên bản quy tắc (app V1.0.0 chạy quy tắc 4.0.0). Thêm `phien_ban_du_lieu` vào file xuất. Chi tiết trong `SPEC.md`, mục "Đặc tả V1". Chưa có thay đổi quy tắc → `rules.json` giữ 4.0.0.
 
+## 🔹 D14 — Tạm chấp nhận câu chữ R04 khi chưa có người duyệt pháp lý (13/12/2026)
+
+**Bối cảnh:** R04 và câu nhắn R04 dẫn Điều 468 BLDS 2015 (trần 20%/năm, TCTD được miễn) và Điều 201 BLHS (gấp 5 lần trần). Từ 3.0.1 vẫn ghi "cần người có chuyên môn pháp lý duyệt", chưa tìm được người duyệt.
+
+**Quyết định:** chủ dự án **tạm chấp nhận** câu chữ R04 hiện hành cho khảo sát, portfolio và bản thử V1. Ngưỡng R04 vẫn khóa theo luật, logic không đổi.
+
+**Điều kiện giữ:** câu nhắn chỉ nói "dấu hiệu", không kết luận khoản vay là trái luật; Đỏ luôn kèm dòng trợ giúp pháp lý miễn phí; app ghi "không phải tư vấn pháp lý".
+
+**Mở lại khi:** phát hành rộng (P17 hoặc sau), hoặc có người có chuyên môn pháp lý đồng ý duyệt, hoặc văn bản luật thay đổi. Đây là rủi ro đã biết và được chấp nhận, không phải đã đóng.
+
+**Hệ quả:** không đổi phiên bản quy tắc (không đổi câu chữ, ngưỡng hay logic).
+
 ---
 
 ## Chờ chốt

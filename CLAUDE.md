@@ -50,7 +50,7 @@ Ngôn ngữ làm việc: tiếng Việt. Ưu tiên câu trả lời ngắn, th�
 | R07 | Có khoản **đang mở** mục đích "Trả khoản khác" | Đỏ |
 | R08 | Có khoản đang trễ hạn (cả thẻ) | Đỏ |
 | R09 | Thẻ tín dụng: trả ≤ tiền lãi sao kê → Đỏ; trả hết > 24 tháng → Vàng (D12) | Vàng / Đỏ |
-Mức tổng = mức nặng nhất. Cơ sở pháp lý: trần 20%/năm (Điều 468 BLDS 2015, TCTD được miễn); ≥ 5 lần trần là ngưỡng hình sự (Điều 201 BLHS). Câu chữ R04 cần người có chuyên môn pháp lý duyệt.
+Mức tổng = mức nặng nhất. Cơ sở pháp lý: trần 20%/năm (Điều 468 BLDS 2015, TCTD được miễn); ≥ 5 lần trần là ngưỡng hình sự (Điều 201 BLHS). Câu chữ R04 **tạm chấp nhận khi chưa có người duyệt pháp lý (D14)**; phải duyệt trước khi phát hành rộng.
 
 ## Ca kiểm thử chuẩn (thu nhập 15tr, ngày lương 10)
 - T01: 1 + 1,5 + 2,5tr/tháng → DSR 33,3%, Vàng. T02: thêm 3tr → 53,3%, Đỏ.
