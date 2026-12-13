@@ -4,7 +4,7 @@ export const PHIEN_BAN_DU_LIEU = 1;
 export const KHOA = "ews_v1";
 
 const TRUONG = {
-  ho_so: ["thu_nhap_thang", "ngay_nhan_luong", "chi_thiet_yeu"],
+  ho_so: ["thu_nhap_thang", "ngay_nhan_luong", "chi_thiet_yeu", "tien_du_phong"],  // tien_du_phong tùy chọn (D16)
   khoan: ["loai", "ben_cho_vay", "ten", "so_tien_nhan", "so_ky", "tien_moi_ky", "ngay_den_han", "muc_dich", "ky_da_tra", "dang_tre_han", "kieu_tra"],  // kieu_tra tùy chọn (D15); thiếu = Trả đều, file cũ vẫn hợp lệ
   the: ["the_ten", "du_no_sao_ke", "tien_lai_sao_ke", "tra_moi_thang", "the_ngay_den_han", "the_tre_han"],
 };

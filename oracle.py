@@ -175,3 +175,43 @@ def evaluate(income, payday, rows, nguong=None, cards=None):
     rule_g, overall_g, _ = _levels(GOI_Y, income, payday, mine, aprs, the)
     return {"n_open": len(mine) + len(the), **m, "rules": rule, "overall": overall,
             "rules_goi_y": rule_g, "overall_goi_y": overall_g, "tu_dat": t != GOI_Y}
+
+
+def thu_soc(income, payday, rows, muc_soc, nguong=None, cards=None, chi_thiet_yeu=None, tien_du_phong=None):
+    """Thử sốc thu nhập (D16, SPEC công thức 9). Oracle mô phỏng từng tháng bằng vòng lặp thô,
+    không dùng công thức đóng sau tháng H như engine → hai cách tính độc lập."""
+    lo, hi = RULES["thu_soc"]["khoang"]
+    if not (isinstance(muc_soc, (int, float)) and lo <= muc_soc <= hi):
+        raise ValueError(f"Mức sốc phải trong khoảng {lo:.0%}–{hi:.0%}")
+    if tien_du_phong is not None and tien_du_phong < 0:
+        raise ValueError("Tiền dự phòng không được âm")
+    if chi_thiet_yeu is not None and chi_thiet_yeu < 0:
+        raise ValueError("Chi thiết yếu không được âm")
+    nguong_nguoi_dung(nguong); validate(income, rows); validate_the(cards or [])
+    ys = income * (1 - muc_soc)
+    C, q = chi_thiet_yeu or 0, tien_du_phong or 0
+    mine = [r for r in rows if r[4] - (r[8] or 0) > 0]
+    the = [(c[3], the_chi_so(c[1], c[2] or 0, c[3])[1]) for c in cards or []]
+
+    def tra(t):  # tiền phải trả tháng t
+        s = 0
+        for r in mine:
+            con = r[4] - (r[8] or 0)
+            if t <= con:
+                s += r[5] + (r[3] if goc_cuoi(kieu(r)) and t == con else 0)
+        return s + sum(p for p, n in the if t <= n)
+
+    H = max([r[4] - (r[8] or 0) for r in mine] + [n for _, n in the if n != math.inf], default=0)
+    n1 = tra(1)
+    t = 0
+    while True:
+        t += 1
+        if t > H and ys - C - tra(t) >= 0:
+            thang = math.inf; break
+        q += ys - C - tra(t)
+        if q < -1e-6:
+            thang = t - 1; break
+        if t > 10 ** 6:
+            raise RuntimeError("thu_soc không dừng")
+    return {"thu_nhap_soc": ys, "du_thang_dau": ys - C - n1, "thang_tru_duoc": thang,
+            "ket_qua": evaluate(ys, payday, rows, nguong, cards) if muc_soc < 1 else None}

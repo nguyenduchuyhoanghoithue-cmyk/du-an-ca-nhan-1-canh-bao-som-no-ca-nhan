@@ -20,7 +20,9 @@ const danhGia = (s) => E.danhGia(s.ho_so, s.khoan, s.the, s.nguong);
 
 const tests = {
   "W05 xuất → nhập lại: dữ liệu và kết quả giống hệt (T01, T14, T18 gốc cuối kỳ, có ngưỡng tự đặt)"() {
-    const ds = [tuGolden("T01"), tuGolden("T14"), tuGolden("T18"), { ...tuGolden("T04"), nguong: { dsr_vang: 0.25 } }];
+    const t01 = tuGolden("T01");
+    const ds = [t01, tuGolden("T14"), tuGolden("T18"), { ...tuGolden("T04"), nguong: { dsr_vang: 0.25 } },
+      { ...t01, ho_so: { ...t01.ho_so, chi_thiet_yeu: 4e6, tien_du_phong: 20e6 } }];  // D16: hồ sơ có tiền dự phòng
     for (const s of ds) {
       const f = S.xuat(s, V), r = S.nhap(f, E, V);
       ok(r.ok, JSON.stringify(r.loi));
@@ -52,6 +54,7 @@ const tests = {
       { ...s, khoan: [{ ...s.khoan[0], so_ky: 6, tien_moi_ky: 100, so_tien_nhan: 1e6 }] },          // T11
       { ...s, the: [{ the_ten: "t", du_no_sao_ke: 1e6, tien_lai_sao_ke: 2e6, tra_moi_thang: 1e5, the_ngay_den_han: 5, the_tre_han: "Không" }] }, // T17
       { ...s, nguong: { dsr_vang: 0.9 } },
+      { ...s, ho_so: { ...s.ho_so, tien_du_phong: -1 } },                                           // D16
       { ...s, nguong: { apr_tran_dan_su: 0.3 } },
       { ...s, khoan: "không phải danh sách" },
       { ...s, ho_so: { thu_nhap_thang: 0, ngay_nhan_luong: 10 } },

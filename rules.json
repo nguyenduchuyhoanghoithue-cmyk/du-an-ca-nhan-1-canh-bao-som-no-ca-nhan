@@ -1,5 +1,5 @@
 {
-  "phien_ban": "5.0.0",
+  "phien_ban": "5.1.0",
   "ngay_hieu_luc": "2026-12-13",
   "quyet_dinh": [
     "D03",
@@ -11,7 +11,8 @@
     "D10",
     "D11",
     "D12",
-    "D15"
+    "D15",
+    "D16"
   ],
   "muc": [
     "Xanh",
@@ -203,6 +204,22 @@
     "R09": {
       "ten": "Bẫy trả tối thiểu",
       "ap_dung": true
+    }
+  },
+  "thu_soc": {
+    "goi_y": [
+      0.2,
+      0.4,
+      1.0
+    ],
+    "khoang": [
+      0.05,
+      1.0
+    ],
+    "nguon": {
+      "0.2": "Gợi ý: mất thu nhập phụ/thưởng (chưa có nguồn)",
+      "0.4": "Thất nghiệp có trợ cấp: 60% bình quân lương đóng BHTN (Điều 39 Luật Việc làm 74/2025/QH15)",
+      "1.0": "Mất hẳn thu nhập (làm tự do, không đóng BHTN)"
     }
   }
 }

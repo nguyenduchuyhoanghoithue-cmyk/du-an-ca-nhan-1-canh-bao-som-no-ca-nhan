@@ -1,6 +1,7 @@
 """Bộ kiểm thử chuẩn T01–T12 + ca biên cho oracle (SPEC.md, mục Tiêu chí nghiệm thu).
 Chạy: python test_oracle.py   (hoặc: pytest test_oracle.py)"""
 from cases import CASES, CARDS, INCOME, PAYDAY, T10_NEW, BIEN, GOC_CUOI, row, card
+from oracle import thu_soc
 from oracle import evaluate, irr_apr, chi_phi_vay, validate, the_chi_so
 
 
@@ -368,6 +369,68 @@ def test_L25_hai_the_so_thang_vo_cuc():
 def test_L27_the_khong_vao_R02():
     r = evb("L27 4 khoản nhỏ + thẻ trả 500k")
     assert r["rules"]["R02"] == "Xanh" and r["so_khoan_nho"] == 4 and r["n_open"] == 5
+
+
+# ---------- D16: thử sốc thu nhập (công thức 9) ----------
+INF = float("inf")
+
+
+def test_T22_soc_20_cam_va_khong_doi_muc_chung():
+    s = thu_soc(INCOME, PAYDAY, CASES["T01"], 0.2)
+    assert s["thu_nhap_soc"] == 12e6 and near(s["ket_qua"]["dsr"], 5 / 12)
+    assert s["ket_qua"]["rules"]["R01"] == "Cam" and s["ket_qua"]["overall"] == "Cam"
+    assert s["thang_tru_duoc"] == INF and s["du_thang_dau"] == 7e6
+    assert ev("T01")["overall"] == "Vàng"
+
+
+def test_T23_soc_40_do():
+    s = thu_soc(INCOME, PAYDAY, CASES["T01"], 0.4)
+    assert near(s["ket_qua"]["dsr"], 5 / 9) and s["ket_qua"]["rules"]["R01"] == "Đỏ"
+
+
+def test_T24_soc_100_tru_2_thang():
+    s = thu_soc(INCOME, PAYDAY, CASES["T01"], 1, chi_thiet_yeu=4e6, tien_du_phong=20e6)
+    assert s["ket_qua"] is None and s["du_thang_dau"] == -9e6 and s["thang_tru_duoc"] == 2
+
+
+def test_T25_het_no_thi_du_tru_mai():
+    s = thu_soc(INCOME, PAYDAY, CASES["T01"], 0.4, chi_thiet_yeu=6e6, tien_du_phong=15e6)
+    assert s["thang_tru_duoc"] == INF and s["ket_qua"]["overall"] == "Đỏ"
+
+
+def test_T26_sau_thang_H_van_am():
+    s = thu_soc(INCOME, PAYDAY, CASES["T01"], 1, chi_thiet_yeu=4e6, tien_du_phong=60e6)
+    assert s["thang_tru_duoc"] == 7
+
+
+def test_T27_goc_cuoi_ky_cuoi():
+    s = thu_soc(INCOME, PAYDAY, CASES["T19"], 0.7)
+    assert near(s["thu_nhap_soc"], 4.5e6, 1) and near(s["du_thang_dau"], -1.3e6, 1)
+    assert s["thang_tru_duoc"] == 0 and near(s["ket_qua"]["dsr"], 5.8 / 4.5) and s["ket_qua"]["rules"]["R01"] == "Đỏ"
+
+
+def test_T28_the_khong_tra_het_quy_ve_0_van_tinh():
+    s = thu_soc(INCOME, PAYDAY, [], 1, tien_du_phong=2e6, cards=CARDS["T15"])
+    assert s["thang_tru_duoc"] == 4 and s["ket_qua"] is None
+
+
+def test_T28b_the_huu_han_T14():  # 29 tháng × 1tr, thu nhập sau sốc 0, dự phòng 30tr → 29 tháng rồi hết nợ, d = 0 → ∞
+    s = thu_soc(INCOME, PAYDAY, [], 1, tien_du_phong=30e6, cards=CARDS["T14"])
+    assert s["thang_tru_duoc"] == INF
+    s = thu_soc(INCOME, PAYDAY, [], 1, tien_du_phong=28.5e6, cards=CARDS["T14"])
+    assert s["thang_tru_duoc"] == 28
+
+
+def test_T28c_quy_ve_0_truoc_thang_H():  # quỹ 18 → 9 → 0: tháng 2 vẫn tính là trụ được
+    s = thu_soc(INCOME, PAYDAY, CASES["T01"], 1, chi_thiet_yeu=4e6, tien_du_phong=18e6)
+    assert s["thang_tru_duoc"] == 2
+
+
+def test_T29_chan():
+    for m in (0, 1.2, 0.04):
+        assert raises(thu_soc, INCOME, PAYDAY, CASES["T01"], m), m
+    assert raises(lambda: thu_soc(INCOME, PAYDAY, CASES["T01"], 0.2, tien_du_phong=-1))
+    assert raises(lambda: thu_soc(INCOME, PAYDAY, CASES["T11"], 0.2))
 
 
 if __name__ == "__main__":

@@ -213,7 +213,8 @@ function manHoSo() {
   <form id="f-ho-so" class="khoi" novalidate><div class="luoi">
     ${o("Thu nhập mỗi tháng (đ)", oSo("thu_nhap_thang", h.thu_nhap_thang, 'min="1"'), "Tiền về tay mỗi tháng.")}
     ${o("Ngày nhận lương (1–31)", oSo("ngay_nhan_luong", h.ngay_nhan_luong, 'min="1" max="31" step="1"'))}
-    ${o("Chi thiết yếu mỗi tháng (đ, không bắt buộc)", oSo("chi_thiet_yeu", h.chi_thiet_yeu, 'min="0"'))}
+    ${o("Chi thiết yếu mỗi tháng (đ, không bắt buộc)", oSo("chi_thiet_yeu", h.chi_thiet_yeu, 'min="0"'), "Nhà, ăn, đi lại. Dùng khi thử sốc thu nhập.")}
+    ${o("Tiền dự phòng hiện có (đ, không bắt buộc)", oSo("tien_du_phong", h.tien_du_phong, 'min="0"'), "Tiền tiết kiệm dùng được khi thu nhập giảm. Dùng khi thử sốc thu nhập.")}
   </div><div class="nut"><button class="b chinh" type="submit">Lưu hồ sơ</button></div>
   ${ui.loiHoSo ? hopLoi(ui.loiHoSo, "Chưa lưu được:") : ui.daLuu === "ho_so" ? `<div class="khoi ok" role="status">Đã lưu hồ sơ.</div>` : ""}</form>
   <h2>Ngưỡng cảnh báo</h2>
@@ -243,7 +244,40 @@ function manThuMua() {
           .map((r) => `<p>${r} ${esc(R.quy_tac[r].ten)}: ${badge(truoc.kq.muc[r])} → ${badge(sau.kq.muc[r])}</p>`).join("")}
         <div class="nut"><button class="b" data-act="dong-thu">Đóng (không lưu)</button></div></div>`;
   }
-  return `${dau}${formKhoan(ui.thuMuaNhap || {}, "f-thu-mua", "Kiểm tra")}${kq}`;
+  return `${dau}${formKhoan(ui.thuMuaNhap || {}, "f-thu-mua", "Kiểm tra")}${kq}${khoiSoc(truoc.kq)}`;
+}
+
+// Thử sốc thu nhập (D16, SPEC công thức 9): xem thử, không lưu mức sốc, không đổi mức chung.
+function khoiSoc(truoc) {
+  const TS = R.thu_soc, m = ui.mucSoc;
+  const nguon = (x) => Object.entries(TS.nguon).find(([k]) => +k === x)?.[1] ?? "Mức bạn tự chọn";
+  const nut = TS.goi_y.map((x) => `<button class="b${x === m ? " chinh" : ""}" type="button" data-act="soc" data-m="${x}">Giảm ${pt(x).replace(",0", "")}</button>`).join("");
+  let kq = "";
+  if (m != null) {
+    const r = E.thuSoc(st.ho_so, st.khoan, st.the, st.nguong, m);
+    if (r.loi) kq = hopLoi(r.loi, "Chưa thử được:");
+    else {
+      const h = st.ho_so, thieu = [h.chi_thiet_yeu == null && "chi thiết yếu (đang tính là 0, kết quả lạc quan)", h.tien_du_phong == null && "tiền dự phòng (đang tính là 0)"].filter(Boolean);
+      const tru = r.thang_tru_duoc === Infinity ? "Tiền dự phòng không cạn: đủ trả nợ và chi thiết yếu mọi tháng"
+        : r.thang_tru_duoc === 0 ? "Không đủ ngay từ tháng đầu" : `Trụ được <b>${r.thang_tru_duoc} tháng</b>, sau đó thiếu tiền`;
+      kq = `<div class="khoi" role="status"><h3>Nếu thu nhập giảm ${pt(m)}</h3>
+        <p><small>${esc(nguon(m))}</small></p>
+        <p>Thu nhập còn: <b>${tien(r.thu_nhap_soc)}</b>/tháng</p>
+        ${r.ket_qua ? `<p class="truoc-sau">Trả nợ / thu nhập: <b>${pt(truoc.dsr)}</b> → <b>${pt(r.ket_qua.dsr)}</b></p>
+          <p class="truoc-sau">Mức chung: ${badge(truoc.muc_tong)} → ${badge(r.ket_qua.muc_tong)}</p>
+          ${Object.keys(r.ket_qua.muc).filter((q) => r.ket_qua.muc[q] !== truoc.muc[q])
+            .map((q) => `<p>${q} ${esc(R.quy_tac[q].ten)}: ${badge(truoc.muc[q])} → ${badge(r.ket_qua.muc[q])}</p>`).join("")}`
+          : `<p>Không còn thu nhập nên không tính mức cảnh báo; xem số tháng trụ được.</p>`}
+        <p>Tháng đầu ${r.du_thang_dau >= 0 ? `dư <b>${tien(r.du_thang_dau)}</b>` : `thiếu <b>${tien(-r.du_thang_dau)}</b>`} sau khi trả nợ và chi thiết yếu.</p>
+        <p class="truoc-sau">${tru}.</p>
+        ${thieu.length ? `<p><small>Chưa nhập ${thieu.join(", ")} ở màn Hồ sơ.</small></p>` : ""}
+        <p><small>Giả định: trả đúng lịch các khoản hiện có, không vay thêm. Mức cảnh báo đã lưu không đổi.</small></p></div>`;
+    }
+  }
+  return `<h2>Thử sốc thu nhập</h2><p class="phu">Nếu thu nhập giảm thì mức cảnh báo thành gì, tiền dự phòng trụ được bao lâu. Không lưu gì.</p>
+  <form id="f-thu-soc" class="khoi" novalidate><div class="nut">${nut}</div>
+    <div class="luoi">${o("Hoặc tự nhập mức giảm (%)", oSo("muc_soc", m != null ? +(m * 100).toFixed(4) : "", `min="${TS.khoang[0] * 100}" max="${TS.khoang[1] * 100}" step="any"`), `Từ ${pt(TS.khoang[0])} đến ${pt(TS.khoang[1])}.`)}</div>
+    <div class="nut"><button class="b chinh" type="submit">Thử</button></div></form>${kq}`;
 }
 
 // ---------- 6. Dữ liệu ----------
@@ -298,7 +332,8 @@ function khiBam(e) {
     case "tre": { const D = R.danh_muc.dang_tre_han; st.khoan[i].dang_tre_han = R.nhom.tre_han.includes(st.khoan[i].dang_tre_han) ? D[0] : R.nhom.tre_han[0]; luu(); break; }
     case "tre-the": { const D = R.danh_muc.dang_tre_han; st.the[i].the_tre_han = R.nhom.tre_han.includes(st.the[i].the_tre_han) ? D[0] : R.nhom.tre_han[0]; luu(); break; }
     case "ve-goi-y": st.nguong = {}; luu(); ui = { daLuu: "nguong" }; break;
-    case "dong-thu": ui = {}; break;
+    case "dong-thu": ui = { mucSoc: ui.mucSoc }; break;
+    case "soc": ui = { ...ui, mucSoc: +b.dataset.m }; break;
     case "xuat": return xuatFile();
     case "xoa-het": ui = { xacNhanXoaHet: true }; break;
     case "huy-xoa-het": ui = {}; break;
@@ -323,11 +358,14 @@ function khiGui(e) {
     luu(); ui = {};
   } else if (f.id === "f-thu-mua") {
     const k = docKhoan(f);
-    ui = { thuMuaNhap: k, thuMua: k };
+    ui = { thuMuaNhap: k, thuMua: k, mucSoc: ui.mucSoc };
+  } else if (f.id === "f-thu-soc") {
+    const v = docSo(new FormData(f), "muc_soc");
+    ui = { ...ui, mucSoc: v === undefined ? null : v / 100 };
   } else if (f.id === "f-ho-so") {
     const fd = new FormData(f);
     const h = { thu_nhap_thang: docSo(fd, "thu_nhap_thang"), ngay_nhan_luong: docSo(fd, "ngay_nhan_luong") };
-    const chi = docSo(fd, "chi_thiet_yeu"); if (chi !== undefined) h.chi_thiet_yeu = chi;
+    for (const k of ["chi_thiet_yeu", "tien_du_phong"]) { const v = docSo(fd, k); if (v !== undefined) h[k] = v; }
     const loi = E.validate(h, [], [], {});
     if (loi.length) { ui = { loiHoSo: loi, nhapHoSo: h }; return ve(); }
     st.ho_so = h; luu(); ui = { daLuu: "ho_so" };

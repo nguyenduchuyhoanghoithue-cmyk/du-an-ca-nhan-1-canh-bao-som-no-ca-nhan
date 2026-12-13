@@ -137,3 +137,22 @@ def doi_chieu(data="data.xlsx"):
     for p in list(wb["Hồ sơ"].iter_rows(values_only=True))[1:]:
         cases.append((p[0], p[2], p[3], [r[1:] for r in items if r[0] == p[0]], None, None, None))
     return cases
+
+
+# D16 (5.1.0): thử sốc thu nhập, SPEC công thức 9 — (mã, khoản, thẻ, muc_soc, chi_thiet_yeu, tien_du_phong)
+THU_SOC = [
+    ("T22 sốc 20% trên T01", CASES["T01"], [], 0.2, None, None),
+    ("T23 sốc 40% trên T01", CASES["T01"], [], 0.4, None, None),
+    ("T24 sốc 100%, chi 4tr, dự phòng 20tr", CASES["T01"], [], 1.0, 4e6, 20e6),
+    ("T25 sốc 40%, chi 6tr, dự phòng 15tr", CASES["T01"], [], 0.4, 6e6, 15e6),
+    ("T26 sốc 100%, chi 4tr, dự phòng 60tr", CASES["T01"], [], 1.0, 4e6, 60e6),
+    ("T27 sốc 70% trên T19", CASES["T19"], [], 0.7, None, None),
+    ("T28 sốc 100% thẻ T15, dự phòng 2tr", [], CARDS["T15"], 1.0, None, 2e6),
+    ("T28b thẻ T14, dự phòng 28,5tr", [], CARDS["T14"], 1.0, None, 28.5e6),
+    ("T28b thẻ T14, dự phòng 30tr", [], CARDS["T14"], 1.0, None, 30e6),
+    ("T28c quỹ về đúng 0 trong lịch nợ (dự phòng 18tr)", CASES["T01"], [], 1.0, 4e6, 18e6),  # khóa biên Q ≥ 0 trước tháng H
+    ("T29 mức sốc 0", CASES["T01"], [], 0, None, None),
+    ("T29 mức sốc 120%", CASES["T01"], [], 1.2, None, None),
+    ("T29 dự phòng âm", CASES["T01"], [], 0.2, None, -1),
+    ("T29 dữ liệu T11", CASES["T11"], [], 0.2, None, None),
+]

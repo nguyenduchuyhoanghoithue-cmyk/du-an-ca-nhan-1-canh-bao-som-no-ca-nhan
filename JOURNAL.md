@@ -69,7 +69,15 @@ Lỗi phát hiện ghi ở `ISSUES.md`, quyết định ghi ở `DECISIONS.md`; 
 - Kết quả: file `canh-bao-no_2026-12-13.json` có 2 khoản, 1 thẻ và giữ `kieu_tra`. Sau khi nhập, dữ liệu lưu giống hệt từng byte so với file. Tổng quan trước và sau giống nhau (Đỏ, trả 7,35 triệu/tháng). File hỏng và file sai đều bị từ chối, có báo lỗi, dữ liệu cũ giữ nguyên. Dữ liệu lưu không hợp lệ (danh mục sai) được cất sang khóa `ews_v1_hong_*`, không bị ghi đè.
 - Kết luận: W05 đạt trên giao diện. Bước bấm hộp chọn file của hệ điều hành chưa thử, vì trình duyệt tự động không mở được hộp này.
 
-**Tiếp theo:** chốt P20 (đề xuất: gốc đều lãi giảm dần + ân hạn gốc → 6.0.0) rồi mới tải template lên Google Sheets; chốt P17 (GitHub Pages); bật chia sẻ "Người xem".
+**Tối 13/12 — D16 thử sốc thu nhập (quy tắc 5.1.0):** ghi P23 (mục tiêu tiết kiệm tự cam kết, làm cùng V2), P24 (kiến trúc lịch trả). Chủ dự án chọn hướng khác biệt với thị trường: stress test cá nhân. Theo quy trình D04: D16 → SPEC (công thức 9, T22–T29, W08) → test trước (trượt) → oracle + `rules.json` 5.1.0 → golden → engine (phiên độc lập, chỉ SPEC) → store + giao diện. Mức sốc gợi ý 40% có nguồn: trợ cấp thất nghiệp 60% lương (Điều 39 Luật Việc làm 74/2025/QH15).
+
+**E20 — Thử sốc có tính đúng và có làm đổi kết quả cũ không?**
+- Giả thuyết: thêm thử sốc không đổi kết quả cảnh báo cũ; oracle (vòng lặp thô từng tháng) và engine (vòng lặp đến tháng H rồi công thức đóng) khớp nhau.
+- Cách làm: so phần `ca` của golden trước/sau; thêm 1496 ca thử sốc (T22–T29 + mọi ca hợp lệ × 3 mức gợi ý, có/không chi và dự phòng); cấy 4 lỗi vào `thuSoc`; thử tay T22, T24, mức ngoài khoảng, khổ 375 px.
+- Kết quả: phần `ca` giữ nguyên 265/265 (chỉ đổi số phiên bản); sheet 264/264; oracle 63/63; engine 265/265 + 1496/1496 ngay lần đầu; store 7/7. Cấy lỗi: lần đầu bắt 3/4, lọt lỗi biên quỹ = 0 (L35) → thêm T28c → 4/4. Trên trình duyệt: T22 33,3% → 41,7%, Vàng → Cam; T24 trụ 2 tháng; mức chung đã lưu vẫn Vàng; mức sốc không lưu.
+- Kết luận: đạt W08. Bài học lặp lại từ L26: đáp án khớp 100% chưa chứng minh test đủ chặt, phải cấy lỗi mới thấy chỗ hở.
+
+**Tiếp theo:** đồng bộ SPEC (công thức 9, T22–T29) sang Claude Doc; chốt P20 rồi mới tải template lên Google Sheets; chốt P17 (GitHub Pages); bật chia sẻ "Người xem"; báo cáo một trang mang đi trợ giúp pháp lý (chỉ số liệu, chưa có nhận định pháp lý khi chưa có người duyệt).
 
 # 📅 12/12/2026
 

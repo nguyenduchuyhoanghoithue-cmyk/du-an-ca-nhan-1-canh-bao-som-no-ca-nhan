@@ -36,6 +36,7 @@ export function taoEngine(rules, messages) {
     if (!coSo(h.thu_nhap_thang) || h.thu_nhap_thang <= 0) dl("Thu nhập tháng phải lớn hơn 0");
     if (!soNguyen(h.ngay_nhan_luong, 1, 31)) dl("Ngày nhận lương phải từ 1 đến 31");
     if (h.chi_thiet_yeu != null && (!coSo(h.chi_thiet_yeu) || h.chi_thiet_yeu < 0)) dl("Chi thiết yếu không được âm");
+    if (h.tien_du_phong != null && (!coSo(h.tien_du_phong) || h.tien_du_phong < 0)) dl("Tiền dự phòng không được âm");
 
     (khoan || []).forEach((k, i) => {
       const t = `Khoản ${i + 1}`;
@@ -163,5 +164,33 @@ export function taoEngine(rules, messages) {
     return out;
   }
 
-  return { validate, aprKhoan, theChiSo, danhGia, loiNhan };
+  // Công thức 9 (D16): thử sốc thu nhập — xem thử, không lưu.
+  function thuSoc(hoSo, khoan = [], the = [], nguong = {}, muc_soc) {
+    const [lo, hi] = rules.thu_soc.khoang;
+    const loi = validate(hoSo, khoan, the, nguong).map((e) => e.thong_bao);
+    if (!coSo(muc_soc) || muc_soc < lo || muc_soc > hi)
+      loi.push(`Mức sốc phải trong khoảng ${Math.round(lo * 100)}–${Math.round(hi * 100)}%`);
+    if (loi.length) return { loi };
+    const Ys = hoSo.thu_nhap_thang * (1 - muc_soc), C = hoSo.chi_thiet_yeu ?? 0;
+    const c = chiSo(hoSo, khoan, the, ngBo(nguong));
+    const ket_qua = muc_soc < 1 ? danhGia({ ...hoSo, thu_nhap_thang: Ys }, khoan, the, nguong) : null;
+    const du_thang_dau = Ys - C - c.M;
+    // Tiền phải trả tháng t (N_t); N_1 = M.
+    const con = (k) => k.so_ky - (k.ky_da_tra ?? 0);
+    const N = (t) => c.mo.reduce((s, k) => s + (t <= con(k) ? k.tien_moi_ky + (gocCuoi(k.kieu_tra) && t === con(k) ? k.so_tien_nhan : 0) : 0), 0)
+      + c.theMo.reduce((s, x) => s + (t <= x.so_thang ? x.tra_moi_thang : 0), 0);
+    const H = Math.max(0, ...c.mo.map(con), ...c.theMo.filter((x) => x.so_thang !== Infinity).map((x) => x.so_thang));
+    let Q = hoSo.tien_du_phong ?? 0, thang_tru_duoc = null;
+    for (let t = 1; t <= H; t++) {
+      Q += Ys - C - N(t);
+      if (Q < -1e-6) { thang_tru_duoc = t - 1; break; }
+    }
+    if (thang_tru_duoc === null) {
+      const d = Ys - C - c.theMo.filter((x) => x.so_thang === Infinity).reduce((s, x) => s + x.tra_moi_thang, 0);
+      thang_tru_duoc = d >= 0 ? Infinity : H + Math.floor(Q / -d + 1e-9);
+    }
+    return { thu_nhap_soc: Ys, ket_qua, du_thang_dau, thang_tru_duoc };
+  }
+
+  return { validate, aprKhoan, theChiSo, danhGia, loiNhan, thuSoc };
 }

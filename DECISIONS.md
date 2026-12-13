@@ -262,6 +262,37 @@ Quyết định đổi quy tắc/ngưỡng phải cập nhật đặc tả (Clau
 
 ---
 
+# 🔴 <span style="color:#c00">D16 — Thử sốc thu nhập (stress test cá nhân), chỉ trên web (quy tắc 5.1.0, 13/12/2026)</span>
+
+**Bối cảnh:** chủ dự án chọn hướng khác biệt với thị trường. Ngân hàng nào cũng stress test danh mục, nhưng app cá nhân chưa trả lời câu "nếu thu nhập giảm thì sao, trụ được bao lâu". Đúng hồ sơ quản trị rủi ro của dự án.
+
+**Quyết định:**
+- Thêm màn xem thử (như Thử mua, không lưu kết quả). Người dùng chọn mức sốc `muc_soc` = phần thu nhập bị mất. App hiện:
+  - mức cảnh báo và chỉ số khi thu nhập còn thu_nhap × (1 − muc_soc), tính bằng đúng bộ quy tắc R01–R09 (không có quy tắc mới);
+  - số tháng trụ được bằng tiền dự phòng, mô phỏng từng tháng theo lịch còn lại của từng khoản và thẻ (công thức 9 trong SPEC).
+- Biến mới, tùy chọn: `tien_du_phong` (hồ sơ, mặc định 0). `phien_ban_du_lieu` giữ 1.
+- Mức sốc gợi ý nằm trong `rules.json` (`thu_soc`):
+  - 20%: mất thu nhập phụ hoặc thưởng. **Chưa có nguồn**, ghi rõ là gợi ý.
+  - 40%: thất nghiệp có trợ cấp. Trợ cấp = 60% bình quân lương đóng bảo hiểm thất nghiệp (Điều 39 Luật Việc làm 74/2025/QH15, hiệu lực 01/01/2026). Trợ cấp có thời hạn 3–12 tháng; giản lược coi là kéo dài.
+  - 100%: mất hẳn thu nhập (làm tự do, không đóng bảo hiểm thất nghiệp).
+- **Không đổi mức cảnh báo chung**, không đổi kết quả mọi ca cũ. Golden cũ phải giữ nguyên, dùng làm phép thử hồi quy.
+- Chỉ làm trên web. Sheet giữ nguyên công thức, chỉ in phiên bản mới.
+
+**Cá nhân hóa (D07):** người dùng tự chọn mức sốc trong khoảng 5–100%, tự khai tiền dự phòng và chi thiết yếu. Kết quả theo lịch trả của chính các khoản của họ.
+
+**Giản lược** (đều ghi trong SPEC):
+- Không mô hình khoản đang trễ hạn.
+- Thẻ trả đủ `tra_moi_thang` cả tháng cuối, nên kết quả hơi thận trọng.
+- Chi thiết yếu trống thì tính là 0, nên kết quả lạc quan; app phải nói rõ.
+
+**Hệ quả:**
+- Thêm tham số cấu hình nhưng không đổi logic cảnh báo → MINOR **5.1.0**.
+- Ca mới T22–T29.
+- Engine thêm hàm `thuSoc`, do phiên engine độc lập viết từ SPEC.
+- Mô phỏng tháng ở đây là bản nhỏ của bộ mô phỏng dòng tiền V2. Khi làm V2 thì dùng lại, không viết lần hai.
+
+---
+
 ## Chờ chốt
 
 | Mã | Vấn đề | Phương án đề xuất |

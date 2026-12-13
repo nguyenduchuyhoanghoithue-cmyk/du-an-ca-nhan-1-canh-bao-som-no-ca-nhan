@@ -39,6 +39,7 @@ Hệ thống có 5 thực thể. Người dùng chỉ nhập Hồ sơ, Khoản n
 | thu\_nhap\_thang | số (VND) | Có | Thu nhập thực nhận sau thuế, bảo hiểm |
 | ngay\_nhan\_luong | số 1–31 | Có | Dùng cho cảnh báo dồn hạn |
 | chi\_thiet\_yeu | số (VND) | Không | Nhà, ăn, đi lại; nếu có thì tính thêm chỉ số dư sau nghĩa vụ |
+| tien\_du\_phong | số (VND) ≥ 0 | Không, mặc định 0 | Tiền tiết kiệm/dự phòng hiện có; dùng cho thử sốc thu nhập (D16, từ 5.1.0) |
 | nguong\_nguoi\_dung | bộ ngưỡng | Không, mặc định = gợi ý | Tự đặt trong khoảng cho phép, trừ ngưỡng theo luật (D07); xem "Ngưỡng người dùng tự đặt" |
 
 **Khoản nghĩa vụ** (mỗi dòng chi rủi ro một bản ghi)
@@ -93,7 +94,11 @@ Mọi biến phải có tên trong danh mục này **trước** khi được dù
 | --- | --- | --- | --- | --- | --- |
 | thu\_nhap\_thang | Nhập | số VND > 0 | Có | DSR, R01, R02, R05 | V0 |
 | ngay\_nhan\_luong | Nhập | số 1–31 | Có | Dồn hạn, R05 | V0 |
-| chi\_thiet\_yeu | Nhập | số VND ≥ 0 | Không | Dư sau nghĩa vụ | V0 |
+| chi\_thiet\_yeu | Nhập | số VND ≥ 0 | Không | Dư sau nghĩa vụ, thử sốc (công thức 9) | V0 |
+| tien\_du\_phong | Nhập | số VND ≥ 0 | Không, mặc định 0 | Thử sốc: số tháng trụ được (công thức 9) | 5.1.0 |
+| muc\_soc | Nhập ở màn thử, **không lưu** | tỷ lệ trong `thu_soc.khoang` (5–100%) | Có khi thử | Thử sốc | 5.1.0 |
+| thu\_soc.goi\_y, thu\_soc.khoang | Cấu hình | danh sách tỷ lệ; khoảng | 20%, 40%, 100%; 5–100% | Nút mức sốc gợi ý, kiểm muc\_soc (D16) | 5.1.0 |
+| thu\_nhap\_soc, du\_thang\_dau, thang\_tru\_duoc | Tính | số VND; số nguyên tháng hoặc ∞ | — | Thử sốc (công thức 9) | 5.1.0 |
 | loai | Nhập | danh mục | Có | Hiển thị, nhóm | V0 |
 | ben\_cho\_vay | Nhập | danh mục | Có | R04 | V0 |
 | ten | Nhập | chuỗi | Có | Hiển thị | V0 |
@@ -131,7 +136,7 @@ Mọi biến phải có tên trong danh mục này **trước** khi được dù
 
 ## Công thức chỉ số
 
-Mọi cảnh báo dựa trên 8 chỉ số dưới đây, tính lại mỗi khi người dùng thêm, sửa hoặc đánh dấu trả một khoản.
+Mọi cảnh báo dựa trên chỉ số 1–8 dưới đây (chỉ số 9 chỉ dùng cho màn thử sốc, không sinh cảnh báo), tính lại mỗi khi người dùng thêm, sửa hoặc đánh dấu trả một khoản.
 
 **1. Nghĩa vụ tháng** của tháng t: tổng tiền đến hạn trong tháng t của mọi khoản đang trả.
 
@@ -179,6 +184,31 @@ P = \sum_{k=1}^{n} \frac{I}{(1+r)^k} + \frac{P}{(1+r)^n} \;\Rightarrow\; r = \fr
 - **Tiền kỳ tới** (tien\_ky\_toi) = I + P nếu chỉ còn đúng 1 kỳ (n − ky\_da\_tra = 1), ngược lại I. Trả đều: tien\_ky\_toi = tien\_moi\_ky. Mọi chỗ dùng tiền phải trả trong tháng (M, DSR, R01, R02 khoản nhỏ, R05 dồn hạn) dùng tien\_ky\_toi.
 - Nhập khoản này là "Trả đều" thì APR bị tính thấp (ví dụ T18: 281,6% thay vì 493,6%/năm), nên form phải hỏi kiểu trả.
 - Giản lược: coi gốc trả cuối = số tiền thực nhận. Vay bị trừ trước ("vay 10 nhận 8") thì APR vẫn bị tính thấp (P19).
+
+**9. Thử sốc thu nhập (D16, từ 5.1.0).** Xem thử, không lưu, không đổi mức cảnh báo chung. Ký hiệu: s = muc\_soc; Y = thu\_nhap\_thang; C = chi\_thiet\_yeu (trống = 0); Q₀ = tien\_du\_phong (trống = 0).
+
+- **Kiểm tra:** dữ liệu phải qua `validate` như thường; s ngoài `thu_soc.khoang` (5–100%) → chặn ("Mức sốc phải trong khoảng 5–100%"); tien\_du\_phong < 0 → chặn như T11.
+- **Thu nhập sau sốc:** Y\_s = Y × (1 − s).
+- **Mức sau sốc:** s < 1 → chạy lại toàn bộ R01–R09 (cả hai bộ ngưỡng) với thu nhập Y\_s, các dữ liệu khác giữ nguyên. s = 1 → không tính mức (không có thu nhập để chia).
+- **Tiền phải trả tháng t** (t = 1, 2, …), N\_t = tổng các phần sau:
+  - Khoản đang mở, còn r = so\_ky − ky\_da\_tra kỳ: tien\_moi\_ky nếu t ≤ r. Thêm so\_tien\_nhan nếu kiểu trả gốc cuối kỳ và t = r (công thức 8).
+  - Thẻ đang mở (dư nợ > 0): tra\_moi\_thang nếu t ≤ so\_thang của thẻ (công thức 7; ∞ thì mọi t).
+  - Vì vậy N₁ = M.
+- **Quỹ:** Q\_t = Q\_{t−1} + Y\_s − C − N\_t. Dư tháng đầu: du\_thang\_dau = Y\_s − C − N₁.
+- **Số tháng trụ được** (thang\_tru\_duoc) = số tháng liên tiếp từ t = 1 có Q\_t ≥ 0; dừng ở tháng đầu tiên Q\_t < 0 (coi âm khi Q\_t < −1e-6).
+  - Gọi H = số tháng lớn nhất trong r của các khoản đang mở và so\_thang hữu hạn của các thẻ (0 nếu không có).
+  - Sau tháng H, mỗi tháng chỉ còn D = tổng tra\_moi\_thang của các thẻ có so\_thang = ∞, nên dư mỗi tháng d = Y\_s − C − D không đổi.
+  - Nếu Q\_t ≥ 0 với mọi t ≤ H: d ≥ 0 → thang\_tru\_duoc = ∞ (`null` trong JSON); d < 0 → thang\_tru\_duoc = H + ⌊Q\_H / (−d) + 1e-9⌋.
+- **Mức sốc gợi ý** (`thu_soc.goi_y`; người dùng chọn số khác được, trong khoảng):
+  - 20%: mất thu nhập phụ hoặc thưởng. Chưa có nguồn, chỉ là gợi ý.
+  - 40%: thất nghiệp có trợ cấp. Trợ cấp = 60% bình quân lương đóng bảo hiểm thất nghiệp, theo Điều 39 Luật Việc làm 74/2025/QH15.
+  - 100%: mất hẳn thu nhập.
+- **Giản lược:**
+  - Trợ cấp thất nghiệp có hạn 3–12 tháng, nhưng mô hình coi là kéo dài.
+  - Khoản đang trễ hạn không mô hình phần nợ trễ.
+  - Tháng cuối của thẻ vẫn tính trả đủ tra\_moi\_thang, nên kết quả thận trọng.
+  - C trống tính là 0, nên kết quả lạc quan; app phải nói rõ điều này.
+  - V2 thay bằng bộ mô phỏng dòng tiền đầy đủ.
 
 Chỉ số phụ khi có chi\_thiet\_yeu: **dư sau nghĩa vụ** = thu\_nhap\_thang − chi\_thiet\_yeu − M\_t; âm nghĩa là thiếu tiền trong tháng t.
 
@@ -304,12 +334,20 @@ Bản MVP được nghiệm thu khi toàn bộ ca dưới đây chạy đúng, t
 | T19 | Như T18, đã trả 11 kỳ | Tiền kỳ tới = 5,8 triệu (lãi + gốc), DSR 38,7% → R01 Vàng; còn phải trả 5,8 triệu |
 | T20 | TCTD, nhận 5 triệu, 2 kỳ × 100 nghìn tiền lãi, gốc cuối kỳ | Không bị chặn dù 2 × 100 nghìn < 5 triệu; APR ≈ 26,8%, R03 Vàng |
 | T21 | kieu\_tra ngoài danh mục | Chặn nhập như T11 |
+| T22 | Thử sốc 20% trên dữ liệu T01 (D16) | Thu nhập 12 triệu, DSR 41,7% → R01 Cam, mức tổng Cam; trụ được ∞ (dư 7 triệu/tháng); mức chung đã lưu vẫn Vàng |
+| T23 | Thử sốc 40% trên T01 | Thu nhập 9 triệu, DSR 55,6% → R01 Đỏ |
+| T24 | Sốc 100% trên T01, chi thiết yếu 4 triệu, dự phòng 20 triệu | Không tính mức; dư tháng đầu −9 triệu; trụ được 2 tháng (quỹ 11 → 2 → −7 triệu) |
+| T25 | Sốc 40% trên T01, chi thiết yếu 6 triệu, dự phòng 15 triệu | Âm 2 triệu/tháng trong 6 tháng (quỹ còn 3 triệu), hết nợ thì dư 3 triệu → trụ được ∞ |
+| T26 | Sốc 100% trên T01, chi thiết yếu 4 triệu, dự phòng 60 triệu | Sau 6 tháng còn 6 triệu, rồi âm 4 triệu/tháng → trụ được 7 tháng (nhánh sau tháng H) |
+| T27 | Sốc 70% trên T19 (gốc cuối, còn 1 kỳ 5,8 triệu), dự phòng 0 | Thu nhập 4,5 triệu, dư tháng đầu −1,3 triệu → trụ được 0 tháng; DSR 128,9% Đỏ |
+| T28 | Sốc 100% trên T15 (thẻ không bao giờ trả hết, 500 nghìn/tháng), dự phòng 2 triệu | Trụ được 4 tháng (quỹ về đúng 0 ở tháng 4 vẫn tính là trụ được) |
+| T29 | muc\_soc = 0 hoặc 120%, hoặc tien\_du\_phong âm | Chặn như T11 |
 
-Giá trị APR được tính độc lập bằng oracle Python (`oracle.py`, 53 test) và đối chiếu với hàm RATE của sheet (`verify_sheet.py`: 264/264 ca khớp, 13/12/2026, quy tắc 5.0.0).
+Giá trị APR được tính độc lập bằng oracle Python (`oracle.py`, 63 test) và đối chiếu với hàm RATE của sheet (`verify_sheet.py`: 264/264 ca khớp, 13/12/2026, quy tắc 5.1.0). Thử sốc (T22–T29) chỉ có trên web, không đối chiếu sheet.
 
 ## Đặc tả V1 (web chạy trên máy, D13)
 
-V1.0 là trang web tĩnh chạy cùng bộ quy tắc 4.0.0 (từ 13/12/2026: 5.0.0, D15), tính năng ngang sheet V0 cộng lời nhắn ngẫu nhiên, kiểm tra trước khi mua, xuất/nhập và xóa dữ liệu. Engine viết lại độc lập và phải khớp đáp án oracle 100%.
+V1.0 là trang web tĩnh chạy cùng bộ quy tắc 4.0.0 (từ 13/12/2026: 5.0.0, D15; 5.1.0, D16), tính năng ngang sheet V0 cộng lời nhắn ngẫu nhiên, kiểm tra trước khi mua, xuất/nhập và xóa dữ liệu. Engine viết lại độc lập và phải khớp đáp án oracle 100%.
 
 **Kiến trúc**
 
@@ -318,18 +356,19 @@ V1.0 là trang web tĩnh chạy cùng bộ quy tắc 4.0.0 (từ 13/12/2026: 5.0
 | Giao diện | `web/index.html`, `web/app.js`, `web/style.css` | HTML + JS thuần (ES module), không thư viện, không build |
 | Engine | `web/engine.js` | Hàm thuần, không đụng DOM, không đọc localStorage; chạy được trên Node |
 | Cấu hình | `rules.json`, `messages.json` ở gốc repo | App tải bằng đường dẫn tương đối; không chép thành bản thứ hai |
-| Đáp án | `golden.json` do `gen_golden.py` sinh từ `oracle.py` + `loi_nhan.py` | 265 ca: bộ `cases.doi_chieu()` dùng chung với `verify_sheet.py` (ca chuẩn, ca biên, 200 người trong `data.xlsx`) + T10 sau khi thêm khoản; `--check` kiểm W02 |
+| Đáp án | `golden.json` do `gen_golden.py` sinh từ `oracle.py` + `loi_nhan.py` | 265 ca + 1496 ca thử sốc (T22–T29 và mọi ca hợp lệ × 3 mức gợi ý, có/không chi thiết yếu và dự phòng): bộ `cases.doi_chieu()` dùng chung với `verify_sheet.py` (ca chuẩn, ca biên, 200 người trong `data.xlsx`) + T10 sau khi thêm khoản; `--check` kiểm W02 |
 | Test engine | `web/test_engine.mjs` | `node web/test_engine.mjs`, thoát mã 1 nếu lệch |
 | Lưu trữ | `web/store.js`, `web/test_store.mjs` | Hàm thuần `xuat`/`nhap` (W05, W06); `node web/test_store.mjs` |
 
 Chạy tại máy: `python -m http.server --bind 127.0.0.1` ở gốc repo (chỉ máy này truy cập được; gốc repo trên máy có dữ liệu khảo sát), mở `http://localhost:8000/web/`. Mở trực tiếp file (`file://`) không tải được cấu hình; khi đó app báo lỗi rõ ràng, không chạy với ngưỡng mặc định ngầm.
 
-**Engine** (tên hàm theo danh mục biến; đầu vào/đầu ra bằng đối tượng JSON). `engine.js` xuất `taoEngine(rules, messages)` trả về 5 hàm dưới; khoản và thẻ là đối tượng có tên trường theo danh mục biến.
+**Engine** (tên hàm theo danh mục biến; đầu vào/đầu ra bằng đối tượng JSON). `engine.js` xuất `taoEngine(rules, messages)` trả về 6 hàm dưới; khoản và thẻ là đối tượng có tên trường theo danh mục biến.
 
 - `validate(hoSo, khoan, the, nguong)` → danh sách lỗi `{loai: "nguong" | "du_lieu", thong_bao}`, ngưỡng kiểm trước; có lỗi thì không tính (T11, T17, ngưỡng ngoài khoảng / sai thứ tự / sửa ngưỡng khóa).
 - `aprKhoan(so_tien_nhan, so_ky, tien_moi_ky, kieu_tra)` → APR năm; `kieu_tra` bỏ trống = Trả đều; tổng trả = số nhận → 0; giải r bằng chia đôi hoặc Newton có chặn, sai số r ≤ 1e-10; Trả lãi, gốc cuối kỳ theo công thức 8.
 - `theChiSo(du_no, tien_lai, tra)` → {apr, so_thang}; so\_thang = ∞ khi trả ≤ tiền lãi (công thức 7).
 - `danhGia(hoSo, khoan, the, nguong)` → `{so_khoan_mo, M, dsr, apr_max, don_han, so_khoan_nho, so_thang, muc, muc_tong, muc_goi_y, muc_tong_goi_y, tu_dat}` (cùng khóa với `ket_qua` trong `golden.json`); mức tính cho **cả hai bộ ngưỡng**, chỉ số theo ngưỡng người dùng. `so_thang` = ∞ (`Infinity`; `null` trong JSON) khi có thẻ không trả hết (công thức 7).
+- `thuSoc(hoSo, khoan, the, nguong, muc_soc)` → `{thu_nhap_soc, ket_qua, du_thang_dau, thang_tru_duoc}` theo công thức 9 (D16, từ 5.1.0). `ket_qua` có cùng khóa với `danhGia`, hoặc `null` khi muc\_soc = 1. `thang_tru_duoc` = `Infinity` (`null` trong JSON) khi trụ được mãi. Dữ liệu sai hoặc muc\_soc ngoài khoảng → `{loi: [thong_bao, …]}`. `validate` kiểm cả tien\_du\_phong.
 - `loiNhan(ketQua, chon)` → câu nhắn theo quy tắc × mức; `chon` là hàm chọn chỉ số câu (app: ngẫu nhiên; test: cố định 0, 1, 2). Đỏ luôn nối `tro_giup`.
 - So sánh ngưỡng, làm tròn phần trăm (nửa lên) và so chuỗi danh mục (phân biệt hoa thường, như sau L18) **giống oracle**.
 
@@ -339,12 +378,12 @@ Chạy tại máy: `python -m http.server --bind 127.0.0.1` ở gốc repo (ch�
 2. **Khoản nợ:** danh sách + thêm/sửa/xóa; nút "Đã trả thêm 1 kỳ" (`ky_da_tra` + 1, không vượt `so_ky`); bật/tắt "Đang trễ hạn". Ô nhập số tiền kèm gợi ý D10 (số thực nhận đã trừ phí).
 3. **Thẻ tín dụng:** như sheet "Thẻ tín dụng"; hiện lãi thật/năm và số tháng trả hết ("Không trả hết" khi ∞).
 4. **Hồ sơ và ngưỡng:** thu nhập, ngày lương, chi thiết yếu; mỗi ngưỡng có ô nhập giới hạn theo `khoang`, hiện giá trị gợi ý và nguồn căn cứ; ngưỡng khóa hiện nhưng không sửa được; nút "Về gợi ý".
-5. **Kiểm tra trước khi mua (T10):** nhập một khoản dự định → hiện mức và DSR trước/sau; đóng lại không lưu gì.
+5. **Kiểm tra trước khi mua (T10):** nhập một khoản dự định → hiện mức và DSR trước/sau; đóng lại không lưu gì. Cùng màn có khối **Thử sốc thu nhập** (D16): nút mức gợi ý 20/40/100% kèm nguồn, ô tự nhập mức sốc; hiện thu nhập sau sốc, mức và DSR trước/sau, dư tháng đầu, số tháng trụ được. Nhắc khi chi thiết yếu hoặc tiền dự phòng còn trống. Không lưu muc\_soc.
 6. **Dữ liệu:** xuất JSON, nhập JSON, "Xóa hết dữ liệu" (hỏi xác nhận, ghi rõ không hoàn tác được); phiên bản app, phiên bản quy tắc; tuyên bố quyền riêng tư và miễn trừ.
 
 **Lưu trữ và file xuất**
 
-- localStorage, một khóa `ews_v1`. Nội dung = file xuất: `{"phien_ban_du_lieu": 1, "phien_ban_quy_tac": "5.0.0", "ho_so": {...}, "nguong": {...}, "khoan": [...], "the": [...]}`; tên trường theo danh mục biến.
+- localStorage, một khóa `ews_v1`. Nội dung = file xuất: `{"phien_ban_du_lieu": 1, "phien_ban_quy_tac": "5.1.0", "ho_so": {...}, "nguong": {...}, "khoan": [...], "the": [...]}`; tên trường theo danh mục biến.
 - Nhập file: kiểm bằng `validate`; sai thì từ chối cả file, giữ dữ liệu cũ. `phien_ban_du_lieu` lạ → từ chối; cũ hơn → chuyển đổi một chiều có test (quy tắc mở rộng 3).
 - Không cookie, không analytics, không font/CDN bên ngoài; thêm thẻ Content-Security-Policy chặn kết nối ra ngoài.
 
@@ -361,6 +400,7 @@ Chạy tại máy: `python -m http.server --bind 127.0.0.1` ở gốc repo (ch�
 | W05 | Xuất → xóa hết → nhập lại | Dữ liệu và kết quả giống hệt trước khi xóa |
 | W06 | Nhập file sai / phiên bản lạ | Từ chối, dữ liệu cũ còn nguyên |
 | W07 | Thử tay trên trình duyệt, khổ 375 px và máy tính | T01, T10, T11, T14 đúng; không có yêu cầu mạng ra ngoài (tab Network) |
+| W08 | Thử sốc (D16): `thu_soc` trong `golden.json` + thử tay T22, T24 | Khớp oracle; mức chung đã lưu không đổi sau khi thử |
 
 **Ngoài V1.0 → V1.1:** `ngay_bat_dau`, lịch đến hạn 30 ngày, `ky_da_tra` tự tính, R01 tháng tới, tháng hết nợ. Nhắc hạn và `tan_suat` dùng ở V2. Đưa lên GitHub Pages: P17 (chờ chốt).
 
