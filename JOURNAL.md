@@ -78,7 +78,9 @@ Lỗi phát hiện ghi ở `ISSUES.md`, quyết định ghi ở `DECISIONS.md`; 
 - Bổ sung: phiên engine cấy 7 lỗi, lọt 2 lỗi sai số số thực → thêm 3 ca L35 (golden 1499 ca thử sốc, oracle 64/64), cấy lại đều bị bắt.
 - Kết luận: đạt W08. Bài học lặp lại từ L26: đáp án khớp 100% chưa chứng minh test đủ chặt, phải cấy lỗi mới thấy chỗ hở.
 
-**Tiếp theo:** đồng bộ SPEC (công thức 9, T22–T29) sang Claude Doc; chốt P20 rồi mới tải template lên Google Sheets; chốt P17 (GitHub Pages); bật chia sẻ "Người xem"; báo cáo một trang mang đi trợ giúp pháp lý (chỉ số liệu, chưa có nhận định pháp lý khi chưa có người duyệt).
+- 14/12: đồng bộ D16 sang Claude Doc (rev 37): hồ sơ + danh mục biến, công thức 9, T22–T29, `thuSoc`, màn 5, W08.
+
+**Tiếp theo:** chốt P20 rồi mới tải template lên Google Sheets; chốt P17 (GitHub Pages); bật chia sẻ "Người xem"; báo cáo một trang mang đi trợ giúp pháp lý (chỉ số liệu, chưa có nhận định pháp lý khi chưa có người duyệt).
 
 # 📅 12/12/2026
 

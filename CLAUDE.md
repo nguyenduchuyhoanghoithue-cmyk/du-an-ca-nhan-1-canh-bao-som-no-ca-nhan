@@ -24,7 +24,7 @@ Ngôn ngữ làm việc: tiếng Việt. Ưu tiên câu trả lời ngắn, th�
 - Template V0 quy tắc 1.0.0 (KHÔNG gửi nữa): https://docs.google.com/spreadsheets/d/1ABEKkWlFCRhOrkYux-OhV1rrSLhbIQEflcDg3sGe7ZQ/edit
 - Template V0 **cũ nhất** (trước sửa L01–L03, KHÔNG gửi nữa): https://docs.google.com/spreadsheets/d/1_7wszLcvpLigsFjg9-7IyMYY-HNxdPO8PlGxuw9lKQM/edit
 - Dữ liệu giả lập 200 người: https://docs.google.com/spreadsheets/d/1lSnGQ0UVNP_lLbArjIOWOTQoXvc9R7e9hp_WhITc29M/edit
-- Bản đặc tả offline: `SPEC.md` (đồng bộ 2 chiều với Claude Doc ngày 12/12/2026, quy tắc 4.0.0; sơ đồ flow chỉ có trên Doc).
+- Bản đặc tả offline: `SPEC.md` (đồng bộ với Claude Doc tới quy tắc 5.1.0, D16, 14/12/2026; sơ đồ flow chỉ có trên Doc).
 - Mọi thay đổi quy tắc → sửa đặc tả trước, rồi mới sửa sheet/code.
 
 ## Mô hình dữ liệu
