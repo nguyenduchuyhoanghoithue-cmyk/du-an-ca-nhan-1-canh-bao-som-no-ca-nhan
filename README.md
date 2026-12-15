@@ -4,7 +4,9 @@ Hệ thống cảnh báo sớm (Early Warning System) cho nợ tiêu dùng của
 
 Dự án làm theo quy trình **model validation** ở ngân hàng: tự viết đặc tả, tự làm chuẩn đối chiếu (oracle) độc lập, và kiểm soát code do AI viết bằng test, nhật ký lỗi và nhật ký quyết định.
 
-**Trạng thái (12/12/2026):** bộ quy tắc 4.0.0, bản V0 trên Google Sheets, 2 đợt khảo sát (20 hồ sơ). V1 (web chạy trên máy) đang lên kế hoạch.
+**Dùng thử ngay:** https://nguyenduchuyhoanghoithue-cmyk.github.io/du-an-ca-nhan-1-canh-bao-som-no-ca-nhan/web/ — mở trên trình duyệt, không cần cài. Dữ liệu chỉ lưu trong trình duyệt của bạn, không gửi đi đâu. Bản tham khảo, không phải tư vấn tài chính hay pháp lý.
+
+**Trạng thái (15/12/2026):** bộ quy tắc 5.1.0; V0 trên Google Sheets (template 4.0.0), 2 đợt khảo sát (20 hồ sơ); V1 web đạt nghiệm thu W01–W08, có thử sốc thu nhập.
 
 ## Bằng chứng kiểm soát
 

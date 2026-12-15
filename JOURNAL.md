@@ -18,6 +18,16 @@ Lỗi phát hiện ghi ở `ISSUES.md`, quyết định ghi ở `DECISIONS.md`; 
 
 ---
 
+# 📅 15/12/2026
+
+**Đã làm:**
+- D14 cập nhật: app là bản tham khảo, chưa kinh doanh → chỉ duyệt câu chữ pháp lý trước khi kinh doanh. Hoãn P20, P24 (kiểu trả nợ khác, lịch trả) vì làm mô hình phức tạp thêm nhiều.
+- P17 chốt: bật GitHub Pages → https://nguyenduchuyhoanghoithue-cmyk.github.io/du-an-ca-nhan-1-canh-bao-som-no-ca-nhan/web/. Thêm `.nojekyll`. Thử trên link thật: tải bộ quy tắc 5.1.0, T01 ra Vàng 33,3%, mọi yêu cầu mạng chỉ tới github.io; xóa dữ liệu thử.
+
+**Tiếp theo:** thử link trên điện thoại thật; gửi link cho người khảo sát đợt 3 (nhờ họ bấm Xuất file JSON để gửi lại); báo cáo một trang mang đi trợ giúp pháp lý; tải template 5.1.0 lên Google Sheets nếu còn dùng Sheets.
+
+---
+
 # 📅 13/12/2026
 
 **Đưa dự án lên GitHub** (công khai, làm bằng chứng portfolio): https://github.com/nguyenduchuyhoanghoithue-cmyk/du-an-ca-nhan-1-canh-bao-som-no-ca-nhan. Thêm `README.md` (bảng bằng chứng kiểm soát) và `.gitignore`. Dữ liệu khảo sát gốc (2 thư mục + 3 file zip) không đưa lên; `SURVEY_V0.md`, `SURVEY_V2.md` (ẩn danh S01–S20) đưa lên theo quyết định của chủ dự án. Test chạy lại trước commit: 44/44 + 13/13. Cài GitHub CLI (`gh`) để tạo repo và push.
