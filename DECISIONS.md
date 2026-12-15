@@ -248,7 +248,7 @@ Quyết định đổi quy tắc/ngưỡng phải cập nhật đặc tả (Clau
 
 # 🔴 <span style="color:#c00">D15 — Thêm kiểu trả "Trả lãi, gốc cuối kỳ" (quy tắc 5.0.0, 13/12/2026)</span>
 
-**Bối cảnh:** L34. Chủ dự án thử app với khoản vay chị Ánh (nhận 5 triệu, 12 kỳ, 800 nghìn/kỳ). Mô hình chỉ hiểu trả đều (mỗi kỳ gồm gốc + lãi). Vay người quen và vay ngoài hay theo kiểu mỗi tháng chỉ trả lãi, cuối kỳ trả nguyên gốc; khi đó APR thật ≈ 493,6% nhưng app ra 281,6%, và tháng trả gốc không được tính vào DSR. Mô hình cảnh báo **báo thấp rủi ro** là lỗi nặng nhất (P04).
+**Bối cảnh:** L34. Chủ dự án thử app với một khoản vay người quen (nhận 5 triệu, 12 kỳ, 800 nghìn/kỳ). Mô hình chỉ hiểu trả đều (mỗi kỳ gồm gốc + lãi). Vay người quen và vay ngoài hay theo kiểu mỗi tháng chỉ trả lãi, cuối kỳ trả nguyên gốc; khi đó APR thật ≈ 493,6% nhưng app ra 281,6%, và tháng trả gốc không được tính vào DSR. Mô hình cảnh báo **báo thấp rủi ro** là lỗi nặng nhất (P04).
 
 **Quyết định:**
 - Thêm biến tùy chọn `kieu_tra` (danh mục: "Trả đều" mặc định, "Trả lãi, gốc cuối kỳ"; nhóm `goc_cuoi_ky`). Dữ liệu cũ không có biến này = Trả đều (quy tắc mở rộng 1), nên `phien_ban_du_lieu` giữ 1.

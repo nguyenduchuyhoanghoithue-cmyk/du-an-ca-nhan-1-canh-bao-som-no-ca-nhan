@@ -32,7 +32,7 @@ CASES = {
     "T11": [row("App vay", 3e6, 6, 400000, muc="Sinh hoạt")],
     # T12: trả một lần, nhận 1tr trả 1,1tr sau 1 tháng
     "T12": [row("App vay", 1e6, 1, 1.1e6, muc="Khẩn cấp")],
-    # D15 (5.0.0): trả lãi hằng tháng, gốc cuối kỳ (L34, khoản chị Ánh)
+    # D15 (5.0.0): trả lãi hằng tháng, gốc cuối kỳ (L34, khoản vay người quen)
     "T18": [row("Vay người quen", 5e6, 12, 800000, ben="Cá nhân", muc="Khẩn cấp", kieu=GOC_CUOI)],
     "T19": [row("Vay người quen", 5e6, 12, 800000, ben="Cá nhân", muc="Khẩn cấp", paid=11, kieu=GOC_CUOI)],
     "T20": [row("Vay tiêu dùng", 5e6, 2, 100000, muc="Sinh hoạt", kieu=GOC_CUOI)],
