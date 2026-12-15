@@ -295,7 +295,32 @@ Quyết định đổi quy tắc/ngưỡng phải cập nhật đặc tả (Clau
 
 ---
 
+# 🔴 <span style="color:#c00">D17 — Tạm ngừng phát triển, củng cố bản web đã có (16/12/2026)</span>
+
+**Bối cảnh:** sau D16 và các đề xuất P23–P25, phạm vi bắt đầu lan man: mỗi ý tưởng mới kéo theo quy tắc, kiểu trả, giao diện mới. Kiểm đối thủ (15/12, xem P25) cho thấy phần ghi chép và nhắc hạn thị trường đã làm; giá trị riêng của dự án là lớp đo rủi ro và quy trình kiểm chứng. Mục tiêu dự án là bằng chứng kỹ năng cho hồ sơ xin việc (risk analyst hoặc fintech dev), nên chiều sâu và độ tin cậy của phần đã có quan trọng hơn thêm tính năng.
+
+**Quyết định:**
+- **Tạm ngừng phát triển tính năng.** Không thêm quy tắc, kiểu trả, biến hay màn mới; không bắt đầu V2, V2.5, V3. Bộ quy tắc đứng ở **5.1.0**.
+- **Mọi mục trong bảng "Chờ chốt" coi là hoãn** cho đến khi gỡ D17, trừ việc dọn bảng.
+- **Chỉ làm việc củng cố**, theo thứ tự:
+  1. Báo cáo kiểm định mô hình `VALIDATION.md` (viết bản đầu ngay, cập nhật sau mục 4–5).
+  2. Dọn bảng "Chờ chốt": đóng hoặc ghi hoãn từng mục, chốt vai trò của Google Sheets.
+  3. CI trên GitHub Actions chạy toàn bộ test mỗi lần push.
+  4. Rà căn cứ từng ngưỡng (P14): mỗi ngưỡng có nguồn hoặc ghi rõ là phán đoán.
+  5. Phân tích độ nhạy ngưỡng trên dữ liệu giả lập và khảo sát, chỉ dùng oracle sẵn có.
+  6. Ghi rõ hạn chế tính tiền bằng số thực và sai số cho phép.
+  7. Giao diện: đơn giản hóa cách hiển thị theo mockup của chủ dự án; không đổi engine, không đổi kết quả.
+- Việc củng cố mà đổi được kết quả (sửa lỗi tính) vẫn theo quy trình D04: ghi lỗi → đặc tả → test → code → đối chiếu.
+
+**Cá nhân hóa (D07):** không có tính năng mới nên không phát sinh câu hỏi cá nhân hóa; giữ nguyên cơ chế ngưỡng tự đặt và mức theo ngưỡng gợi ý.
+
+**Điều kiện gỡ:** xong 7 việc trên, hoặc chủ dự án quyết định khác (ghi quyết định mới).
+
+---
+
 ## Chờ chốt
+
+**Từ 16/12/2026 (D17): mọi mục dưới đây tạm hoãn, chỉ dọn bảng; không mục nào được bắt đầu cho đến khi gỡ D17.**
 
 | Mã | Vấn đề | Phương án đề xuất |
 |---|---|---|

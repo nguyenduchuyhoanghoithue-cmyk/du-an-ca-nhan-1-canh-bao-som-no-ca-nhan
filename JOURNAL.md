@@ -18,6 +18,18 @@ Lỗi phát hiện ghi ở `ISSUES.md`, quyết định ghi ở `DECISIONS.md`; 
 
 ---
 
+# 📅 16/12/2026
+
+**Đã làm:**
+- Ghi P25 (quỹ trả nợ + nhắc qua lịch) từ hai người dùng mẫu; kiểm đối thủ trên trang hướng dẫn chính thức: Money Lover (nợ không có lãi/APR, nhắc hạn ở Bills, đúng ngày), MISA MoneyKeeper (không thấy nhắc hạn nợ), YNAB (sinking fund, Loan Planner), Undebt.it (nhắc trước hạn ở bản trả phí).
+- **D17: tạm ngừng phát triển, củng cố web.** Lý do: phạm vi lan man; giá trị riêng của dự án là lớp đo rủi ro và quy trình kiểm chứng, không phải số tính năng.
+- Chạy lại toàn bộ test trước khi viết báo cáo kiểm định: oracle 64/64, câu nhắn 14/14, golden khớp oracle, engine 265/265 + 1499/1499 thử sốc, lưu/xuất/nhập 7/7.
+- Viết bản đầu `VALIDATION.md` (việc củng cố 1).
+
+**Tiếp theo:** việc củng cố 2 (dọn bảng Chờ chốt) → 3 (CI) → 4–6 → cập nhật `VALIDATION.md` → giao diện theo mockup.
+
+---
+
 # 📅 15/12/2026
 
 **Đã làm:**

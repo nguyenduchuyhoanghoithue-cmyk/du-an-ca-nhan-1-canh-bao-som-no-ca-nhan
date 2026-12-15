@@ -408,6 +408,8 @@ Chạy tại máy: `python -m http.server --bind 127.0.0.1` ở gốc repo (ch�
 
 Mỗi phiên bản chỉ bắt đầu khi phiên bản trước qua được điều kiện chuyển tiếp.
 
+**Từ 16/12/2026 (D17): tạm ngừng phát triển.** Dừng ở V1 với bộ quy tắc 5.1.0; chỉ củng cố (báo cáo kiểm định, CI, căn cứ và độ nhạy ngưỡng, giao diện). V2, V2.5, V3 tạm hoãn.
+
 1. **V0, Google Sheets (1–2 tuần):** bảng nhập khoản, công thức chỉ số, định dạng có điều kiện Xanh / Vàng / Cam / Đỏ. Chuyển tiếp khi T01–T09 đúng và 5–10 người dùng thử đủ 4 tuần.
 2. **V1, web chạy trên thiết bị (3–4 tuần):** đủ chức năng MVP, dữ liệu lưu cục bộ, toàn bộ T01–T17 qua bộ test tự động; dữ liệu giả lập (`gen.py`) làm bộ kiểm thử hồi quy.
 3. **V2, nhắc hạn + engine cân bằng nợ tất định:** thông báo trên thiết bị trước ngày đến hạn; mô phỏng dòng tiền theo tháng, lộ trình trả nợ theo hai chiến lược (lãi cao trước, khoản nhỏ trước), "dồn thêm X vào khoản Y thì sao". Có oracle và test.

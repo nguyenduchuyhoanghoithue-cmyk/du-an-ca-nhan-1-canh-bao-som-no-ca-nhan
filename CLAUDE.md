@@ -87,6 +87,7 @@ Mức tổng = mức nặng nhất. Cơ sở pháp lý: trần 20%/năm (Điều
 - `verify_sheet.py` — đối chiếu tự động sheet (LibreOffice tính lại) với oracle: ca chuẩn + ca biên + toàn bộ người trong `data.xlsx`. Chạy: `python verify_sheet.py` (~45 giây, thoát mã 1 nếu lệch). Cần LibreOffice (đã cài, `C:\Program Files\LibreOffice`). Lưu ý: hàm MAXIFS phải ghi `_xlfn.MAXIFS` trong openpyxl. LibreOffice ≠ Google Sheets (L21: Sheets không tự mở rộng mảng) → sau mỗi lần tải template phải thử tay T01/T11 trên Sheets.
 
 ## Trạng thái hiện tại
+- **D17 (16/12/2026): TẠM NGỪNG PHÁT TRIỂN, CỦNG CỐ WEB.** Không thêm quy tắc/kiểu trả/biến/màn mới; bộ quy tắc đứng ở 5.1.0; mọi mục "Chờ chốt" (P…) và V2/V2.5/V3 tạm hoãn. Việc củng cố theo thứ tự: (1) `VALIDATION.md` báo cáo kiểm định; (2) dọn bảng Chờ chốt, chốt vai trò Sheets; (3) CI GitHub Actions; (4) căn cứ ngưỡng; (5) độ nhạy ngưỡng; (6) hạn chế số thực; (7) giao diện theo mockup, không đổi engine.
 - [x] Đặc tả V0 xong.
 - [x] Template Google Sheets V0 xong, T01–T09 đúng.
 - [x] Dữ liệu giả lập 200 người (120 có nợ, 256 khoản; quy tắc 3.0.1: Xanh 102 / Vàng 17 / Cam 16 / Đỏ 65). Sheet khớp oracle 264/264 ca (5.0.0, 13/12; trước đó 257/257 ở 4.0.0, gồm 15 ca thẻ + 8 ca biên L25–L27) (`verify_sheet.py`, 13/12/2026; so cả mức theo ngưỡng gợi ý và lời nhắn).
@@ -95,9 +96,9 @@ Mức tổng = mức nặng nhất. Cơ sở pháp lý: trần 20%/năm (Điều
 - [x] Khảo sát V0: 10 hồ sơ (D05, nguồn do chủ dự án xác nhận) → `SURVEY_V0.md`. Xanh 2 / Vàng 3 / Đỏ 5; công thức khớp 10/10; vấn đề nằm ở đầu vào (L18, P05, P06–P10).
 - [x] Khảo sát đợt 2: 10 hồ sơ (S11–S20, nguồn do chủ dự án xác nhận, xem L22) → `SURVEY_V2.md`. Xanh 2 / Vàng 3 / Cam 2 / Đỏ 3; sheet khớp oracle 10/10; 2/10 sửa ngưỡng DSR trong khoảng. Ưu tiên tiếp: ~~P10~~ (D10, 3.0.2) → ~~P08~~ (D12, 4.0.0) → P06/P07/P09, ~~P15~~ (D11, 3.0.3), P16. File đổi tên S11–S20 (bỏ họ tên).
 - [ ] V1: web local (dữ liệu lưu trên máy, không đăng nhập, không server), dùng `gen.py` làm bộ kiểm thử hồi quy. **D13 + đặc tả V1 xong (13/12/2026)**: HTML + JS thuần, `web/engine.js` độc lập, kiểm bằng `golden.json` do oracle sinh (nghiệm thu W01–W07 trong `SPEC.md`). Engine xong (13/12): `web/engine.js` viết độc lập chỉ từ SPEC (phiên riêng), khớp `golden.json` **258/258**; tìm ra L25–L28 (đã sửa; biên R04 không kiểm được bằng dữ liệu, ghi L26). Giao diện xong (13/12): `web/index.html`, `app.js`, `style.css`, `store.js`; W01–W08 đạt (W05 thử cả trên giao diện, E19; W08 thử sốc D16, E20). L29: chạy máy chủ phải `--bind 127.0.0.1`. **Đã lên GitHub Pages (P17, 15/12/2026): https://nguyenduchuyhoanghoithue-cmyk.github.io/du-an-ca-nhan-1-canh-bao-som-no-ca-nhan/web/**
-- [ ] V2: nhắc hạn + engine cân bằng nợ tất định (mô phỏng dòng tiền, avalanche/snowball, "dồn thêm X thì sao"), có oracle và test.
-- [ ] V2.5 (D02): LLM chỉ giải thích kết quả engine V2 và hỏi gợi nhắc khoản bị quên; không tự tính. Điều kiện bắt đầu và bộ kiểm định LLM: xem `DECISIONS.md`.
-- [ ] V3: phân tích hành vi, R06, hiệu chỉnh ngưỡng bằng dữ liệu thật.
+- [ ] V2: **(tạm hoãn, D17)** nhắc hạn + engine cân bằng nợ tất định (mô phỏng dòng tiền, avalanche/snowball, "dồn thêm X thì sao"), có oracle và test.
+- [ ] V2.5 (D02): **(tạm hoãn, D17)** LLM chỉ giải thích kết quả engine V2 và hỏi gợi nhắc khoản bị quên; không tự tính. Điều kiện bắt đầu và bộ kiểm định LLM: xem `DECISIONS.md`.
+- [ ] V3: **(tạm hoãn, D17)** phân tích hành vi, R06, hiệu chỉnh ngưỡng bằng dữ liệu thật.
 
 ## Quản trị mô hình (D04, chi tiết trong `SPEC.md`)
 - Phiên bản bộ quy tắc `MAJOR.MINOR.PATCH`: MAJOR = đổi logic / thêm-bỏ quy tắc; MINOR = đổi ngưỡng; PATCH = đổi câu chữ.

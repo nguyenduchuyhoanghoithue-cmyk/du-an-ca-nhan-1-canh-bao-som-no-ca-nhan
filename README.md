@@ -6,7 +6,9 @@ Dự án làm theo quy trình **model validation** ở ngân hàng: tự viết 
 
 **Dùng thử ngay:** https://nguyenduchuyhoanghoithue-cmyk.github.io/du-an-ca-nhan-1-canh-bao-som-no-ca-nhan/web/ — mở trên trình duyệt, không cần cài. Dữ liệu chỉ lưu trong trình duyệt của bạn, không gửi đi đâu. Bản tham khảo, không phải tư vấn tài chính hay pháp lý.
 
-**Trạng thái (15/12/2026):** bộ quy tắc 5.1.0; V0 trên Google Sheets (template 4.0.0), 2 đợt khảo sát (20 hồ sơ); V1 web đạt nghiệm thu W01–W08, có thử sốc thu nhập.
+**Trạng thái (16/12/2026):** bộ quy tắc 5.1.0; V0 trên Google Sheets (template 4.0.0), 2 đợt khảo sát (20 hồ sơ); V1 web đạt nghiệm thu W01–W08, có thử sốc thu nhập. **Tạm ngừng phát triển tính năng, đang củng cố (D17).**
+
+**Báo cáo kiểm định mô hình:** [`VALIDATION.md`](VALIDATION.md) — giả định, phương pháp, kết quả, hạn chế.
 
 ## Bằng chứng kiểm soát
 
@@ -15,13 +17,14 @@ Dự án làm theo quy trình **model validation** ở ngân hàng: tự viết 
 | Oracle Python với ca chuẩn T01–T29 + ca biên | 64/64 test (`test_oracle.py`) |
 | Câu nhắn theo mức (đủ ô, chỗ trống, từ cấm) | 14/14 test (`test_loi_nhan.py`) |
 | Sheet (LibreOffice tính lại) so với oracle: ca chuẩn, ca biên, 200 người giả lập | 264/264 ca khớp (`verify_sheet.py`) |
-| Engine web V1 viết độc lập chỉ từ đặc tả (phiên AI riêng, không xem code oracle) so với đáp án oracle | 258/258 ca khớp (`node web/test_engine.mjs`); lưu/xuất/nhập 7/7 (`node web/test_store.mjs`); quá trình này lộ ra 4 lỗi L25–L28 ở đặc tả, bộ ca và test |
+| Engine web V1 viết độc lập chỉ từ đặc tả (phiên AI riêng, không xem code oracle) so với đáp án oracle | 265/265 ca + 1499/1499 ca thử sốc khớp (`node web/test_engine.mjs`); lưu/xuất/nhập 7/7 (`node web/test_store.mjs`); quá trình này lộ ra 4 lỗi L25–L28 ở đặc tả, bộ ca và test |
 | Thử trên Google Sheets thật sau mỗi lần tải template | Ghi trong `JOURNAL.md` |
-| Lỗi do AI gây ra và cách phát hiện | 24 lỗi, `ISSUES.md` |
-| Quyết định thiết kế và lý do | D01–D12, `DECISIONS.md` |
+| Lỗi do AI gây ra và cách phát hiện | 35 lỗi (L01–L35), `ISSUES.md` |
+| Quyết định thiết kế và lý do | D01–D17, `DECISIONS.md` |
 
 ## Đọc theo thứ tự
 
+0. [`VALIDATION.md`](VALIDATION.md) — báo cáo kiểm định, đọc đầu tiên.
 1. [`SPEC.md`](SPEC.md) — đặc tả: mô hình dữ liệu, công thức, 9 quy tắc, căn cứ ngưỡng, ca kiểm thử, lộ trình.
 2. [`DECISIONS.md`](DECISIONS.md) — nhật ký quyết định (ví dụ D02: vì sao LLM chỉ được giải thích, không được tính).
 3. [`ISSUES.md`](ISSUES.md) — nhật ký lỗi.
