@@ -6,7 +6,7 @@ Dự án làm theo quy trình **model validation** ở ngân hàng: tự viết 
 
 **Dùng thử ngay:** https://nguyenduchuyhoanghoithue-cmyk.github.io/du-an-ca-nhan-1-canh-bao-som-no-ca-nhan/web/ — mở trên trình duyệt, không cần cài. Dữ liệu chỉ lưu trong trình duyệt của bạn, không gửi đi đâu. Bản tham khảo, không phải tư vấn tài chính hay pháp lý.
 
-**Trạng thái (16/12/2026):** bộ quy tắc 5.1.0; V0 trên Google Sheets (template 4.0.0), 2 đợt khảo sát (20 hồ sơ); V1 web đạt nghiệm thu W01–W08, có thử sốc thu nhập. **Tạm ngừng phát triển tính năng, đang củng cố (D17).**
+**Trạng thái (16/12/2026):** bộ quy tắc 5.1.0; V0 trên Google Sheets (template 4.0.0, đóng băng — D18), 2 đợt khảo sát (20 hồ sơ); V1 web đạt nghiệm thu W01–W08, có thử sốc thu nhập. **Tạm ngừng phát triển tính năng, đang củng cố (D17).**
 
 **Báo cáo kiểm định mô hình:** [`VALIDATION.md`](VALIDATION.md) — giả định, phương pháp, kết quả, hạn chế.
 

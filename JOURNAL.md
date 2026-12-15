@@ -25,8 +25,9 @@ Lỗi phát hiện ghi ở `ISSUES.md`, quyết định ghi ở `DECISIONS.md`; 
 - **D17: tạm ngừng phát triển, củng cố web.** Lý do: phạm vi lan man; giá trị riêng của dự án là lớp đo rủi ro và quy trình kiểm chứng, không phải số tính năng.
 - Chạy lại toàn bộ test trước khi viết báo cáo kiểm định: oracle 64/64, câu nhắn 14/14, golden khớp oracle, engine 265/265 + 1499/1499 thử sốc, lưu/xuất/nhập 7/7.
 - Viết bản đầu `VALIDATION.md` (việc củng cố 1).
+- Việc củng cố 2: dọn bảng "Chờ chốt" thành ba nhóm (đang củng cố P14; tạm hoãn 13 mục; đã đóng 7 mục, thêm P07 → D15, P12 đã áp dụng 3.0.0). **D18:** Google Sheets đóng băng ở 4.0.0, web là bản chính.
 
-**Tiếp theo:** việc củng cố 2 (dọn bảng Chờ chốt) → 3 (CI) → 4–6 → cập nhật `VALIDATION.md` → giao diện theo mockup.
+**Tiếp theo:** việc củng cố 3 (CI) → 4–6 → cập nhật `VALIDATION.md` → giao diện theo mockup.
 
 ---
 

@@ -12,7 +12,7 @@ Ngôn ngữ làm việc: tiếng Việt. Ưu tiên câu trả lời ngắn, th�
 ## Nguồn sự thật (đọc trước khi sửa logic)
 - Repo GitHub (công khai, 13/12/2026): https://github.com/nguyenduchuyhoanghoithue-cmyk/du-an-ca-nhan-1-canh-bao-som-no-ca-nhan — dữ liệu khảo sát gốc nằm trong `.gitignore`, không bao giờ đưa lên.
 - Đặc tả đầy đủ (Claude Doc): https://claude.ai/artifact/7sJEduNyKpU1dDnce5VUnk
-- Template V0 trên Google Sheets (quy tắc **4.0.0**, D07–D12: mức Cam, ngưỡng tự đặt, lời nhắn, số tiền thực nhận đã trừ phí, kỳ đã trả không tính kỳ trễ, **sheet Thẻ tín dụng + R09**; tải lên 12/12/2026): https://docs.google.com/spreadsheets/d/1BbFv-HDwi2NC7QWGyOGEPydu9XaP5bZxIL011tBYg8c/edit
+- Template V0 trên Google Sheets (**đóng băng, D18 — web là bản chính**; quy tắc **4.0.0**, D07–D12: mức Cam, ngưỡng tự đặt, lời nhắn, số tiền thực nhận đã trừ phí, kỳ đã trả không tính kỳ trễ, **sheet Thẻ tín dụng + R09**; tải lên 12/12/2026): https://docs.google.com/spreadsheets/d/1BbFv-HDwi2NC7QWGyOGEPydu9XaP5bZxIL011tBYg8c/edit
   - Link gửi người khảo sát (ép tạo bản sao): https://docs.google.com/spreadsheets/d/1BbFv-HDwi2NC7QWGyOGEPydu9XaP5bZxIL011tBYg8c/copy — chỉ dùng được sau khi bật chia sẻ "Bất kỳ ai có đường liên kết: Người xem".
 - Template 3.0.3 (KHÔNG gửi nữa): https://docs.google.com/spreadsheets/d/1Iozbb2gCihxrh3LdtkEwsOfEPvjljcoxWaNwKHL4LNw/edit
 - Template 3.0.2 (KHÔNG gửi nữa): https://docs.google.com/spreadsheets/d/1_rqRuiFdyQTa_yTB7SGv0ktXo3Z1IXsrlukY2W0fVqg/edit
