@@ -276,7 +276,7 @@ Khoảng là **phán đoán** (đề xuất 12/12/2026): đủ rộng cho khác 
 - Giọng: Vàng/Cam thân thiện, được dùng emoji; **Đỏ nghiêm túc, không emoji, luôn nối thêm `tro_giup`** (trợ giúp pháp lý miễn phí, công an/113 khi bị đe dọa).
 - Không phán xét: câu không chứa từ trong `tu_cam` (so khớp nguyên từ, không phân biệt hoa thường).
 - Tần suất nhắc (`tan_suat`, dùng từ V1): Vàng ít, Cam nhiều hơn, Đỏ mỗi ngày và không tắt được.
-- Câu R04 nói về luật (Điều 468 BLDS) — **tạm chấp nhận khi chưa có người duyệt pháp lý (D14, 13/12/2026)**; phải duyệt trước khi phát hành rộng.
+- Câu R04 nói về luật (Điều 468 BLDS) — **tạm chấp nhận khi chưa có người duyệt pháp lý (D14, 13/12/2026)**; app là bản tham khảo; chỉ phải duyệt trước khi đưa vào kinh doanh (15/12/2026).
 - Đổi câu chữ = PATCH; thêm/bỏ chỗ trống = MINOR.
 
 **Chế độ kiểm tra trước khi mua:** người dùng nhập một khoản dự định, hệ thống chạy cả bộ quy tắc như thể khoản đó đã tồn tại, hiển thị mức trước và sau, rồi không lưu gì.
